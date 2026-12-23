@@ -1,22 +1,69 @@
 # Design
 
-The game as it stands. Each subject gets one page here, updated in place as the design changes.
-
-OC Zombie started from the kit's 3D Third Person template: a character you walk, run and jump through a small
-prototype map, seen from a Phantom Camera third-person view, with touch controls for phones, on the 3D Blank base (a
-bounded floor and walls, sky, sun and baked light). What it gave you is in [The character](character.md) and
-[Prototype level](prototype-level.md), with two [map sections](map-sections.md) behind its walls for AI and
-pathing work; add the game's own pillars, loop and systems here as they are decided.
-The buses, the volume node and the first sounds (with their temporary licence) are on [Sound](sound.md); the map in the
-corner and the full-screen map are on [The minimap](minimap.md). The game
-starts at a main menu and pauses to a pause menu with settings: [Menus and settings](menus.md); the player's bag and
-weapons are on an [inventory](inventory.md) screen.
-The network link under an online game is on [Networking](networking.md).
+**OC Zombie** is a round-based zombie survival shooter for the browser and the phone, made with Godot on the GDStudio
+kit. You hold a small ruined compound against waves of the undead: every corpse is points, every point buys a plank of
+wood, a gun off the wall, a round of ammunition or another room, and every round the dead come faster, thicker and
+tougher. It is an original game studied from classic round-based zombies for its loop and numbers, never a copy of any
+one game's map, names or assets.
 
 ## Pillars
 
-To write: three or four sentences that say what the game is, and what it is not.
+- **The loop is the game.** Kill, earn, spend, survive one more round. Every system exists to feed that loop; nothing
+  ships that does not serve it.
+- **Readable on a phone first.** The build is judged at the narrowest phone held sideways: HUD, prompts and touch
+  controls are sized and captured there, not in a desktop window.
+- **Original work.** Classic zombies is studied for design and numbers; its content, layouts, names and assets are
+  never copied. The map, the guns and the art are GDStudio's own.
+- **Proof, not claims.** Every system lands with a GdUnit test and a capture (a browser probe for the web build), and
+  sound lands with a clip to listen to.
 
 ## The loop
 
-To write: what a player does in the first minute, and again in the tenth.
+**The first minute.** You wake in a boarded-up room of Cinderfield with a pistol and a few rounds. The first zombies
+shamble through the windows; you shoot them for points, hammer the boards back down, and find the next room. The
+round counter ticks up as you clear each wave.
+
+**The tenth minute.** You are running a circuit of the compound: buying guns off the walls and ammunition at a press
+of a button, spending points to open the next door, repairing the barriers the horde is chewing through, and dumping a
+magazine into the sprinters for headshot points. The round is thick and fast; you die when the boards give and the
+room fills, and the run ends on a game-over screen that offers the next one.
+
+## Scope (v1: the core loop)
+
+In v1 the game is the core loop and nothing else:
+
+| System | What it is | Page |
+| --- | --- | --- |
+| Rounds | Wave count, health and speed scaling, spawn cadence, the alive cap, round transitions | [Rounds](rounds.md) |
+| Points | The economy: what earns points, what they buy, the caps | [Points](economy.md) |
+| Cinderfield | The one map: layout, barriers, spawn points, wall-buy and door sites, theme | [Cinderfield](cinderfield.md) |
+| Zombies | The enemy: look, AI profile, movement, attack, how they enter | [Zombies](zombies.md) |
+| Barriers | Boardable windows: planks, the chew-through, repair-for-points | [Zombies](zombies.md#barriers) |
+| Game over | Down means the run ends: the game-over screen and restart | (below) |
+
+Deliberately **out of v1** (later, if the loop is fun): the mystery box, power-up drops (Max Ammo, Insta-Kill, Double
+Points, Nuke, Carpenter), perk machines, the weapon-upgrade machine, multiplayer, and more than one map.
+
+## Game over and restart
+
+Solo: one down ends the run. A game-over screen shows the round reached and the points earned, and offers a restart
+that rebuilds the run from round one. The screen is a menu the router hosts, sized for the phone and reachable by tap.
+
+## What the template gave us
+
+OC Zombie started from the kit's 3D Third Person template. It brings the character controller and its rigs
+([The character](character.md)), the weapon system (WeaponDef, Weapon, WeaponLoadout), hit zones, surface impacts and
+the pooled effect emitter, the audio buses and first sounds ([Sound](sound.md)), the menus and pause ([Menus and
+settings](menus.md)), the touch-controls layer, the minimap ([The minimap](minimap.md)), the bag and weapons
+([Inventory](inventory.md)), and the web export. The round manager, the points economy, the barrier chew-and-repair,
+the zombie spawn cadence and the game-over screen are built fresh on top. The template's own prototype level
+([Prototype level](prototype-level.md), with its [map sections](map-sections.md)) is replaced by
+[Cinderfield](cinderfield.md).
+
+## Open questions
+
+- **Camera perspective.** The template ships a third-person Phantom Camera; classic round-based zombies is played in
+  first person. Which one OC Zombie uses is not decided yet — it shapes the character work and the touch layout, so
+  it is settled before either is built.
+- The proposals flagged in [Rounds](rounds.md) (the speed ramp) and [Points](economy.md) (the gun roster and prices)
+  are confirmed on a phone playtest, not now.
