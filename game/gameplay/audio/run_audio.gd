@@ -18,10 +18,10 @@ extends Node
 ## The three later-event sounds — a wall-buy or door purchase, a barrier repair, a zombie chewing
 ## a barrier — have their players here (`WallbuyPurchase`, `BarrierRepair`, `ZombieChew`) and the
 ## methods below; the economy features fire them: a wall-buy or paid-door purchase confirm calls
-## `play_purchase(at)`, the barrier's board-up calls `play_repair(at)`, the chew task's gnaw calls
-## `play_chew(at)`, each after its event succeeds. The features find the listener in the group
-## below (the way the economy finds the manager), and the listener stays dark outside the run
-## scene however it is called. The fire sounds are the template's own (`weapon.tscn`'s
+## `play_purchase(at)`, the barrier's board-up calls `play_repair(at)`, and the barrier's gnaw
+## for a zombie's chew calls `play_chew(at)`, each after its event succeeds. The features find
+## the listener in the group below (the way the economy finds the manager), and the listener
+## stays dark outside the run scene however it is called. The fire sounds are the template's
 ## `ShotSound`); this set joins them, it does not replace them.
 ##
 ## Its node sits BEFORE the `ZombieDriver` in `world.tscn` on purpose: the deferred adoptions run
@@ -33,7 +33,7 @@ const MANAGER_GROUP := &"rounds"
 ## The group the `ZombieSpawner` joins in its `_ready`.
 const SPAWNER_GROUP := &"zombie_spawner"
 ## The group the listener joins in its `_ready`: the economy features (the wall-buys, the paid
-## door, the barrier and the chew task) find it here and call its `play_*` at the spot's place.
+## door and the barrier) find it here and call its `play_*` at the spot's place.
 const LISTENER_GROUP := &"run_audio"
 
 var _manager: RoundManager
@@ -122,7 +122,7 @@ func play_repair(at: Vector3) -> void:
 	_play_at(_repair, at)
 
 
-## A zombie gnawing the barrier, at `at`: the chew task calls it per bite.
+## A zombie gnawing the barrier, at `at`: the barrier calls it per bite (its clock, its place).
 func play_chew(at: Vector3) -> void:
 	_play_at(_chew, at)
 

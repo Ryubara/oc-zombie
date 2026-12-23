@@ -6,7 +6,7 @@
 # in the run scene (a test copy of the world stays silent, the `ZombieDriver.is_run_scene` gate).
 # The three later-event sounds (a purchase, a repair, a chew) have their players and methods
 # here, and the economy features fire them: the wall-buy and the paid door, the barrier's
-# board-up and the chew task's bite — each case fires one at the run's own spot and pins the
+# board-up and its gnaw for a chew — each case fires one at the run's own spot and pins the
 # sound's place, and a world that is not the run stays silent however it is fired.
 extends GdUnitTestSuite
 
@@ -237,7 +237,8 @@ func test_the_chews_bite_plays_the_chew_at_the_barrier() -> void:
 	await _stand_up_the_run()
 	var barrier := _scene.get_node("World/Level/Room/Barrier") as Barrier
 	# The stand-in for the zombie (the chew suite's pattern): the task reads its place and
-	# nothing else.
+	# nothing else. The bite rides the plank's health into the barrier, which watches that
+	# health and says the gnaw at the barrier — the task names no listener.
 	var mouth := Node3D.new()
 	_scene.add_child(mouth)
 	mouth.global_position = barrier.global_position + Vector3(1.5, 0.0, 0.0)
@@ -251,6 +252,36 @@ func test_the_chews_bite_plays_the_chew_at_the_barrier() -> void:
 	assert_vector(chew.global_position).is_equal_approx(barrier.global_position, Vector3.ONE * 0.5)
 
 
+func test_the_chews_bite_sounds_once_per_interval() -> void:
+	await _stand_up_the_run()
+	var barrier := _scene.get_node("World/Level/Room/Barrier") as Barrier
+	var mouth := Node3D.new()
+	_scene.add_child(mouth)
+	mouth.global_position = barrier.global_position + Vector3(1.5, 0.0, 0.0)
+	var task := AiChewBarrier.new()
+	task.target = barrier
+	task.character = mouth
+	# The first chew sounds the gnaw at once, at the barrier's place.
+	assert_int(task.update(0.25)).is_equal(AiTask.Status.RUNNING)
+	await InputSim.ticks(get_tree(), 2)
+	var chew := _run_audio.get_node("ZombieChew") as AudioStreamPlayer3D
+	assert_bool(chew.playing).is_true()
+	assert_vector(chew.global_position).is_equal_approx(barrier.global_position, Vector3.ONE * 0.5)
+	# Carry the barrier away (the mouth with it, still adjacent): a bite inside the interval
+	# does not sound again, so the chew's place still names the barrier's old spot.
+	barrier.global_position += Vector3(10.0, 0.0, 0.0)
+	mouth.global_position += Vector3(10.0, 0.0, 0.0)
+	assert_int(task.update(0.5)).is_equal(AiTask.Status.RUNNING)
+	assert_int(task.update(0.5)).is_equal(AiTask.Status.RUNNING)
+	assert_vector(chew.global_position).is_equal_approx(
+		barrier.global_position - Vector3(10.0, 0.0, 0.0), Vector3.ONE * 0.5
+	)
+	# The next bite finds the clock at 0 and sounds the gnaw at the barrier's new place: one
+	# gnaw per interval of chews, the first at once.
+	assert_int(task.update(0.25)).is_equal(AiTask.Status.RUNNING)
+	assert_vector(chew.global_position).is_equal_approx(barrier.global_position, Vector3.ONE * 0.5)
+
+
 func test_an_economy_event_in_a_world_that_is_not_the_run_stays_silent() -> void:
 	# The listener keeps its gate however the event is fired: this test never stood the run up as
 	# the current scene, so a purchase made by hand at the world's spot plays nothing.
@@ -259,6 +290,18 @@ func test_an_economy_event_in_a_world_that_is_not_the_run_stays_silent() -> void
 	(spot.get_node("Interactable") as Interactable).interact(_player())
 	await InputSim.ticks(get_tree(), 2)
 	assert_bool((_run_audio.get_node("WallbuyPurchase") as AudioStreamPlayer3D).playing).is_false()
+	# A chew's bite rides the same gate: the bite lands on the plank, the barrier finds the
+	# listener and calls it, and the listener stays dark.
+	var barrier := _scene.get_node("World/Level/Room/Barrier") as Barrier
+	var mouth := Node3D.new()
+	_scene.add_child(mouth)
+	mouth.global_position = barrier.global_position + Vector3(1.5, 0.0, 0.0)
+	var task := AiChewBarrier.new()
+	task.target = barrier
+	task.character = mouth
+	assert_int(task.update(0.25)).is_equal(AiTask.Status.RUNNING)
+	await InputSim.ticks(get_tree(), 2)
+	assert_bool((_run_audio.get_node("ZombieChew") as AudioStreamPlayer3D).playing).is_false()
 
 
 func test_every_clip_of_the_set_is_named_by_the_listener_scene() -> void:
