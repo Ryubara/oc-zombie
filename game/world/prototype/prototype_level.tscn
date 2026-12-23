@@ -1617,12 +1617,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2)
 
 [node name="WaveSouthEast" parent="Spawns" unique_id=635254913 instance=ExtResource("spawn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 21)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 4)
 spawn_group = &"wave"
 radius = 2.0
 
 [node name="WaveSouthWest" parent="Spawns" unique_id=1935180996 instance=ExtResource("spawn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 21)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 4)
 spawn_group = &"wave"
 radius = 2.0
 
