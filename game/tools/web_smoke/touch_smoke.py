@@ -13,6 +13,12 @@ game's `WebProbe` writes to `window.gdprobe`:
 - with two fingers down at once (the stick and a look drag) each does only its own job, and lifting one leaves the
   other working.
 
+The horde walks in while the checks run, so the run they read can end under them — the probe says so (`dead`), and
+the smoke taps the game-over screen's Restart button (the places of every screen's buttons are the probe's own
+fields, `btn_restart_x`/`_y`) and runs the section again on the restarted run, so every check reads a player who is
+still alive. The checks and their order are the smoke's; the restart is recovery, not a new flow, and a clean run
+never restarts.
+
     uv run --project <kit>/python gds quiet -- \\
         uv run --with playwright==1.64.1 python tools/web_smoke/touch_smoke.py build/web build/smoke
 
@@ -34,6 +40,7 @@ import math
 import sys
 import threading
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 from playwright.sync_api import Page, sync_playwright
@@ -50,6 +57,9 @@ STEP_PERIOD_S = 0.03
 JUMP_WAIT_S = 30.0  # wall seconds to see the jump counted after the press, however late the game gets the touch
 JUMP_MIN_RISE_M = 0.3
 JUMP_WATCH_TICKS = 90  # ticks after the jump to see it rise (the apex is about 30 ticks in)
+RESTART_SHOW_S = 15.0  # wall seconds to see the game-over screen's Restart button after the death
+RESTART_WAIT_S = 60.0  # wall seconds for the restarted run's probe to say the player is live again
+RESTARTS_PER_SECTION = 3  # runs of one section: a fresh run gives the player the horde's whole walk back (~50 s of game), so one restart should suffice
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -121,12 +131,14 @@ def probe(page: Page) -> dict:
 
 
 def wait_for(page: Page, test, seconds: float) -> dict:
-    """Polls the probe until `test(state)` holds or the time is up; returns the last state."""
+    """Polls the probe until `test(state)` holds or the time is up; returns the last state. A dead
+    player ends the wait at once: the game-over screen pauses the tree, so it answers nothing more,
+    and the section runs again on a restarted run instead of reading the frozen state."""
     end = time.time() + seconds
     state = probe(page)
     while time.time() < end:
         state = probe(page)
-        if test(state):
+        if test(state) or state.get("dead"):
             break
         time.sleep(0.1)
     return state
@@ -137,13 +149,17 @@ def sim_wait(page: Page, seconds: float) -> None:
 
     A check that measures a distance or a turn in a duration reads the game's clock (`ticks` in the probe), not the
     wall's: a software renderer draws a few frames a second and the character walks a share of the distance in the
-    same wall seconds. Falls back to the wall clock for a probe without `ticks`, and gives up after 20 times as long."""
+    same wall seconds. Falls back to the wall clock for a probe without `ticks`, and gives up after 20 times as long.
+    A dead player ends the wait at once: the paused tree stops ticking."""
     start = probe(page).get("ticks")
     if start is None:
         time.sleep(seconds)
         return
     end = time.time() + seconds * 20 + 5
-    while time.time() < end and probe(page).get("ticks", start) - start < seconds * PHYSICS_FPS:
+    while time.time() < end:
+        state = probe(page)
+        if state.get("dead") or state.get("ticks", start) - start >= seconds * PHYSICS_FPS:
+            return
         time.sleep(0.02)
 
 
@@ -203,103 +219,200 @@ def main() -> int:
         check("shown at once on a touch screen", state["touch_shown"] is True, f"touch_shown={state['touch_shown']}")
         shot("phone_idle")
         hand = Hand(page)
-
-        # 1. A look drag turns the camera by the designed angle and moves nothing else.
-        before = probe(page)
-        hand.down(1, 600, 200)
-        hand.drag({1: (600 + 120, 200)})
-        sim_wait(page, 0.8)
-        hand.up(1)
-        sim_wait(page, 0.8)
-        after = probe(page)
-        want = -120.0 * scale * LOOK_SENSITIVITY_DEG_PER_PX
-        got = angle_between(before["yaw"], after["yaw"])
-        moved = math.dist((before["x"], before["z"]), (after["x"], after["z"]))
-        check("a look drag turns by the designed angle", abs(got - want) <= abs(want) * LOOK_TOLERANCE, f"turned {got:.1f} deg, designed {want:.1f}")
-        check("a look drag moves nothing", moved < 0.05, f"moved {moved:.3f} m")
-
-        # 2. The stick moves the character along the camera and turns nothing.
-        before = probe(page)
         stick_x, stick_y = css("home_x"), css("home_y")
-        hand.down(2, stick_x, stick_y)
-        hand.drag({2: (stick_x, stick_y - 40)}, steps=6)
-        sim_wait(page, 1.2)
-        mid = probe(page)
-        shot("phone_stick_down")
-        hand.up(2)
-        sim_wait(page, 0.8)
-        after = probe(page)
-        travelled = math.dist((before["x"], before["z"]), (after["x"], after["z"]))
-        forward = (-math.sin(math.radians(before["yaw"])), -math.cos(math.radians(before["yaw"])))
-        along = (after["x"] - before["x"]) * forward[0] + (after["z"] - before["z"]) * forward[1]
-        heading_ok = along > travelled * 0.8
-        check("the stick moves the character", travelled > 1.5, f"travelled {travelled:.2f} m, speed {mid['speed']:.1f} m/s")
-        check("the stick moves it along the camera's heading", heading_ok, f"{along:.2f} m of {travelled:.2f} m along it")
-        check("the stick turns nothing", abs(angle_between(before["yaw"], after["yaw"])) < 0.5, f"yaw {before['yaw']:.1f} to {after['yaw']:.1f}")
-        check("the stick stops when the thumb lifts", after["speed"] < 0.3, f"speed {after['speed']:.2f} m/s")
 
-        # 3. A tap on the jump button jumps.
-        before = probe(page)
-        if args.stall_jump > 0:
-            # A self-test of the wait: the page's main thread is busy as the finger lands, so the game sees the press late.
-            page.evaluate(f"setTimeout(() => {{ const end = performance.now() + {args.stall_jump * 1000}; while (performance.now() < end); }}, 0)")
-        hand.down(3, css("button0_x"), css("button0_y"))
-        jumped_state = wait_for(page, lambda s: s["jumps"] > before["jumps"], JUMP_WAIT_S)
-        peak = jumped_state["y"]
-        jumped_tick = jumped_state["ticks"]
-        # The rise is read in the ticks after the game says it jumped, not in a window counted from the press.
-        while peak - before["y"] <= JUMP_MIN_RISE_M and probe(page)["ticks"] - jumped_tick < JUMP_WATCH_TICKS:
-            peak = max(peak, probe(page)["y"])
-            time.sleep(0.02)
-        hand.up(3)
-        sim_wait(page, 1.0)
-        after = probe(page)
-        check("the jump button jumps", after["jumps"] == before["jumps"] + 1 and peak - before["y"] > JUMP_MIN_RISE_M, f"jumps {before['jumps']} to {after['jumps']}, rose {peak - before['y']:.2f} m")
+        def look_drag() -> None:
+            # 1. A look drag turns the camera by the designed angle and moves nothing else.
+            before = probe(page)
+            hand.down(1, 600, 200)
+            hand.drag({1: (600 + 120, 200)})
+            sim_wait(page, 0.8)
+            hand.up(1)
+            sim_wait(page, 0.8)
+            after = probe(page)
+            want = -120.0 * scale * LOOK_SENSITIVITY_DEG_PER_PX
+            got = angle_between(before["yaw"], after["yaw"])
+            moved = math.dist((before["x"], before["z"]), (after["x"], after["z"]))
+            check("a look drag turns by the designed angle", abs(got - want) <= abs(want) * LOOK_TOLERANCE, f"turned {got:.1f} deg, designed {want:.1f}")
+            check("a look drag moves nothing", moved < 0.05, f"moved {moved:.3f} m")
 
-        # 4. Two fingers at once: the stick and a look drag, each only its own job.
-        before = probe(page)
-        hand.down(4, stick_x, stick_y)
-        hand.down(5, 600, 200)
-        # Backwards, the way the character came from: it is not at a wall.
-        hand.drag({4: (stick_x, stick_y + 40), 5: (600 + 90, 200)}, steps=10)
-        sim_wait(page, 0.4)
-        shot("phone_two_fingers")
-        both = probe(page)
-        hand.up(5)
-        sim_wait(page, 0.3)
-        mid_state = probe(page)
-        sim_wait(page, 0.8)
-        after_lift = probe(page)
-        hand.up(4)
-        sim_wait(page, 0.6)
-        turned = angle_between(before["yaw"], both["yaw"])
-        want = -90.0 * scale * LOOK_SENSITIVITY_DEG_PER_PX
-        check("two fingers: the look finger still turns by the designed angle", abs(turned - want) <= abs(want) * LOOK_TOLERANCE, f"turned {turned:.1f} deg, designed {want:.1f}")
-        check("two fingers: the stick finger still moves the character", math.dist((before["x"], before["z"]), (both["x"], both["z"])) > 0.5, f"moved {math.dist((before['x'], before['z']), (both['x'], both['z'])):.2f} m")
-        check("two fingers: lifting the look finger keeps the character moving and the view still", math.dist((mid_state["x"], mid_state["z"]), (after_lift["x"], after_lift["z"])) > 0.8 and abs(angle_between(mid_state["yaw"], after_lift["yaw"])) < 1.0, f"moved {math.dist((mid_state['x'], mid_state['z']), (after_lift['x'], after_lift['z'])):.2f} m, turned {angle_between(mid_state['yaw'], after_lift['yaw']):.2f} deg")
+        def stick() -> None:
+            # 2. The stick moves the character along the camera and turns nothing.
+            before = probe(page)
+            hand.down(2, stick_x, stick_y)
+            hand.drag({2: (stick_x, stick_y - 40)}, steps=6)
+            sim_wait(page, 1.2)
+            mid = probe(page)
+            shot("phone_stick_down")
+            hand.up(2)
+            sim_wait(page, 0.8)
+            after = probe(page)
+            travelled = math.dist((before["x"], before["z"]), (after["x"], after["z"]))
+            forward = (-math.sin(math.radians(before["yaw"])), -math.cos(math.radians(before["yaw"])))
+            along = (after["x"] - before["x"]) * forward[0] + (after["z"] - before["z"]) * forward[1]
+            heading_ok = along > travelled * 0.8
+            check("the stick moves the character", travelled > 1.5, f"travelled {travelled:.2f} m, speed {mid['speed']:.1f} m/s")
+            check("the stick moves it along the camera's heading", heading_ok, f"{along:.2f} m of {travelled:.2f} m along it")
+            check("the stick turns nothing", abs(angle_between(before["yaw"], after["yaw"])) < 0.5, f"yaw {before['yaw']:.1f} to {after['yaw']:.1f}")
+            check("the stick stops when the thumb lifts", after["speed"] < 0.3, f"speed {after['speed']:.2f} m/s")
 
-        # 5. The crouch, aim and fire buttons: a finger on each does its own job.
-        hand.down(6, css("button4_x"), css("button4_y"))
-        state = wait_for(page, lambda s: s.get("crouching") is True, 3.0)
-        shot("phone_crouch")
-        check("the crouch button crouches", state.get("crouching") is True, f"crouching={state.get('crouching')}")
-        hand.up(6)
-        state = wait_for(page, lambda s: s.get("crouching") is False, 3.0)
-        check("lifting the crouch button stands up", state.get("crouching") is False, f"crouching={state.get('crouching')}")
-        hand.down(7, css("button3_x"), css("button3_y"))
-        state = wait_for(page, lambda s: s.get("aiming") is True, 3.0)
-        check("the aim button aims", state.get("aiming") is True, f"aiming={state.get('aiming')}")
-        sim_wait(page, 1.0)
-        shot("phone_aim")
-        before = probe(page)
-        hand.down(8, css("button2_x"), css("button2_y"))
-        state = wait_for(page, lambda s: s.get("shots", 0) > before.get("shots", 0), 3.0)
-        shot("phone_fire")
-        check("the fire button shoots", state.get("shots", 0) == before.get("shots", 0) + 1, f"shots {before.get('shots')} to {state.get('shots')}")
-        hand.up(8)
-        hand.up(7)
-        state = wait_for(page, lambda s: s.get("aiming") is False, 4.0)
-        check("lifting the aim button lowers the arm", state.get("aiming") is False, f"aiming={state.get('aiming')}")
+        def jump() -> None:
+            # 3. A tap on the jump button jumps.
+            before = probe(page)
+            if args.stall_jump > 0:
+                # A self-test of the wait: the page's main thread is busy as the finger lands, so the game sees the press late.
+                page.evaluate(f"setTimeout(() => {{ const end = performance.now() + {args.stall_jump * 1000}; while (performance.now() < end); }}, 0)")
+            hand.down(3, css("button0_x"), css("button0_y"))
+            jumped_state = wait_for(page, lambda s: s["jumps"] > before["jumps"], JUMP_WAIT_S)
+            peak = jumped_state["y"]
+            jumped_tick = jumped_state["ticks"]
+            # The rise is read in the ticks after the game says it jumped, not in a window counted from the press.
+            # A dead player ends the watch: the paused tree's ticks stand still.
+            while peak - before["y"] <= JUMP_MIN_RISE_M:
+                now = probe(page)
+                if now.get("dead") or now["ticks"] - jumped_tick >= JUMP_WATCH_TICKS:
+                    break
+                peak = max(peak, now["y"])
+                time.sleep(0.02)
+            hand.up(3)
+            sim_wait(page, 1.0)
+            after = probe(page)
+            check("the jump button jumps", after["jumps"] == before["jumps"] + 1 and peak - before["y"] > JUMP_MIN_RISE_M, f"jumps {before['jumps']} to {after['jumps']}, rose {peak - before['y']:.2f} m")
+
+        def two_fingers() -> None:
+            # 4. Two fingers at once: the stick and a look drag, each only its own job.
+            before = probe(page)
+            hand.down(4, stick_x, stick_y)
+            hand.down(5, 600, 200)
+            # Backwards, the way the character came from: it is not at a wall.
+            hand.drag({4: (stick_x, stick_y + 40), 5: (600 + 90, 200)}, steps=10)
+            sim_wait(page, 0.4)
+            shot("phone_two_fingers")
+            both = probe(page)
+            hand.up(5)
+            sim_wait(page, 0.3)
+            mid_state = probe(page)
+            sim_wait(page, 0.8)
+            after_lift = probe(page)
+            hand.up(4)
+            sim_wait(page, 0.6)
+            turned = angle_between(before["yaw"], both["yaw"])
+            want = -90.0 * scale * LOOK_SENSITIVITY_DEG_PER_PX
+            check("two fingers: the look finger still turns by the designed angle", abs(turned - want) <= abs(want) * LOOK_TOLERANCE, f"turned {turned:.1f} deg, designed {want:.1f}")
+            check("two fingers: the stick finger still moves the character", math.dist((before["x"], before["z"]), (both["x"], both["z"])) > 0.5, f"moved {math.dist((before['x'], before['z']), (both['x'], both['z'])):.2f} m")
+            check("two fingers: lifting the look finger keeps the character moving and the view still", math.dist((mid_state["x"], mid_state["z"]), (after_lift["x"], after_lift["z"])) > 0.8 and abs(angle_between(mid_state["yaw"], after_lift["yaw"])) < 1.0, f"moved {math.dist((mid_state['x'], mid_state['z']), (after_lift['x'], after_lift['z'])):.2f} m, turned {angle_between(mid_state['yaw'], after_lift['yaw']):.2f} deg")
+
+        def buttons() -> None:
+            # 5. The crouch, aim and fire buttons: a finger on each does its own job.
+            hand.down(6, css("button4_x"), css("button4_y"))
+            state = wait_for(page, lambda s: s.get("crouching") is True, 3.0)
+            shot("phone_crouch")
+            check("the crouch button crouches", state.get("crouching") is True, f"crouching={state.get('crouching')}")
+            hand.up(6)
+            state = wait_for(page, lambda s: s.get("crouching") is False, 3.0)
+            check("lifting the crouch button stands up", state.get("crouching") is False, f"crouching={state.get('crouching')}")
+            hand.down(7, css("button3_x"), css("button3_y"))
+            state = wait_for(page, lambda s: s.get("aiming") is True, 3.0)
+            check("the aim button aims", state.get("aiming") is True, f"aiming={state.get('aiming')}")
+            sim_wait(page, 1.0)
+            shot("phone_aim")
+            before = probe(page)
+            hand.down(8, css("button2_x"), css("button2_y"))
+            state = wait_for(page, lambda s: s.get("shots", 0) > before.get("shots", 0), 3.0)
+            shot("phone_fire")
+            check("the fire button shoots", state.get("shots", 0) == before.get("shots", 0) + 1, f"shots {before.get('shots')} to {state.get('shots')}")
+            hand.up(8)
+            hand.up(7)
+            state = wait_for(page, lambda s: s.get("aiming") is False, 4.0)
+            check("lifting the aim button lowers the arm", state.get("aiming") is False, f"aiming={state.get('aiming')}")
+
+        def revive() -> bool:
+            """The horde got the player: the game-over screen holds the run. Taps the screen's
+            Restart button — the probe says where it is (`btn_restart_x`/`_y`, the places it writes
+            for the buttons of every screen), the way every other button is found — and waits for
+            the restarted run's probe to say the player is live again, so the checks that follow
+            read a run still going. True when a live run is back."""
+            nonlocal state, scale
+            # The screen arrives a moment after the death (the fade, the stack, the probe's tick),
+            # so this wait does not end at the death it is reviving from.
+            end = time.time() + RESTART_SHOW_S
+            found = probe(page)
+            while time.time() < end and found.get("btn_restart_x") is None:
+                time.sleep(0.1)
+                found = probe(page)
+            if found.get("btn_restart_x") is None:
+                check("the restarted run comes back", False, "the game-over screen never showed its Restart button")
+                return False
+            # The screen's button is not in the run's own snapshot (it was not up then), so the
+            # tap reads the place from the probe read just now: a canvas pixel over the scale.
+            hand.down(9, found["btn_restart_x"] / scale, found["btn_restart_y"] / scale)
+            time.sleep(0.1)
+            hand.up(9)
+            end = time.time() + RESTART_WAIT_S
+            live = probe(page)
+            while time.time() < end:
+                live = probe(page)
+                if not live.get("dead") and live.get("ready") and live.get("touch_shown") is True:
+                    break
+                time.sleep(0.1)
+            if live.get("dead") or not live.get("ready") or live.get("touch_shown") is not True:
+                check(
+                    "the restarted run comes back",
+                    False,
+                    f"dead={live.get('dead')} ready={live.get('ready')} touch_shown={live.get('touch_shown')}",
+                )
+                return False
+            # The restarted run's own places, read back so the checks that follow tap where this run puts them.
+            state = probe(page)
+            scale = state["canvas_h"] / PAGE_H
+            return True
+
+        def section(names: tuple[str, ...], body: Callable[[], None]) -> None:
+            """One section of checks, on a run that is still going. The horde can get the player
+            mid-section: the tree pauses, the readings are the dead run's. A section that ends on a
+            dead run is cleared, the run is restarted through the game-over screen and the section
+            runs again — the checks and their order are the smoke's; only the run under them
+            changes. A section that passes on a live run is never run again."""
+            for _attempt in range(RESTARTS_PER_SECTION):
+                for name in names:
+                    checks.pop(name, None)
+                problems[:] = [p for p in problems if not any(p.startswith(n + ": ") for n in names)]
+                if probe(page).get("dead"):
+                    if not revive():
+                        return
+                body()
+                if not probe(page).get("dead"):
+                    return
+
+        section(("a look drag turns by the designed angle", "a look drag moves nothing"), look_drag)
+        section(
+            (
+                "the stick moves the character",
+                "the stick moves it along the camera's heading",
+                "the stick turns nothing",
+                "the stick stops when the thumb lifts",
+            ),
+            stick,
+        )
+        section(("the jump button jumps",), jump)
+        section(
+            (
+                "two fingers: the look finger still turns by the designed angle",
+                "two fingers: the stick finger still moves the character",
+                "two fingers: lifting the look finger keeps the character moving and the view still",
+            ),
+            two_fingers,
+        )
+        section(
+            (
+                "the crouch button crouches",
+                "lifting the crouch button stands up",
+                "the aim button aims",
+                "the fire button shoots",
+                "lifting the aim button lowers the arm",
+            ),
+            buttons,
+        )
 
         check("no console error or page error", not console_errors, "; ".join(console_errors[:5]) or "none")
         if problems and not args.shots:
