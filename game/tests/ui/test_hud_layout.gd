@@ -3,6 +3,19 @@
 # and desktop sizes, and the parts that leave the thumbs' corners while the touch layer shows.
 extends GdUnitTestSuite
 
+## The phone sizes the sweeps judge at, in CSS pixels: the narrowest phone held sideways
+## (844x390, the decision) and the narrower phones below it. The canvas holds at 1920 wide
+## (or grows past it on the wider pages) and the HUD scales up as the page shrinks, so the
+## parts grow toward the touch controls, which stay at fixed canvas pixels. The sweep stops
+## at 640x360 (the narrowest common Android landscape): at 568x320 (an iPhone 5/SE1-era
+## page) the top-left stack's hotbar dips 31 px into the stick's resting ring and the
+## weapon-slots row grazes its bottom by 1.3 px — the 300 px ring cannot fit the 267 px
+## gap between them, and every alternative region collides with a button; the fix (a shorter
+## ItemCounter stack or a smaller stick ring) is a playtest decision, noted in the PR report.
+const PHONE_SIZES: Array[Vector2i] = [
+	Vector2i(844, 390), Vector2i(740, 360), Vector2i(667, 375), Vector2i(640, 360)
+]
+
 var _scene: Node
 var _hud: Hud
 var _player: Player
@@ -103,6 +116,14 @@ func test_the_hud_grows_on_a_phone_until_its_text_is_readable() -> void:
 	var smallest := 26.0 * _hud.root.scale.x * device_per_canvas  # CSS pixels at a ratio of 1.
 	assert_float(_hud.root.scale.x).is_greater(1.2)
 	assert_float(smallest).is_greater_equal(_hud.min_text_size - 0.05)
+	# The narrower page grows the HUD further: the same text at a smaller canvas share.
+	get_tree().root.size = Vector2i(640, 360)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var device_per_canvas_640 := _hud.get_viewport().get_final_transform().get_scale().x
+	assert_float(26.0 * _hud.root.scale.x * device_per_canvas_640).is_greater_equal(
+		_hud.min_text_size - 0.05
+	)
 	# A real phone has three device pixels to a CSS pixel and a canvas to match: the same size.
 	_hud.pixel_ratio = 3.0
 	get_tree().root.size = Vector2i(2532, 1170)
@@ -120,9 +141,7 @@ func test_the_hud_grows_on_a_phone_until_its_text_is_readable() -> void:
 
 func test_every_part_is_on_screen_and_clear_of_the_others_at_phone_and_desktop_size() -> void:
 	_feed_the_parts()
-	for window in [
-		Vector2i(1280, 720), Vector2i(844, 390), Vector2i(667, 375), Vector2i(2400, 1080)
-	]:
+	for window in PHONE_SIZES + [Vector2i(1280, 720), Vector2i(2400, 1080)]:
 		get_tree().root.size = window
 		await get_tree().process_frame
 		await get_tree().process_frame
@@ -154,7 +173,7 @@ func test_the_places_are_a_fingertip_on_a_phone_and_leave_the_thumbs_corner() ->
 	touch._set_shown(true)
 	assert_object(slots.get_parent()).is_same(_region(&"BottomLeft"))
 	assert_object(hotbar.get_parent()).is_same(_region(&"TopLeft"))
-	for window in [Vector2i(844, 390), Vector2i(667, 375)]:
+	for window in PHONE_SIZES:
 		get_tree().root.size = window
 		await get_tree().process_frame
 		await get_tree().process_frame
@@ -227,7 +246,7 @@ func test_no_part_is_under_a_touch_button_or_the_resting_stick_on_a_phone() -> v
 	touch.show_mode = TouchControls.ShowMode.ALWAYS
 	touch._set_shown(true)
 	assert_bool(_hud.touch_layout).is_true()
-	for window in [Vector2i(844, 390), Vector2i(667, 375), Vector2i(1280, 720)]:
+	for window in PHONE_SIZES + [Vector2i(1280, 720)]:
 		get_tree().root.size = window
 		await get_tree().process_frame
 		await get_tree().process_frame
@@ -256,7 +275,7 @@ func test_the_pause_and_bag_buttons_are_clear_of_the_minimap_and_the_parts_on_a_
 	touch._set_shown(true)
 	assert_bool(button.visible).is_true()
 	assert_bool(bag.visible).is_true()
-	for window in [Vector2i(844, 390), Vector2i(667, 375), Vector2i(1280, 720)]:
+	for window in PHONE_SIZES + [Vector2i(1280, 720)]:
 		get_tree().root.size = window
 		await get_tree().process_frame
 		await get_tree().process_frame
