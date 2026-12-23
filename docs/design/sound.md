@@ -79,6 +79,22 @@ The menus' sounds sit under the game's (kit #1100, the real keys in a game made 
 tick -46, tab and option -40 to -41, switch -41 to -42, swish -42 to -43, press -37, back -39, confirm -33 LUFS-M, all
 under the shot at -28; their players' volumes are pinned in `tests/ui/test_menu_sounds.gd`.
 
+## The game's audio plan (v1)
+
+Noah's scope (2026-12-23), inside the game's 8,000-credit ElevenLabs ceiling: **SFX plus ambient plus a round-start
+radio sting, about 2,600 credits**, and no music track in v1.
+
+- **Ambient** is the wind loop above — it already suits a night ruin, so nothing is generated for it in v1; a
+  Cinderfield-specific variant is a candidate when the map lands.
+- **SFX to generate** with the kit's `tools/audio/sfx.py` recipe (each folder's `LICENSE.md` per the kit rule): the
+  Sweeper SMG's shot set and its reload mechanics (the template's pistol and rifle sets cover the starting gun and the
+  carbine); the horde — groans, an attack swipe, a death rattle, the one zombie type's whole voice
+  ([Zombies](zombies.md)); barrier work — a plank hammered back on, a plank breaking; and the round-start radio
+  sting, ~10 s of filtered radio burst. No points-earned tick: the HUD's number is the feedback.
+- **Budget**: Noah's ~2,600-credit scope is the batch plan's ceiling; the clips above estimate nearer 600-900, so the
+  rest of the 8,000 stays unspent for playtest fixes and a Cinderfield ambience variant. Credits are read from
+  `GET /v1/user/subscription` before and after each batch (the recipe's plan, generate, encode and check steps).
+
 ## Licence of the sounds
 
 The rifle's empty clicks, reload steps and draw are GDStudio's own work (MIT, synthesised by Deadnight's code, nothing
