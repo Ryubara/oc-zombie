@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://gameplay/barrier/barrier.gd" id="1_barrier"]
+[ext_resource type="Script" path="res://addons/gds_game/hits/health.gd" id="2_health"]
+[ext_resource type="Script" path="res://addons/gds_game/interact/interactable.gd" id="3_interactable"]
+[ext_resource type="PackedScene" path="res://gameplay/net/net_entity.tscn" id="n_entity"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_plank"]
+resource_local_to_scene = true
+size = Vector3(0.12, 0.6, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plank"]
+resource_local_to_scene = true
+albedo_color = Color(0.55, 0.38, 0.22, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plank"]
+resource_local_to_scene = true
+size = Vector3(0.12, 0.6, 3)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_sensor"]
+radius = 2.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_use"]
+radius = 0.5
+
+[node name="Barrier" type="StaticBody3D"]
+script = ExtResource("1_barrier")
+
+[node name="PlankBottom" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="PlankBottom"]
+mesh = SubResource("BoxMesh_plank")
+material_override = SubResource("StandardMaterial3D_plank")
+
+[node name="Shape" type="CollisionShape3D" parent="PlankBottom"]
+shape = SubResource("BoxShape3D_plank")
+
+[node name="Health" type="Node" parent="PlankBottom"]
+script = ExtResource("2_health")
+
+[node name="PlankMiddle" type="StaticBody3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="PlankMiddle"]
+mesh = SubResource("BoxMesh_plank")
+material_override = SubResource("StandardMaterial3D_plank")
+
+[node name="Shape" type="CollisionShape3D" parent="PlankMiddle"]
+shape = SubResource("BoxShape3D_plank")
+
+[node name="Health" type="Node" parent="PlankMiddle"]
+script = ExtResource("2_health")
+
+[node name="PlankTop" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="PlankTop"]
+mesh = SubResource("BoxMesh_plank")
+material_override = SubResource("StandardMaterial3D_plank")
+
+[node name="Shape" type="CollisionShape3D" parent="PlankTop"]
+shape = SubResource("BoxShape3D_plank")
+
+[node name="Health" type="Node" parent="PlankTop"]
+script = ExtResource("2_health")
+
+[node name="ChewSensor" type="Area3D" parent="."]
+collision_layer = 64
+collision_mask = 2
+monitoring = true
+
+[node name="SensorShape" type="CollisionShape3D" parent="ChewSensor"]
+shape = SubResource("SphereShape3D_sensor")
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, 0)
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_interactable")
+prompt = "Board up"
+
+[node name="UseShape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("SphereShape3D_use")
+
+[node name="NetEntity" parent="." instance=ExtResource("n_entity")]
+metadata/net_kind = &"barrier"
