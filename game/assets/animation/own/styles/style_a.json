@@ -1,0 +1,700 @@
+{
+ "letter": "A",
+ "name": "grounded",
+ "vision": "A person's numbers: a small shift of weight, quiet breath, parts that settle at once.",
+ "overlap": {
+  "chest": [
+   2.0,
+   0.0
+  ],
+  "head": [
+   3.0,
+   0.05
+  ],
+  "upperarm": [
+   2.0,
+   0.1
+  ],
+  "forearm": [
+   2.0,
+   0.1
+  ],
+  "hand": [
+   2.0,
+   0.15
+  ]
+ },
+ "idle": {
+  "frames": 300,
+  "share": 0.66,
+  "hip_tip": 3.0,
+  "hip_turn": 2.0,
+  "shift_frames": 60,
+  "breath_frames": 100,
+  "breath_ribs": 1.0,
+  "breath_clavicle": 1.2,
+  "head_yaw": 3.0,
+  "finger_live": 4.0
+ },
+ "crouch_idle": {},
+ "crouch_walk": {},
+ "stand_to_crouch": {},
+ "crouch_to_stand": {},
+ "overlap_crouch_walk": {
+  "chest": [
+   1.0,
+   0.0
+  ],
+  "head": [
+   1.5,
+   0.05
+  ],
+  "upperarm": [
+   1.0,
+   0.1
+  ],
+  "forearm": [
+   1.5,
+   0.1
+  ],
+  "hand": [
+   1.5,
+   0.15
+  ]
+ },
+ "notes": {
+  "idle": [
+   "Shipped as gds/Idle (the recommendation): it reads as a person at rest from the game's camera, and the gaits' first frames stay close to it.",
+   "Tried: arms hanging closer (the wrist 135 mm from the thigh's line): the female's curled fingers were 47 mm inside the thigh; they keep 127 mm, and read 0 mm on both bodies."
+  ],
+  "crouch_idle": [
+   "Kept for review (the maintainer chose B on 2026-11-12): a kneeling crouch at ease. The right foot a 0.53 m step behind on its ball, turned out 26 degrees, its knee 0.25 m off the floor and the left 0.50; the hips turned 12 degrees one way and the shoulders 11 the other; the left forearm on the left thigh, the right arm hanging outside the low knee.",
+   "Could not be done: the forearm lying on the thigh's skin on every body. Its line is held 115 mm from the thigh's, which touches the Quaternius male's thicker thigh and leaves about a centimetre of air on the form bodies'; at 105 mm it was 12 mm inside his."
+  ],
+  "crouch_walk": [
+   "Kept for review (the maintainer chose B on 2026-11-11): 164 steps a minute, carried like the shipped crouch idle B, the trunk keeping half the idle's turn; the right foot tracks 18 mm wider and turns out 11 degrees for the left's 4, the left arm is carried bent 74 degrees and swings 10, the right hangs at 36 and swings 18.",
+   "Tried: the left forearm carried across the body as in the idle: the thigh that rises to the chest went 38 to 53 mm into it; both arms are carried outside their thighs.",
+   "The audit's planted rows count the frame before each landing as planted (the sole 6 mm up, inside its band of a fifth of the lift) and read 40.7 mm of wander; in the declared contacts the sole wanders 2.3 mm on the form female."
+  ],
+  "stand_to_crouch": [
+   "Kept for review (the maintainer chose B on 2026-11-12), ending on the shipped crouch idle B: 16 frames; the left sole never moves, the right foot leaves at frame 3 and lands on its ball behind at frame 10; the centre of mass drops at 0.85 of gravity at most.",
+   "Could not be done: the controller's crouch_time of 0.2 s (6 frames). The centre of mass goes down 0.45 m, which a free fall takes 9 frames over; the clip is played whole, or sped up by the tree (#1158)."
+  ],
+  "crouch_to_stand": [
+   "Shipped as gds/Crouch_To_Stand (the maintainer's choice, 2026-11-12, after B the same day), leaving the shipped crouch idle B: 16 frames; the legs drive first, the right foot leaves its ball at frame 6 and lands flat beside the left at frame 14, the trunk unfolds after; the rise stops at 0.94 of gravity.",
+   "Tried: keeping the left forearm on the thigh by a constraint all the way up: the arm jumped 40 to 63 degrees in a frame where the constraint ran out; each arm's numbers are mixed instead and open 6 and 12 degrees round the thighs."
+  ],
+  "walk": [
+   "A person's numbers at 1.7 m/s: 138 steps a minute (people take 134), a foot down 58 % of the cycle, the hips 8 degrees against the shoulders' 8, the left arm through 49 and the right through less. Shipped as gds/Walk (the maintainer's pick). Each side has its own numbers and its own timing: the right arm is held tighter with its shoulder lower and comes forward later, the right foot turns out more and its heel comes up later.",
+   "Could not be done: a knee as straight as a person's when the heel lands (ours is 23 degrees bent, a person's about 5). The step is 0.74 m on 0.83 m legs and the body is held to 37 mm of rise, so both legs cannot be straight while both feet are down."
+  ],
+  "jog": [
+   "A person's numbers at 4.0 m/s: 180 steps a minute and a foot down 30 % (people: 178 and 32 %), the centre of mass 62 mm up and down on a free fall between contacts, the hips 12 degrees against the shoulders' 19. Shipped as gds/Jog. Each side has its own numbers and its own timing: the right arm is held tighter with its shoulder lower and comes forward later, the right foot turns out more and its heel comes up later.",
+   "Could not be done: the pelvis inside the old 60 to 90 mm with a low knee lift only; it goes 79 mm because the legs' own rise is counted by the centre of mass. The audit reads the planted sole on all its skin, the heel's too, which the shin drags; on the foot's own skin it is 2.4 (2.2 on the male)."
+  ],
+  "sprint": [
+   "200 steps a minute at 6.5 m/s, a foot down 22 % (133 ms), landing on the ball of the foot with the heel up, strong forward knee drive (72 to 78 degrees thigh peak) and vertical bounce (88.8 mm), the trunk 20.4 degrees forward (pelvis 12, chest 20) with active forward left-arm drive and a steadier weapon-carrying right arm. Shipped as gds/Sprint (reworked in gdstudio #1605). Each side has its own numbers and its own timing: the right arm is held tighter with its shoulder lower and comes forward later, the right foot turns out more and its heel comes up later.",
+   "Could not be done: the forearm turned in across the chest as sprinters carry it (12 to 19 mm inside the chest on the Quaternius pair it was first tried on); it is turned 4 degrees out. Removing style A's swing_early=0/swing_ease=1 dampening restores athletic knee drive while keeping speed change at 53.4 deg/frame (limit 72) and fluidity well below ual1/Sprint."
+  ],
+  "walk_left": [
+   "Grounded: 1.2 m/s on the forward walk's 26-frame cycle; the hips stay turned 30 degrees toward the step, the open step is 0.72 m and the crossing foot lands 0.32 m past the other, in a lane 0.24 m ahead of it; the chest leans 2 degrees into the step, the forearm trails 1.5 frames and the chest 1.5.",
+   "Could not be done: both knees a third toward the step. The leading knee points 54 degrees toward it and the crossing one 13: with one turn for both, the thighs met by 50 mm as the crossing foot landed. Limbs inside limbs on the four bodies: 0.9, 3.1, 0, 0 mm (form_male's thighs meet by 2 at rest). The fingers hold their curl: these gaits play while aiming, a weapon in the hands."
+  ],
+  "walk_right": [
+   "Grounded: 1.2 m/s on the forward walk's 26-frame cycle; the hips stay turned 26 degrees toward the step, the open step is 0.77 m and the crossing foot lands 0.27 m past the other, in a lane 0.24 m ahead of it; the chest leans 1.5 degrees into the step, the forearm trails 1.5 frames and the chest 1.5.",
+   "Could not be done: both knees a third toward the step. The leading knee points 55 degrees toward it and the crossing one 12: with one turn for both, the thighs met by 50 mm as the crossing foot landed. Limbs inside limbs on the four bodies: 0, 2.8, 0, 0 mm (form_male's thighs meet by 2 at rest). The fingers hold their curl: these gaits play while aiming, a weapon in the hands."
+  ],
+  "jog_left": [
+   "Grounded: 3 m/s on the forward jog's 20-frame cycle; the hips stay turned 34 degrees toward the step, the open step is 1.31 m and the crossing foot lands 0.69 m past the other, in a lane 0.24 m ahead of it; the chest leans 4 degrees into the step, the forearm trails 1.6 frames and the chest 1.5.",
+   "Could not be done: both knees a third toward the step. The leading knee points 56 degrees toward it and the crossing one 16: with one turn for both, the thighs met by 50 mm as the crossing foot landed. Limbs inside limbs on the four bodies: 0, 2.6, 0, 0 mm (form_male's thighs meet by 2 at rest). The fingers hold their curl: these gaits play while aiming, a weapon in the hands."
+  ],
+  "jog_right": [
+   "Grounded: 3 m/s on the forward jog's 20-frame cycle; the hips stay turned 29 degrees toward the step, the open step is 1.34 m and the crossing foot lands 0.66 m past the other, in a lane 0.24 m ahead of it; the chest leans 3 degrees into the step, the forearm trails 1.6 frames and the chest 1.5.",
+   "Could not be done: both knees a third toward the step. The leading knee points 57 degrees toward it and the crossing one 14: with one turn for both, the thighs met by 50 mm as the crossing foot landed. Limbs inside limbs on the four bodies: 0, 1.6, 0, 2.6 mm (form_male's thighs meet by 2 at rest). The fingers hold their curl: these gaits play while aiming, a weapon in the hands."
+  ],
+  "walk_back": [
+   "Grounded: 1.3 m/s on the forward walk's 26-frame cycle, 0.56 m steps, a foot down 62% of the cycle; the ball of the foot lands with the heel 16 degrees up and the sole is lifted whole; the trunk leans 2 degrees forward, the hips turn 6, the pelvis rises and falls 32.2 mm; the forearm trails 1.5 frames.",
+   "Could not be done: the heel leaving last with the toes up (a forward walk played backward). The ball of the foot rose 20 mm inside its declared contact, and no source we could open says which part of the foot leaves last. Limbs inside limbs on the four bodies: 0, 1.7, 0, 0 mm. The fingers hold their curl (a weapon in the hands)."
+  ],
+  "jog_back": [
+   "Grounded: 3 m/s on the forward jog's 20-frame cycle, 1.00 m steps, a foot down 35% of the cycle; the ball of the foot lands with the heel 20 degrees up and the foot leaves over its ball, the heel 22 degrees up; the trunk leans 9 degrees forward, the hips turn 8, the pelvis rises and falls 51.6 mm; the forearm trails 1.6 frames.",
+   "Not tried: the game's 4.0 m/s. People run backward on shorter strides at a quicker step (2.5 m strides at 5.1 m/s flat out), so the clip is 3.0 m/s on the forward jog's cycle and the tree plays it faster. Limbs inside limbs on the four bodies: 0, 1.5, 0, 0 mm. The fingers hold their curl."
+  ],
+  "lean_left": [
+   "Grounded: the centre of mass 10 degrees off the upright over the reference's feet, both soles flat; the pelvis leans 5.5 degrees, the chest 11.0, the head 3.5, the ankles take what is left; the knees bend 14.4 and 7.2 degrees.",
+   "Not done here: the lean over a gait's moving feet. The difference is made on the standing reference; over a gait the legs' share moves the feet, which the tree's foot placement holds (kit #1158). Limbs inside limbs on the four bodies: 0, 3.9, 0, 0 mm."
+  ],
+  "lean_right": [
+   "Grounded: the centre of mass 10 degrees off the upright over the reference's feet, both soles flat; the pelvis leans 9.0 degrees, the chest 6.0, the head 2.0, the ankles take what is left; the knees bend 6.9 and 31.8 degrees.",
+   "Not done here: the lean over a gait's moving feet. The difference is made on the standing reference; over a gait the legs' share moves the feet, which the tree's foot placement holds (kit #1158). Limbs inside limbs on the four bodies: 0, 1.7, 0, 0 mm."
+  ],
+  "lean_fwd": [
+   "Grounded: the centre of mass 12 degrees off the upright over the reference's feet, both soles flat; the pelvis leans 9.6 degrees, the chest 15.6, the head 6.0, the ankles take what is left; the knees bend 8.2 and 15.8 degrees.",
+   "Not done here: the lean over a gait's moving feet. The difference is made on the standing reference; over a gait the legs' share moves the feet, which the tree's foot placement holds (kit #1158). Limbs inside limbs on the four bodies: 0, 2, 0, 0 mm."
+  ],
+  "lean_back": [
+   "Grounded: the centre of mass 8 degrees off the upright over the reference's feet, both soles flat; the pelvis leans 4.0 degrees, the chest 9.6, the head 1.6, the ankles take what is left; the knees bend 6.8 and 17.1 degrees.",
+   "Not done here: the lean over a gait's moving feet. The difference is made on the standing reference; over a gait the legs' share moves the feet, which the tree's foot placement holds (kit #1158). Limbs inside limbs on the four bodies: 0, 1.8, 0, 0 mm."
+  ],
+  "jump_start": [
+   "Shipped as gds/Jump_Start (the recommendation): the rise's whole 12 frames; the legs finish their stretch by frame 2.5 with the toes pointed 50 and 44 degrees, the arms float up over all 12 (the left to 48 degrees forward, the right to 26), and the last pose is Jump_Rise's first.",
+   "The game gives a take-off no frame on the floor (the capsule leaves on the tick of the press at 6.25 m/s), so no variant crouches first: at 0.2 m a frame the feet would be 0.2 to 0.4 m under the capsule."
+  ],
+  "jump_start_run_l": [
+   "Shipped as gds/Jump_Start_Run_L: from the jog's left foot strike (its frame 0) at 4 m/s, 12 frames with a push of 6; the left leg sweeps down and back 6 cm past its line, the right knee is driven 5 cm up, the left arm pumps 4 degrees more.",
+   "Could not be done: one pose of the air for each leading leg. The rise leads with the right knee, so this take-off drives the knee through and the right-strike one holds the knee that is already ahead."
+  ],
+  "jump_start_run_r": [
+   "Shipped as gds/Jump_Start_Run_R: from the jog's right foot strike (its frame 10), 12 frames with a push of 6; the right leg, just landed ahead, is drawn up into the rise's leading knee and the left, already behind, trails.",
+   "Not a mirror of the left-strike take-off: both end on the one rise pose, so this one has no push through the struck leg (3 cm of drive and trail where the other has 5 and 6)."
+  ],
+  "jump_rise": [
+   "Shipped as gds/Jump_Rise: stretched, the left leg trailing 6 degrees behind with its knee at 14 and the right thigh 24 forward with its knee at 46, the arms 48 and 26 degrees forward and apart in height.",
+   "Before kit #1369 the left arm was 96 degrees up: the take-off swung it there in 6 frames and the game's 0.15 s blend into the fall brought it 84 back down, too fast. The limbs drift 2 to 4 degrees over a 1.2 s loop."
+  ],
+  "jump_apex": [
+   "Shipped as gds/Jump_Apex: gathered, the thighs 30 and 58 degrees forward and the knees at 70 and 96, the arms floated a little higher and wider than the rise's (52 and 24 forward, 32 and 44 out).",
+   "The first apex had its hands 14 mm apart in height, which the Godot test refused as a mirror pose; the left arm went from 48 to 60 degrees forward and the right from 22 to 14."
+  ],
+  "jump_fall": [
+   "Shipped as gds/Jump_Fall, where ual1/Jump played: the left foot's ball on the capsule's bottom with its heel 14 degrees up, the right foot 0.14 m ahead and 55 mm higher, the arms 44 and 18 forward and out at 36 and 48, within 10 degrees of the rise's.",
+   "Could not be done: legs as straight as a person's before a landing (about 20 degrees at the knee). With the weight where the capsule carries it and nothing under the capsule's bottom the knees are at 41 and 55."
+  ],
+  "land_soft": [
+   "Shipped as gds/Land_Soft, where the fixed ual1/Jump_Land played: the weight goes down 0.20 m in 3 frames and is back up by frame 15; control is handed back at frame 9 (0.3 s). The right foot lands 2 frames after the left, 0.17 m ahead, and is drawn back beside it over frames 11 to 17.",
+   "Could not be done: a landing that takes all of the fall's 7.3 m/s. The body keeps 4 m/s of it on its first frame and the capsule's stop takes the rest; at 7.3 the weight would go down 0.24 m in the first frame."
+  ],
+  "land_hard": [
+   "Shipped as gds/Land_Hard, for falls from 9 m/s: down 0.36 m in 5 frames, held 3, up over 15; control at frame 20 of 38. The trunk folds 52 degrees, the right arm is held out past the knee, the right foot lands 0.22 m ahead.",
+   "Tried: the right arm forward inside the knee (22 degrees out): the hand went 37 to 62 mm into the thigh on three bodies. A dip of 0.40 m bent the left ankle 56.4 degrees, over the 55 a person's goes."
+  ],
+  "land_to_jog": [
+   "Shipped as gds/Land_To_Jog (new: the library has none): 8 frames, the left foot down for 4 with the floor passing at 4 m/s, then the jog's own flight onto its right foot strike (the jog's frame 10) at the jog's speed.",
+   "Could not be done: a contact as long as the jog's own (6 frames). The fall's pose has its foot under the body, 0.25 m behind where a jog's lands, so the contact is joined 2 frames in."
+  ],
+  "idle_to_walk": [
+   "Shipped as the recommendation until a letter is picked. A body's own start: 35 and 32 frames (left, right) over 1.14 m; it gathers 7 to 10 frames, falls forward over the standing foot and is at the walk's speed as its second foot lands, on the walk's pose as that foot strikes. The right foot is free three frames sooner than the left: the idle stands on its left leg.",
+   "Could not be done: the lean inside 5 degrees. It is 7.6 off over a step (declared 8): the push is 1.9 to 2.0 times what a fall over the feet gives, or the start would take a quarter second more."
+  ],
+  "idle_to_jog": [
+   "Shipped as the recommendation until a letter is picked. 44 and 42 frames (left, right) over 3.07 m and four landings: a slow first step, two that lengthen with the hips low and the trunk pitched by the acceleration, then the jog's own two contacts.",
+   "Could not be done: the lean inside 5 degrees (10.5, declared 12). A leg reaches 0.40 m behind the root, which holds about 3.5 m/s2; the clip peaks near 7. Tried: feet a full h a / g behind (0.8 m): half a metre out of reach."
+  ],
+  "idle_to_sprint": [
+   "Shipped as gds/Idle_To_Sprint (shortened in gdstudio #1605 to match gameplay sprint acceleration): 27 and 26 frames (left, right) over 2.98 m and three landings, driving forward into the 20.4-degree sprint lean with zero landing pop.",
+   "Could not be done: the lean inside 5 degrees (28.7, declared 32): reaching 6.5 m/s in 0.9 s averages over 7 m/s2 with the feet no further than 0.36 m behind. The sprint's own 20-degree forward lean now carries most of the visual drive without an exaggerated startup lurch."
+  ],
+  "walk_stop": [
+   "Shipped as the recommendation until a letter is picked. 30 frames, the root at rest 6 frames in over 0.19 m: the striking foot plants and takes the stop, the other closes beside it on its standing place, the first settles back onto its own, and the trunk rocks 30 % past.",
+   "Lean 4.2 degrees off (declared 7). Braking at 10 m/s2 since gdstudio #1567, as the body does."
+  ],
+  "jog_stop": [
+   "Shipped as the recommendation until a letter is picked. 28 frames, the root at rest 12 frames in over 0.80 m: one plant on the striking foot, then both standing places; the trunk is carried on over the planted leg and the hips sink 35 mm.",
+   "Could not be done: the lean inside 5 degrees (39.1, declared 40): braking at 12 m/s2 asks for 51 degrees of lean back."
+  ],
+  "sprint_stop": [
+   "Shipped as the recommendation until a letter is picked. 38 frames, the root at rest 18 frames in over 1.96 m: one brake step 0.35 m ahead, then both standing places; the trunk swings 30 % past as the root stops.",
+   "Could not be done: the lean inside 5 degrees (47.1, declared 48). Tried: the brake step 0.45 m ahead lowered the hips so soon that an entry four frames after the strike left the gait's first step by 16 mm at a knee."
+  ],
+  "turn_in_place_90": [
+   "Shipped as the recommendation until a letter is picked. 46 and 44 frames (1.5 s): the head leads the hips by 3 frames and the chest by 1.5; the foot on the turn's side steps half the angle, the other all of it, then the first finishes: three steps, as people take (2.95 over 1.72 s for a 180, Khobkhun et al. 2021).",
+   "Could not be done: the game turns the body in 0.13 s, so the tree plays the clip by the angle turned and the head-first start is cut short in play (#1415). The thighs meet 4.6 mm on form_male in the right turn (limit 5)."
+  ],
+  "jog_turn_90": [
+   "Grounded cut: the hips turn a quarter early, the outside foot plants wide, 10 frames down.",
+   "The trunk is carried 14 degrees the old way over the plant, then the body goes."
+  ],
+  "turn_in_place_180": [
+   "Shipped as the recommendation until a letter is picked. 58 and 56 frames (1.9 s, the study's 1.72): the head, then the chest, then the hips; four steps, the turn's side foot first at 0.4 of the angle, the other at 0.6, then both to their idle places turned.",
+   "Could not be done: the three steps of the study (2.95, Khobkhun et al. 2021) put the trailing thigh into the standing one; four steps keep it to 4.8 mm on form_male (limit 5). The game turns in 0.13 s, so play skips most of it (#1415)."
+  ],
+  "jog_turn_180": [
+   "Grounded: hips side-on by the plant, the outside foot lands 0.45 m ahead, 16 frames down.",
+   "The trunk is carried 38 degrees the old way over the plant (side lean limit 34, declared), then turns."
+  ],
+  "sprint_turn_180": [
+   "Grounded: three braking steps, then an 18-frame plant; the speed falls from the first step.",
+   "Carried lean 44 degrees, the most the ankle allows (55 degree cone); lean limits 36, declared."
+  ]
+ },
+ "overlap_walk": {
+  "chest": [
+   1.5,
+   0.0
+  ],
+  "head": [
+   2.0,
+   0.05
+  ],
+  "upperarm": [
+   1.0,
+   0.1
+  ],
+  "forearm": [
+   1.5,
+   0.1
+  ],
+  "hand": [
+   1.5,
+   0.15
+  ]
+ },
+ "walk": {
+  "left": {
+   "toe_out": 4.0,
+   "arm_fore": 21.0,
+   "arm_back": 24.0,
+   "elbow": 18.0
+  },
+  "right": {
+   "toe_out": 10.0,
+   "width": 0.085,
+   "arm_fore": 14.0,
+   "arm_back": 19.0,
+   "elbow": 22.0,
+   "arm_out": 9.0,
+   "pronate": 20.0,
+   "curl": [
+    30.0,
+    58.0,
+    68.0,
+    74.0,
+    78.0
+   ],
+   "roll_out": 6.83,
+   "kick_at": 0.33,
+   "arm_at": 0.5
+  },
+  "hip_turn_rest": 1.0,
+  "hip_tip_rest": 1.0,
+  "chest_turn_rest": -2.0,
+  "chest_tip_rest": 1.5,
+  "head_turn_rest": 1.5,
+  "head_tip_rest": 1.0,
+  "pelvis_waves": 3,
+  "swing_early": 0.0,
+  "swing_ease": 1.0,
+  "speed_limit": 27.0
+ },
+ "overlap_jog": {
+  "chest": [
+   1.5,
+   0.0
+  ],
+  "head": [
+   2.0,
+   0.05
+  ],
+  "upperarm": [
+   1.0,
+   0.1
+  ],
+  "forearm": [
+   1.6,
+   0.1
+  ],
+  "hand": [
+   1.6,
+   0.15
+  ]
+ },
+ "jog": {
+  "left": {
+   "toe_out": 3.0,
+   "width": 0.054,
+   "arm_fore": 34.0,
+   "arm_back": 45.0
+  },
+  "right": {
+   "toe_out": 8.0,
+   "width": 0.06,
+   "arm_fore": 25.0,
+   "arm_back": 38.0,
+   "elbow": 86.0,
+   "arm_twist": 9.0,
+   "arm_out": 15.0,
+   "arm_out_back": 15.0,
+   "shrug": 1.5,
+   "roll_out": 3.19,
+   "kick_at": 0.39,
+   "arm_at": 0.26
+  },
+  "hip_turn_rest": 1.0,
+  "hip_tip_rest": 1.0,
+  "chest_turn_rest": -2.5,
+  "chest_tip_rest": 1.5,
+  "head_turn_rest": 1.5,
+  "head_tip_rest": 1.0,
+  "swing_early": 0.0,
+  "pelvis_waves": 3,
+  "swing_ease": 1.0,
+  "lean_live": 2.0,
+  "speed_limit": 36.0
+ },
+ "overlap_sprint": {
+  "chest": [
+   1.5,
+   0.0
+  ],
+  "head": [
+   2.0,
+   0.05
+  ],
+  "upperarm": [
+   1.0,
+   0.1
+  ],
+  "forearm": [
+   1.3,
+   0.1
+  ],
+  "hand": [
+   1.4,
+   0.15
+  ]
+ },
+ "sprint": {
+  "left": {
+   "toe_out": 2.0,
+   "arm_fore": 69.0,
+   "arm_back": 45.0,
+   "elbow": 90.0
+  },
+  "right": {
+   "toe_out": 6.0,
+   "width": 0.056,
+   "arm_fore": 39.0,
+   "arm_back": 37.0,
+   "elbow": 94.0,
+   "elbow_live": 5.0,
+   "wrist_live": 2.0,
+   "arm_out": 16.0,
+   "arm_twist": -9.0,
+   "shrug": 3.5,
+   "roll_out": 2.27,
+   "kick_at": 0.37,
+   "arm_at": 0.26
+  },
+  "hip_turn_rest": 1.0,
+  "hip_tip_rest": 0.8,
+  "chest_turn_rest": -2.0,
+  "chest_tip_rest": 1.5,
+  "head_turn_rest": 1.0,
+  "head_tip_rest": 1.0,
+  "pelvis_waves": 3,
+  "lean_live": 2.0,
+  "speed_limit": 72.0
+ },
+ "walk_back": {
+  "left": {
+   "toe_out": 5.0,
+   "arm_fore": 12.0,
+   "arm_back": 10.0
+  },
+  "right": {
+   "toe_out": 10.0,
+   "width": 0.092,
+   "arm_fore": 8.0,
+   "arm_back": 7.0,
+   "elbow": 26.0,
+   "arm_out": 10.0,
+   "roll_out": 3.2,
+   "kick_at": 0.43,
+   "arm_at": 1.0,
+   "curl": [
+    30.0,
+    58.0,
+    68.0,
+    74.0,
+    78.0
+   ]
+  },
+  "hip_turn_rest": 1.0,
+  "hip_tip_rest": 1.0,
+  "chest_tip_rest": 1.5,
+  "head_tip_rest": 1.0,
+  "chest_turn_rest": -2.0,
+  "head_turn_rest": 1.5
+ },
+ "walk_left": {
+  "left": {
+   "toe_out": 5.0,
+   "arm_fore": 10.0,
+   "arm_back": 11.0
+  },
+  "right": {
+   "toe_out": 8.0,
+   "arm_fore": 7.0,
+   "arm_back": 8.0,
+   "elbow": 24.0,
+   "arm_out": 10.0,
+   "roll_out": 5.5,
+   "kick_at": 0.38,
+   "arm_at": 0.52,
+   "curl": [
+    30.0,
+    58.0,
+    68.0,
+    74.0,
+    78.0
+   ]
+  },
+  "hip_turn_rest": 1.0,
+  "hip_tip_rest": 1.0,
+  "chest_tip_rest": 1.5,
+  "head_tip_rest": 1.0,
+  "head_turn_rest": -2.0
+ },
+ "walk_right": {
+  "left": {
+   "toe_out": 4.0,
+   "arm_fore": 11.0,
+   "arm_back": 9.0,
+   "roll_out": 6.4,
+   "kick_at": 0.33
+  },
+  "right": {
+   "toe_out": 9.0,
+   "arm_fore": 6.0,
+   "arm_back": 9.0,
+   "elbow": 25.0,
+   "arm_out": 11.0,
+   "arm_at": 0.52,
+   "curl": [
+    30.0,
+    58.0,
+    68.0,
+    74.0,
+    78.0
+   ]
+  },
+  "hip_turn_rest": 1.0,
+  "hip_tip_rest": 1.0,
+  "chest_tip_rest": 1.5,
+  "head_tip_rest": 1.0,
+  "head_turn_rest": 2.5
+ },
+ "jog_back": {
+  "left": {
+   "toe_out": 4.0,
+   "arm_fore": 18.0,
+   "arm_back": 24.0
+  },
+  "right": {
+   "toe_out": 9.0,
+   "width": 0.082,
+   "arm_fore": 13.0,
+   "arm_back": 19.0,
+   "elbow": 83.0,
+   "arm_out": 16.0,
+   "shrug": 1.5,
+   "roll_out": 2.3,
+   "kick_at": 0.43,
+   "arm_at": 1.0
+  },
+  "hip_turn_rest": 1.0,
+  "hip_tip_rest": 1.0,
+  "chest_tip_rest": 1.5,
+  "head_tip_rest": 1.0,
+  "chest_turn_rest": -2.5,
+  "head_turn_rest": 1.5
+ },
+ "jog_left": {
+  "left": {
+   "toe_out": 4.0,
+   "arm_fore": 20.0,
+   "arm_back": 26.0
+  },
+  "right": {
+   "toe_out": 7.0,
+   "arm_fore": 15.0,
+   "arm_back": 21.0,
+   "elbow": 85.0,
+   "arm_out": 16.0,
+   "shrug": 1.5,
+   "roll_out": 2.8,
+   "kick_at": 0.39,
+   "arm_at": 0.32
+  },
+  "hip_turn_rest": 1.0,
+  "hip_tip_rest": 1.0,
+  "chest_tip_rest": 1.5,
+  "head_tip_rest": 1.0,
+  "head_turn_rest": -2.0,
+  "arm_at": 0.3
+ },
+ "jog_right": {
+  "left": {
+   "toe_out": 3.0,
+   "arm_fore": 21.0,
+   "arm_back": 23.0,
+   "roll_out": 3.2,
+   "kick_at": 0.34
+  },
+  "right": {
+   "toe_out": 8.0,
+   "arm_fore": 14.0,
+   "arm_back": 22.0,
+   "elbow": 86.0,
+   "arm_out": 17.0,
+   "shrug": 1.5,
+   "arm_at": 0.32
+  },
+  "hip_turn_rest": 1.0,
+  "hip_tip_rest": 1.0,
+  "chest_tip_rest": 1.5,
+  "head_tip_rest": 1.0,
+  "head_turn_rest": 2.5,
+  "arm_at": 0.3
+ },
+ "lean_left": {},
+ "lean_right": {},
+ "lean_fwd": {},
+ "lean_back": {},
+ "overlap_walk_back": {
+  "chest": [
+   1.5,
+   0.0
+  ],
+  "head": [
+   2.0,
+   0.05
+  ],
+  "upperarm": [
+   1.0,
+   0.1
+  ],
+  "forearm": [
+   1.5,
+   0.1
+  ],
+  "hand": [
+   1.5,
+   0.15
+  ]
+ },
+ "overlap_walk_left": {
+  "chest": [
+   1.5,
+   0.0
+  ],
+  "head": [
+   2.0,
+   0.05
+  ],
+  "upperarm": [
+   1.0,
+   0.1
+  ],
+  "forearm": [
+   1.5,
+   0.1
+  ],
+  "hand": [
+   1.5,
+   0.15
+  ]
+ },
+ "overlap_walk_right": {
+  "chest": [
+   1.5,
+   0.0
+  ],
+  "head": [
+   2.0,
+   0.05
+  ],
+  "upperarm": [
+   1.0,
+   0.1
+  ],
+  "forearm": [
+   1.5,
+   0.1
+  ],
+  "hand": [
+   1.5,
+   0.15
+  ]
+ },
+ "overlap_jog_back": {
+  "chest": [
+   1.5,
+   0.0
+  ],
+  "head": [
+   2.0,
+   0.05
+  ],
+  "upperarm": [
+   1.0,
+   0.1
+  ],
+  "forearm": [
+   1.6,
+   0.1
+  ],
+  "hand": [
+   1.6,
+   0.15
+  ]
+ },
+ "overlap_jog_left": {
+  "chest": [
+   1.5,
+   0.0
+  ],
+  "head": [
+   2.0,
+   0.05
+  ],
+  "upperarm": [
+   1.0,
+   0.1
+  ],
+  "forearm": [
+   1.6,
+   0.1
+  ],
+  "hand": [
+   1.6,
+   0.15
+  ]
+ },
+ "overlap_jog_right": {
+  "chest": [
+   1.5,
+   0.0
+  ],
+  "head": [
+   2.0,
+   0.05
+  ],
+  "upperarm": [
+   1.0,
+   0.1
+  ],
+  "forearm": [
+   1.6,
+   0.1
+  ],
+  "hand": [
+   1.6,
+   0.15
+  ]
+ },
+ "jump_start": {},
+ "jump_start_run": {},
+ "jump_rise": {},
+ "jump_apex": {},
+ "jump_fall": {},
+ "land_soft": {},
+ "land_hard": {},
+ "land_to_jog": {},
+ "idle_to_walk": {},
+ "idle_to_jog": {},
+ "idle_to_sprint": {},
+ "walk_stop": {},
+ "jog_stop": {},
+ "sprint_stop": {}
+}

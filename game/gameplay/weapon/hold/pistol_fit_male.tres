@@ -1,0 +1,231 @@
+[gd_resource type="Resource" script_class="HoldFit" format=3]
+
+[ext_resource type="Script" path="res://gameplay/weapon/hold/hand_pose.gd" id="1_mew4d"]
+[ext_resource type="Script" path="res://gameplay/weapon/hold/hold_fit.gd" id="2_u3yc4"]
+[ext_resource type="Script" path="res://gameplay/weapon/hold/hand_pose_way.gd" id="3_u3yc4"]
+
+[sub_resource type="Resource" id="Resource_mew4d"]
+script = ExtResource("1_mew4d")
+rotations = Dictionary[StringName, Quaternion]({
+&"index_01_l": Quaternion(0.44325, 0.66931, -0.22809, 0.55093),
+&"index_02_l": Quaternion(0.03272, 0, 0, 0.99946),
+&"index_03_l": Quaternion(0.02181, 0, 0, 0.99976),
+&"middle_01_l": Quaternion(0.27227, 0.56209, -0.42902, 0.65259),
+&"middle_02_l": Quaternion(0.30694, 0.00046, 0.00144, 0.95173),
+&"middle_03_l": Quaternion(0.20151, -0.00023, -0.00111, 0.97949),
+&"pinky_01_l": Quaternion(0.45052, 0.40131, -0.5822, 0.545),
+&"pinky_02_l": Quaternion(0.63417, -0.00053, -0.00064, 0.77319),
+&"pinky_03_l": Quaternion(0.38258, 0.00023, 0.00056, 0.92392),
+&"ring_01_l": Quaternion(-0.50417, -0.45904, 0.53785, -0.49579),
+&"ring_02_l": Quaternion(0.6465, 1e-05, 1e-05, 0.76291),
+&"ring_03_l": Quaternion(0.42742, -0.00046, -0.00096, 0.90405),
+&"thumb_01_l": Quaternion(0.03624, 0.89608, 0.42383, -0.12685),
+&"thumb_02_l": Quaternion(0.40934, -0.03228, -0.07146, 0.90901),
+&"thumb_03_l": Quaternion(0.35044, -0.00011, -0.00053, 0.93659)
+})
+
+[sub_resource type="Resource" id="Resource_u3yc4"]
+script = ExtResource("1_mew4d")
+rotations = Dictionary[StringName, Quaternion]({
+&"index_01_l": Quaternion(0.5884, 0.56975, -0.4188, 0.39215),
+&"index_02_l": Quaternion(0.03272, 0, 0, 0.99946),
+&"index_03_l": Quaternion(0.02181, 0, 0, 0.99976),
+&"middle_01_l": Quaternion(0.4559, 0.40706, -0.57819, 0.54051),
+&"middle_02_l": Quaternion(0.30694, 0.00046, 0.00144, 0.95173),
+&"middle_03_l": Quaternion(0.20151, -0.00023, -0.00111, 0.97949),
+&"pinky_01_l": Quaternion(0.45052, 0.40131, -0.5822, 0.545),
+&"pinky_02_l": Quaternion(0.63417, -0.00053, -0.00064, 0.77319),
+&"pinky_03_l": Quaternion(0.38258, 0.00023, 0.00056, 0.92392),
+&"ring_01_l": Quaternion(0.45904, 0.41042, -0.57581, 0.53785),
+&"ring_02_l": Quaternion(0.6465, 1e-05, 1e-05, 0.76291),
+&"ring_03_l": Quaternion(0.42742, -0.00046, -0.00096, 0.90405),
+&"thumb_01_l": Quaternion(0.04818, 0.92564, 0.37533, 2e-05),
+&"thumb_02_l": Quaternion(0.487, -0.03839, -0.06837, 0.86987),
+&"thumb_03_l": Quaternion(0.35044, -0.00011, -0.00053, 0.93659)
+})
+
+[sub_resource type="Resource" id="Resource_vcmdo"]
+script = ExtResource("1_mew4d")
+rotations = Dictionary[StringName, Quaternion]({
+&"index_01_r": Quaternion(0.08311, -0.70468, -0.05855, 0.7022),
+&"index_02_r": Quaternion(0.00873, 0, 0, 0.99996),
+&"index_03_r": Quaternion(0, 0, 0, 1),
+&"middle_01_r": Quaternion(-0.00899, -0.68763, 0.16481, 0.70705),
+&"middle_02_r": Quaternion(0.50566, -0.00077, -0.00131, 0.86273),
+&"middle_03_r": Quaternion(0.33792, 0.00038, 0.00106, 0.94118),
+&"pinky_01_r": Quaternion(0.03644, -0.70695, -0.01485, 0.70616),
+&"pinky_02_r": Quaternion(0.41668, 0.00035, 0.00076, 0.90905),
+&"pinky_03_r": Quaternion(0.32557, -0.0002, -0.00058, 0.94552),
+&"ring_01_r": Quaternion(0.09205, -0.70613, 0.03726, 0.70109),
+&"ring_02_r": Quaternion(0.49052, -1e-05, -1e-05, 0.87143),
+&"ring_03_r": Quaternion(0.32763, 0.00035, 0.00101, 0.94481),
+&"thumb_01_r": Quaternion(-0.17229, 0.87277, 0.26399, -0.3727),
+&"thumb_02_r": Quaternion(0.5074, -0.00439, -0.0076, 0.86167),
+&"thumb_03_r": Quaternion(0.00025, -8e-05, 0.00053, 1)
+})
+turns = Dictionary[StringName, Quaternion]({
+&"hand_r": Quaternion(-0.24271, -0.01531, 0.09833, 0.96498)
+})
+
+[sub_resource type="Resource" id="Resource_k0e3b"]
+script = ExtResource("1_mew4d")
+rotations = Dictionary[StringName, Quaternion]({
+&"index_01_l": Quaternion(0.11214, 0.69816, -0.11214, 0.69816),
+&"index_02_l": Quaternion(0.5628, 0, 0, 0.82659),
+&"index_03_l": Quaternion(0.37865, 0, 0, 0.92554),
+&"middle_01_l": Quaternion(0.33763, 0.60465, -0.3666, 0.62129),
+&"middle_02_l": Quaternion(0.30694, 0.00046, 0.00144, 0.95173),
+&"middle_03_l": Quaternion(0.20151, -0.00023, -0.00111, 0.97949),
+&"pinky_01_l": Quaternion(0.4529, 0.41392, -0.5733, 0.54303),
+&"pinky_02_l": Quaternion(0.35429, -0.0003, -0.00078, 0.93513),
+&"pinky_03_l": Quaternion(0.23345, 0.00014, 0.00059, 0.97237),
+&"ring_01_l": Quaternion(0.43878, 0.53853, -0.45825, 0.5545),
+&"ring_02_l": Quaternion(0.59832, 1e-05, 1e-05, 0.80125),
+&"ring_03_l": Quaternion(0.40474, -0.00043, -0.00098, 0.91443),
+&"thumb_01_l": Quaternion(-0.01977, 0.9389, 0.31858, 0.1288),
+&"thumb_02_l": Quaternion(0.32936, -0.01156, -0.03288, 0.94356),
+&"thumb_03_l": Quaternion(0.19105, -2e-05, -0.00054, 0.98158)
+})
+
+[sub_resource type="Resource" id="Resource_pauhu"]
+script = ExtResource("1_mew4d")
+rotations = Dictionary[StringName, Quaternion]({
+&"index_01_r": Quaternion(0.03393, -0.67799, -0.20083, 0.70629),
+&"index_02_r": Quaternion(0.42854, 0, 0, 0.90352),
+&"index_03_r": Quaternion(-0.00654, 0, 0, 0.99998),
+&"middle_01_r": Quaternion(-0.03982, -0.70444, 0.06136, 0.70598),
+&"middle_02_r": Quaternion(0.61738, -0.00093, -0.00119, 0.78666),
+&"middle_03_r": Quaternion(0.26093, 0.00029, 0.00109, 0.96536),
+&"pinky_01_r": Quaternion(-0.14455, -0.70711, 0.00057, 0.69217),
+&"pinky_02_r": Quaternion(0.55012, 0.00046, 0.0007, 0.83509),
+&"pinky_03_r": Quaternion(0.19723, -0.00012, -0.0006, 0.98036),
+&"ring_01_r": Quaternion(-0.01105, -0.70674, -0.02289, 0.70702),
+&"ring_02_r": Quaternion(0.61394, -1e-05, -1e-05, 0.78935),
+&"ring_03_r": Quaternion(0.22708, 0.00024, 0.00104, 0.97388),
+&"thumb_01_r": Quaternion(-0.36623, 0.77692, 0.29891, 0.41584),
+&"thumb_02_r": Quaternion(0.18295, 0.04574, 0.23751, 0.9529),
+&"thumb_03_r": Quaternion(0.29469, 8e-05, 0.00053, 0.95559)
+})
+
+[sub_resource type="Resource" id="Resource_278gp"]
+script = ExtResource("1_mew4d")
+rotations = Dictionary[StringName, Quaternion]({
+&"index_01_r": Quaternion(-0.01234, -0.66757, -0.23313, 0.707),
+&"index_02_r": Quaternion(0.48672, 0, 0, 0.87356),
+&"index_03_r": Quaternion(-0.35429, 0, 0, 0.93514)
+})
+
+[sub_resource type="Resource" id="Resource_6s6wm"]
+script = ExtResource("1_mew4d")
+rotations = Dictionary[StringName, Quaternion]({
+&"index_01_l": Quaternion(0.05548, 0.66233, -0.24763, 0.70492),
+&"index_02_l": Quaternion(0.12187, 0, 0, 0.99255),
+&"index_03_l": Quaternion(0.35837, 0, 0, 0.93358),
+&"middle_01_l": Quaternion(0.30047, 0.65279, -0.27178, 0.64009),
+&"middle_02_l": Quaternion(0.2398, 0.00036, 0.00147, 0.97082),
+&"middle_03_l": Quaternion(0.15643, -0.00018, -0.00112, 0.98769),
+&"pinky_01_l": Quaternion(0.1555, 0.69089, -0.15059, 0.68979),
+&"pinky_02_l": Quaternion(0.27144, -0.00023, -0.0008, 0.96245),
+&"pinky_03_l": Quaternion(0.16074, 0.0001, 0.0006, 0.987),
+&"ring_01_l": Quaternion(0.2789, 0.67704, -0.20402, 0.64978),
+&"ring_02_l": Quaternion(0.17794, 0, 1e-05, 0.98404),
+&"ring_03_l": Quaternion(0.27773, -0.0003, -0.00103, 0.96066),
+&"thumb_01_l": Quaternion(-0.0984, 0.84336, 0.46239, -0.25547),
+&"thumb_02_l": Quaternion(0.0516, -0.00805, -0.15186, 0.98702),
+&"thumb_03_l": Quaternion(0.15883, -1e-05, -0.00054, 0.98731)
+})
+
+[sub_resource type="Resource" id="Resource_obf3k"]
+script = ExtResource("1_mew4d")
+rotations = Dictionary[StringName, Quaternion]({
+&"index_01_l": Quaternion(0.17704, 0.66233, -0.24763, 0.68458),
+&"index_02_l": Quaternion(0.37461, 0, 0, 0.92718),
+&"index_03_l": Quaternion(0.35837, 0, 0, 0.93358),
+&"middle_01_l": Quaternion(0.35512, 0.62662, -0.32764, 0.61146),
+&"middle_02_l": Quaternion(0.2398, 0.00036, 0.00147, 0.97082),
+&"middle_03_l": Quaternion(0.15643, -0.00018, -0.00112, 0.98769),
+&"pinky_01_l": Quaternion(0.21503, 0.67513, -0.21023, 0.67362),
+&"pinky_02_l": Quaternion(0.27144, -0.00023, -0.0008, 0.96245),
+&"pinky_03_l": Quaternion(0.16074, 0.0001, 0.0006, 0.987),
+&"ring_01_l": Quaternion(0.33447, 0.65668, -0.26226, 0.623),
+&"ring_02_l": Quaternion(0.17794, 0, 1e-05, 0.98404),
+&"ring_03_l": Quaternion(0.27773, -0.0003, -0.00103, 0.96066),
+&"thumb_01_l": Quaternion(-0.01062, 0.90659, 0.30255, -0.29403),
+&"thumb_02_l": Quaternion(0.0516, -0.00805, -0.15186, 0.98702),
+&"thumb_03_l": Quaternion(0.15883, -1e-05, -0.00054, 0.98731)
+})
+
+[sub_resource type="Resource" id="Resource_gvhcx"]
+script = ExtResource("1_mew4d")
+rotations = Dictionary[StringName, Quaternion]({
+&"thumb_01_r": Quaternion(-0.6068, 0.73859, 0.26258, -0.13164),
+&"thumb_02_r": Quaternion(0.04703, 0.01727, 0.34154, 0.93853),
+&"thumb_03_r": Quaternion(0.20815, 3e-05, 0.00054, 0.9781)
+})
+
+[sub_resource type="Resource" id="Resource_03e2b"]
+script = ExtResource("1_mew4d")
+rotations = Dictionary[StringName, Quaternion]({
+&"thumb_01_r": Quaternion(-0.45016, 0.83114, 0.0488, 0.32277),
+&"thumb_02_r": Quaternion(-0.03432, -0.00686, 0.1992, 0.97933),
+&"thumb_03_r": Quaternion(0.27588, 7e-05, 0.00054, 0.96119)
+})
+
+[sub_resource type="Resource" id="Resource_exss0"]
+script = ExtResource("1_mew4d")
+rotations = Dictionary[StringName, Quaternion]({
+&"index_01_r": Quaternion(0.0647, -0.68381, -0.18003, 0.70414),
+&"index_02_r": Quaternion(0.31316, 0, 0, 0.9497),
+&"index_03_r": Quaternion(0.20578, 0, 0, 0.9786)
+})
+
+[sub_resource type="Resource" id="Resource_yxt0o"]
+script = ExtResource("1_mew4d")
+rotations = Dictionary[StringName, Quaternion]({
+&"index_01_r": Quaternion(0.00041307256, -0.6400616, -0.22163327, 0.7356628),
+&"index_02_r": Quaternion(0.21643962, 1.2992998e-08, 3.4162614e-08, 0.976296),
+&"index_03_r": Quaternion(0.19080903, -1.8985906e-09, -9.766798e-09, 0.9816273)
+})
+
+[sub_resource type="Resource" id="Resource_s413v"]
+script = ExtResource("1_mew4d")
+rotations = Dictionary[StringName, Quaternion]({
+&"index_01_r": Quaternion(0.006171567, -0.66655105, -0.23603709, 0.70707715),
+&"index_02_r": Quaternion(0.31730467, 1.6492786e-08, 3.261733e-08, 0.94832367),
+&"index_03_r": Quaternion(0.21643962, -2.1536046e-09, -9.713751e-09, 0.976296)
+})
+
+[sub_resource type="Resource" id="Resource_n7ewd"]
+script = ExtResource("3_u3yc4")
+poses = Array[ExtResource("1_mew4d")]([SubResource("Resource_yxt0o"), SubResource("Resource_s413v")])
+
+[sub_resource type="Resource" id="Resource_i26lc"]
+script = ExtResource("1_mew4d")
+rotations = Dictionary[StringName, Quaternion]({
+&"index_01_r": Quaternion(0.04009, -0.67711, -0.20379, 0.70597),
+&"index_02_r": Quaternion(0.13053, 0, 0, 0.99144),
+&"index_03_r": Quaternion(0.17365, 0, 0, 0.98481)
+})
+
+[resource]
+script = ExtResource("2_u3yc4")
+body = "form_male.glb"
+seat = Transform3D(-0.17458, -0.06553, -0.98248, -0.93147, -0.31248, 0.18633, -0.31917, 0.94771, -0.00647, -0.03126, 0.10996, -0.01047)
+support_hand = Transform3D(0.25184, -0.83474, -0.4897, 0.06206, -0.49101, 0.86888, -0.96576, -0.24925, -0.07184, 0.04706, 0.05392, 0.07058)
+magazine_hand = Transform3D(0.14878, -0.93604, -0.31892, 0.95863, 0.05744, 0.27872, -0.24261, -0.34717, 0.90583, 0.07793, -0.07478, 0.00823)
+support_way = Vector3(-0.00215, -0.03, 0.05192)
+grip_pose = SubResource("Resource_vcmdo")
+trigger_pose = SubResource("Resource_exss0")
+trigger_way_pose = SubResource("Resource_i26lc")
+thumb_pose = SubResource("Resource_gvhcx")
+thumb_way_pose = SubResource("Resource_03e2b")
+support_pose = SubResource("Resource_obf3k")
+magazine_pose = SubResource("Resource_k0e3b")
+open_pose = SubResource("Resource_6s6wm")
+one_hand_pose = SubResource("Resource_pauhu")
+one_hand_way_pose = SubResource("Resource_278gp")
+carry_pose = SubResource("Resource_u3yc4")
+carry_open_pose = SubResource("Resource_mew4d")
+magazine_approach = Vector3(0.03723, -0.11408, 0)
+carry_release = Vector2(0.3, 0.6)
+trigger_way = SubResource("Resource_n7ewd")

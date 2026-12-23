@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://gameplay/character/character_dressed.tscn" id="1_dressed"]
+[ext_resource type="Script" path="res://gameplay/player/player.gd" id="2_player"]
+[ext_resource type="Resource" path="res://gameplay/player/player_tuning.tres" id="3_tuning"]
+[ext_resource type="Script" path="res://gameplay/player/player_input.gd" id="4_input"]
+[ext_resource type="Resource" path="res://gameplay/player/prone_tuning.tres" id="5_prone"]
+[ext_resource type="Resource" path="res://gameplay/player/slide_tuning.tres" id="6_slide"]
+[ext_resource type="Resource" path="res://gameplay/player/peek_tuning.tres" id="6_peek"]
+[ext_resource type="Script" path="res://addons/gds_game/inventory/inventory.gd" id="7_inventory"]
+[ext_resource type="Script" path="res://addons/gds_game/inventory/item_stack.gd" id="8_stack"]
+[ext_resource type="Resource" path="res://gameplay/inventory/coin.tres" id="9_coin"]
+[ext_resource type="Resource" path="res://gameplay/inventory/bandage.tres" id="10_bandage"]
+[ext_resource type="Script" path="res://addons/gds_game/inventory/item_def.gd" id="11_def"]
+[ext_resource type="Script" path="res://gameplay/ai/relations/ai_faction_member.gd" id="ai_faction_member"]
+[ext_resource type="Script" path="res://addons/gds_game/inventory/hotbar.gd" id="12_hotbar"]
+[ext_resource type="Script" path="res://gameplay/character/item_use.gd" id="13_item_use"]
+[ext_resource type="AudioStream" path="res://gameplay/inventory/bandage_use.tres" id="14_bandage_sound"]
+[ext_resource type="Script" path="res://gameplay/character/corpse_nudge.gd" id="13_nudge"]
+
+[sub_resource type="Resource" id="ItemStack_bandages"]
+script = ExtResource("8_stack")
+item = ExtResource("10_bandage")
+count = 3
+
+[node name="Player" node_paths=PackedStringArray("controller", "inventory") instance=ExtResource("1_dressed")]
+script = ExtResource("2_player")
+tuning = ExtResource("3_tuning")
+prone_tuning = ExtResource("5_prone")
+slide_tuning = ExtResource("6_slide")
+peek_tuning = ExtResource("6_peek")
+controller = NodePath("PlayerInput")
+inventory = NodePath("Inventory")
+
+[node name="PlayerInput" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("4_input")
+player = NodePath("..")
+
+[node name="Inventory" type="Node" parent="." node_paths=PackedStringArray("drop_origin")]
+script = ExtResource("7_inventory")
+start_items = Array[ExtResource("8_stack")]([SubResource("ItemStack_bandages")])
+catalog = Array[ExtResource("11_def")]([ExtResource("9_coin"), ExtResource("10_bandage")])
+drop_origin = NodePath("../Model")
+
+[node name="Hotbar" type="Node" parent="." node_paths=PackedStringArray("inventory")]
+script = ExtResource("12_hotbar")
+start_items = Array[Resource]([ExtResource("10_bandage")])
+inventory = NodePath("../Inventory")
+
+[node name="ItemUse" type="Node" parent="." node_paths=PackedStringArray("character", "hotbar", "sound")]
+script = ExtResource("13_item_use")
+character = NodePath("..")
+hotbar = NodePath("../Hotbar")
+sound = NodePath("../UseSound")
+
+[node name="UseSound" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+stream = ExtResource("14_bandage_sound")
+volume_db = -14.0
+bus = &"SFX"
+
+[node name="AiFactionMember" type="Node" parent="."]
+script = ExtResource("ai_faction_member")
+faction = &"player"
+
+[node name="CorpseNudge" type="Node" parent="." node_paths=PackedStringArray("body")]
+script = ExtResource("13_nudge")
+body = NodePath("..")

@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://gameplay/pickup/pickup.gd" id="1_pickup"]
+[ext_resource type="AudioStream" path="res://assets/audio/coin/coin_pickup_1.ogg" id="c1"]
+[ext_resource type="AudioStream" path="res://assets/audio/coin/coin_pickup_2.ogg" id="c2"]
+[ext_resource type="AudioStream" path="res://assets/audio/coin/coin_pickup_3.ogg" id="c3"]
+[ext_resource type="AudioStream" path="res://assets/audio/coin/coin_pickup_4.ogg" id="c4"]
+[ext_resource type="Script" path="res://core/minimap/minimap_marker.gd" id="9_marker"]
+[ext_resource type="PackedScene" path="res://gameplay/net/net_entity.tscn" id="n_entity"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_gem"]
+resource_local_to_scene = true
+radius = 0.25
+height = 0.5
+radial_segments = 6
+rings = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gem"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0.78, 0.2, 1)
+emission_enabled = true
+emission = Color(1, 0.78, 0.2, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_touch"]
+resource_local_to_scene = true
+radius = 0.375
+
+[node name="Pickup" type="Area3D"]
+collision_layer = 64
+collision_mask = 2
+script = ExtResource("1_pickup")
+sounds = Array[AudioStream]([ExtResource("c1"), ExtResource("c2"), ExtResource("c3"), ExtResource("c4")])
+
+[node name="Visual" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+material_override = SubResource("StandardMaterial3D_gem")
+mesh = SubResource("SphereMesh_gem")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+unique_name_in_owner = true
+shape = SubResource("SphereShape3D_touch")
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+volume_db = -16.0
+bus = &"SFX"
+
+[node name="MinimapMarker" type="Node" parent="."]
+script = ExtResource("9_marker")
+color = Color(1, 0.78, 0.2, 1)
+size = 10.0
+kind = &"pickup"
+
+[node name="NetEntity" parent="." instance=ExtResource("n_entity")]
+metadata/net_kind = &"pickup"

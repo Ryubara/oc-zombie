@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="HandPose" format=3]
+
+[ext_resource type="Script" path="res://gameplay/weapon/hold/hand_pose.gd" id="1_ybhxg"]
+
+[resource]
+script = ExtResource("1_ybhxg")
+rotations = Dictionary[StringName, Quaternion]({
+&"index_01_l": Quaternion(0.35355, 0.61237, -0.35355, 0.61237),
+&"index_02_l": Quaternion(0.17365, 0, 0, 0.98481),
+&"index_03_l": Quaternion(0.08716, 0, 0, 0.99619),
+&"middle_01_l": Quaternion(0.23774, 0.65968, -0.2546, 0.66594),
+&"middle_02_l": Quaternion(0.45787, 0.00069, 0.00135, 0.88902),
+&"middle_03_l": Quaternion(0.30486, -0.00034, -0.00108, 0.9524),
+&"pinky_01_l": Quaternion(0.43489, 0.41766, -0.57058, 0.55756),
+&"pinky_02_l": Quaternion(0.42657, -0.00036, -0.00075, 0.90445),
+&"pinky_03_l": Quaternion(0.28192, 0.00017, 0.00058, 0.95944),
+&"ring_01_l": Quaternion(0.39648, 0.63339, -0.31435, 0.58549),
+&"ring_02_l": Quaternion(0.57358, 1e-05, 1e-05, 0.81915),
+&"ring_03_l": Quaternion(0.38671, -0.00041, -0.00098, 0.9222),
+&"thumb_01_l": Quaternion(-0.02751, 0.87455, 0.27205, 0.4005),
+&"thumb_02_l": Quaternion(0.24593, -0.00704, -0.02742, 0.96888),
+&"thumb_03_l": Quaternion(0.36673, -0.00012, -0.00053, 0.93033)
+})

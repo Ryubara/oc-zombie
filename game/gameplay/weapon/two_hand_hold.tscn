@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://gameplay/weapon/two_hand_hold.gd" id="1_hold"]
+
+[node name="TwoHandHold" type="Node3D"]
+script = ExtResource("1_hold")
+
+[node name="Pivot" type="Node3D" parent="."]
+editor_description = "Not physics-interpolated: TwoHandHold places it in the skeleton's update, outside the physics tick, so interpolated it would be drawn a frame behind the hands (gdstudio #1464, #1473)."
+physics_interpolation_mode = 2
+transform = Transform3D(0.9396926, 0, 0.34202012, 0.1961747, 0.81915206, -0.53898555, -0.28016648, 0.57357645, 0.76975113, -0.120263, 1.330504, 0.059772998)
+
+[node name="RightPole" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.3, -0.4)
+gizmo_extents = 0.05
+
+[node name="LeftPole" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -0.8, -0.2)
+gizmo_extents = 0.05
+
+[node name="RightPoleLeft" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.8, 0.3)
+gizmo_extents = 0.05

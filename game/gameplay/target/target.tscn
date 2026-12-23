@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://gameplay/target/target.gd" id="1_target"]
+[ext_resource type="Script" path="res://addons/gds_game/hits/health.gd" id="2_health"]
+[ext_resource type="Script" path="res://core/minimap/minimap_marker.gd" id="9_marker"]
+[ext_resource type="Texture2D" path="res://assets/ui/minimap/diamond.png" id="9_diamond"]
+[ext_resource type="PackedScene" path="res://gameplay/net/net_entity.tscn" id="n_entity"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_post"]
+resource_local_to_scene = true
+size = Vector3(0.1, 1, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_post"]
+albedo_color = Color(0.3, 0.3, 0.33, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_board"]
+resource_local_to_scene = true
+top_radius = 0.5
+bottom_radius = 0.5
+height = 0.08
+radial_segments = 32
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_board"]
+resource_local_to_scene = true
+albedo_color = Color(0.9, 0.25, 0.2, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_board"]
+resource_local_to_scene = true
+height = 0.08
+radius = 0.5
+
+[node name="Target" type="StaticBody3D"]
+script = ExtResource("1_target")
+metadata/surface = &"target"
+
+[node name="Post" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+material_override = SubResource("StandardMaterial3D_post")
+mesh = SubResource("BoxMesh_post")
+
+[node name="Pivot" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Board" type="MeshInstance3D" parent="Pivot"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.06)
+material_override = SubResource("StandardMaterial3D_board")
+mesh = SubResource("CylinderMesh_board")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1, 0.06)
+shape = SubResource("CylinderShape3D_board")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+max_value = 1.0
+
+[node name="MinimapMarker" type="Node" parent="."]
+script = ExtResource("9_marker")
+icon = ExtResource("9_diamond")
+color = Color(0.95, 0.3, 0.25, 1)
+size = 12.0
+kind = &"target"
+
+[node name="NetEntity" parent="." instance=ExtResource("n_entity")]
+metadata/net_kind = &"target"

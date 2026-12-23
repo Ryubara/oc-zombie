@@ -1,0 +1,49 @@
+{
+ "clips_file": "vault_quaternius.glb",
+ "sha256": "4a3c236d942750454a3deca8677fda5b1e4c066fb5f3274c502cdaa62d6909f2",
+ "measure_sha256": "1797ff617610ae39f922b2c3d2f5d8f0c7c6869b9cbb69bba30d60fd7c1fc4f4",
+ "bodies_sha256": {
+  "mannequin_female": "2ee6cc3fe888d9b144afa8cc4b2ab7bfc5d13a0d5b7548df777f61f64ad65fa6",
+  "mannequin_male": "0a67bc1965336dff6d6e61c997719dcae2824b00b97c130d18acbbca31e7dcc6"
+ },
+ "fps": 24,
+ "limit_mm": 5.0,
+ "clips": {
+  "Vault_High": {
+   "mannequin_female": {
+    "deepest_mm": 0.0,
+    "frame": null,
+    "pair": null
+   },
+   "mannequin_male": {
+    "deepest_mm": 3.1,
+    "frame": 19,
+    "pair": "foot_l in foot_r"
+   }
+  },
+  "Vault_Land": {
+   "mannequin_female": {
+    "deepest_mm": 0.0,
+    "frame": null,
+    "pair": null
+   },
+   "mannequin_male": {
+    "deepest_mm": 0.0,
+    "frame": null,
+    "pair": null
+   }
+  },
+  "Vault_Low": {
+   "mannequin_female": {
+    "deepest_mm": 0.0,
+    "frame": null,
+    "pair": null
+   },
+   "mannequin_male": {
+    "deepest_mm": 0.0,
+    "frame": null,
+    "pair": null
+   }
+  }
+ }
+}

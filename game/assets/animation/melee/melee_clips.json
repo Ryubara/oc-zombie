@@ -1,0 +1,2896 @@
+{
+  "fps": 30,
+  "units": "metres and seconds from the clip's start; places are [left, forward, up] from the character's root; reach is how far the striking point is in front of the chest (the spine_03 joint) at contact",
+  "measured": {
+    "file": "melee.glb",
+    "sha256": "9110f57c99d5eb6662bfd6cea4dfe23c5c304159121e401247be40dd3a3827c1",
+    "overlap_limit_mm": 5.0,
+    "gun_limit_mm": 5.0,
+    "join_limit_mm": 10.0,
+    "snap_limit_m_s": {
+      "hand": 6.5,
+      "lowerarm": 6.0,
+      "upperarm": 2.0,
+      "Head": 1.0,
+      "spine_03": 1.0
+    },
+    "hit_window_m": 0.1,
+    "measure_sha256": "1797ff617610ae39f922b2c3d2f5d8f0c7c6869b9cbb69bba30d60fd7c1fc4f4",
+    "bodies_sha256": {
+      "form_female": "8aaf3c4dc9a853a685b3a1575836b6f3b6603f2b20e3a87675cc6b53fbfdeaec",
+      "form_male": "849173d1d1bf583ff7135713da7ddfdebcabc7b709c93476fd4c67d0790cbe3d"
+    },
+    "played_back_mm": 0.001,
+    "pistol_hold_mm": {
+      "female": {
+        "carried": 0.0,
+        "hand_on_grip": 4.3,
+        "in_the_head": 74.5
+      },
+      "male": {
+        "carried": 0.0,
+        "hand_on_grip": 5.3,
+        "in_the_head": 77.3
+      },
+      "butt_off_the_pistol": 0.0,
+      "slide_off_the_pistol": 0.0
+    },
+    "rifle_hold_mm": {
+      "female": {
+        "carried": 0.0,
+        "hand_on_grip": 6.4,
+        "hand_on_hand_guard": 3.6,
+        "left_hand_off_mm": 0.0,
+        "in_the_head": 78.4
+      },
+      "male": {
+        "carried": 0.0,
+        "hand_on_grip": 6.7,
+        "hand_on_hand_guard": 2.7,
+        "left_hand_off_mm": 0.0,
+        "in_the_head": 83.1
+      },
+      "butt_off_the_rifle": 0.0,
+      "heel_off_the_rifle": 0.0,
+      "side_off_the_rifle": 6.0
+    }
+  },
+  "gun_points": {
+    "butt": [
+      0.016,
+      -0.052,
+      0.0
+    ],
+    "slide": [
+      -0.15,
+      0.12,
+      -0.02
+    ]
+  },
+  "rifle_points": {
+    "butt": [
+      0.257,
+      0.095,
+      0.0
+    ],
+    "heel": [
+      0.257,
+      0.16,
+      0.0
+    ],
+    "side": [
+      -0.1,
+      0.1,
+      -0.036
+    ]
+  },
+  "rifle_picks": {
+    "Melee_Rifle_Butt_Stroke": "A",
+    "Melee_Rifle_Butt_Jab": "A",
+    "Melee_Rifle_Smash": "A"
+  },
+  "clips": {
+    "Melee_Pistol_Backhand": {
+      "length": 0.7,
+      "frames": 21,
+      "loop": false,
+      "weapon": "pistol",
+      "joins": "Pistol_Idle_Loop",
+      "what": "the pistol across to the left shoulder and out level to the right, the slide's flat leading",
+      "contact": 0.2667,
+      "hit_start": 0.249,
+      "hit_end": 0.296,
+      "striking_bone": "hand_r",
+      "striking_point": "the pistol's slide (gun_points, in the Pistol node's space)",
+      "reach": 0.592,
+      "point_at_contact": [
+        -0.0262,
+        0.5361,
+        1.6555
+      ],
+      "into_contact_m_s": 5.65,
+      "male": {
+        "reach": 0.634,
+        "point": [
+          -0.042,
+          0.5783,
+          1.6963
+        ],
+        "hit_start": 0.2498,
+        "hit_end": 0.294
+      },
+      "checks": {
+        "join_mm": {
+          "first": [
+            0.0,
+            null
+          ],
+          "last": [
+            0.0,
+            null
+          ]
+        },
+        "straightest_arm": [
+          0.965,
+          8,
+          "r"
+        ],
+        "wind_up_lean_back": {
+          "chest_deg": [
+            0.0,
+            null
+          ],
+          "head_deg": [
+            0.0,
+            null
+          ],
+          "head_back_mm": [
+            0.0,
+            null
+          ]
+        },
+        "wrist_bend_deg": [
+          28.1,
+          20,
+          "l"
+        ],
+        "overlap_mm": {
+          "female": [
+            0.0,
+            null,
+            null
+          ],
+          "male": [
+            0.0,
+            null,
+            null
+          ]
+        },
+        "gun_in_body_mm": {
+          "female": [
+            0.0,
+            null,
+            null
+          ],
+          "male": [
+            0.0,
+            null,
+            null
+          ]
+        },
+        "joined_pose_mm": {
+          "female": {
+            "hand_l in hand_r": 14.4,
+            "deepest_while_fading": [
+              14.4,
+              0,
+              "hand_l in hand_r"
+            ]
+          },
+          "male": {
+            "hand_l in hand_r": 8.1,
+            "pistol in hand_l": 7.8,
+            "deepest_while_fading": [
+              12.7,
+              1,
+              "hand_l in hand_r"
+            ]
+          }
+        },
+        "gun_nearest_head_or_trunk_mm": {
+          "female": [
+            53.8,
+            5
+          ],
+          "male": [
+            61.4,
+            5
+          ]
+        },
+        "snap_m_s": {
+          "spine_03": [
+            0.11,
+            5
+          ],
+          "Head": [
+            0.41,
+            5
+          ],
+          "upperarm_l": [
+            0.52,
+            5
+          ],
+          "lowerarm_l": [
+            4.04,
+            4
+          ],
+          "hand_l": [
+            4.31,
+            5
+          ],
+          "upperarm_r": [
+            0.68,
+            5
+          ],
+          "lowerarm_r": [
+            2.02,
+            5
+          ],
+          "hand_r": [
+            2.95,
+            5
+          ]
+        },
+        "start_speed_m_s": 2.47
+      }
+    },
+    "Melee_Pistol_Jab": {
+      "length": 0.6333,
+      "frames": 19,
+      "loop": false,
+      "weapon": "pistol",
+      "joins": "Pistol_Idle_Loop",
+      "what": "the pistol back to the ribs and driven forward and up, the butt leading; the left hand guards",
+      "contact": 0.2333,
+      "hit_start": 0.195,
+      "hit_end": 0.3422,
+      "striking_bone": "hand_r",
+      "striking_point": "the pistol's butt (gun_points, in the Pistol node's space)",
+      "reach": 0.62,
+      "point_at_contact": [
+        -0.008,
+        0.5644,
+        1.4467
+      ],
+      "into_contact_m_s": 5.15,
+      "male": {
+        "reach": 0.669,
+        "point": [
+          -0.0163,
+          0.6134,
+          1.4867
+        ],
+        "hit_start": 0.197,
+        "hit_end": 0.339
+      },
+      "checks": {
+        "join_mm": {
+          "first": [
+            0.0,
+            null
+          ],
+          "last": [
+            0.0,
+            null
+          ]
+        },
+        "straightest_arm": [
+          0.859,
+          7,
+          "r"
+        ],
+        "wind_up_lean_back": {
+          "chest_deg": [
+            0.0,
+            null
+          ],
+          "head_deg": [
+            0.0,
+            null
+          ],
+          "head_back_mm": [
+            0.3,
+            2
+          ]
+        },
+        "wrist_bend_deg": [
+          29.1,
+          7,
+          "r"
+        ],
+        "overlap_mm": {
+          "female": [
+            0.0,
+            null,
+            null
+          ],
+          "male": [
+            0.0,
+            null,
+            null
+          ]
+        },
+        "gun_in_body_mm": {
+          "female": [
+            0.0,
+            null,
+            null
+          ],
+          "male": [
+            0.0,
+            null,
+            null
+          ]
+        },
+        "joined_pose_mm": {
+          "female": {
+            "hand_l in hand_r": 14.4,
+            "deepest_while_fading": [
+              14.4,
+              0,
+              "hand_l in hand_r"
+            ]
+          },
+          "male": {
+            "hand_l in hand_r": 8.1,
+            "pistol in hand_l": 7.8,
+            "deepest_while_fading": [
+              9.8,
+              18,
+              "pistol in hand_l"
+            ]
+          }
+        },
+        "gun_nearest_head_or_trunk_mm": {
+          "female": [
+            34.0,
+            5
+          ],
+          "male": [
+            54.2,
+            5
+          ]
+        },
+        "snap_m_s": {
+          "spine_03": [
+            0.13,
+            3
+          ],
+          "Head": [
+            0.57,
+            3
+          ],
+          "upperarm_l": [
+            0.86,
+            3
+          ],
+          "lowerarm_l": [
+            1.3,
+            2
+          ],
+          "hand_l": [
+            1.8,
+            4
+          ],
+          "upperarm_r": [
+            1.14,
+            3
+          ],
+          "lowerarm_r": [
+            4.28,
+            3
+          ],
+          "hand_r": [
+            4.28,
+            3
+          ]
+        },
+        "start_speed_m_s": 4.5
+      }
+    },
+    "Melee_Pistol_Whip": {
+      "length": 0.7333,
+      "frames": 22,
+      "loop": false,
+      "weapon": "pistol",
+      "joins": "Pistol_Idle_Loop",
+      "what": "the pistol up beside the head and down and forward, the butt leading; the left hand guards",
+      "contact": 0.2667,
+      "hit_start": 0.2409,
+      "hit_end": 0.3004,
+      "striking_bone": "hand_r",
+      "striking_point": "the pistol's butt (gun_points, in the Pistol node's space)",
+      "reach": 0.576,
+      "point_at_contact": [
+        -0.0216,
+        0.5207,
+        1.5804
+      ],
+      "into_contact_m_s": 6.11,
+      "male": {
+        "reach": 0.622,
+        "point": [
+          -0.0327,
+          0.566,
+          1.6274
+        ],
+        "hit_start": 0.2431,
+        "hit_end": 0.2982
+      },
+      "checks": {
+        "join_mm": {
+          "first": [
+            0.0,
+            null
+          ],
+          "last": [
+            0.0,
+            null
+          ]
+        },
+        "straightest_arm": [
+          0.856,
+          8,
+          "r"
+        ],
+        "wind_up_lean_back": {
+          "chest_deg": [
+            0.0,
+            null
+          ],
+          "head_deg": [
+            0.0,
+            null
+          ],
+          "head_back_mm": [
+            0.0,
+            null
+          ]
+        },
+        "wrist_bend_deg": [
+          29.0,
+          21,
+          "l"
+        ],
+        "overlap_mm": {
+          "female": [
+            0.0,
+            null,
+            null
+          ],
+          "male": [
+            0.0,
+            null,
+            null
+          ]
+        },
+        "gun_in_body_mm": {
+          "female": [
+            0.0,
+            null,
+            null
+          ],
+          "male": [
+            0.0,
+            null,
+            null
+          ]
+        },
+        "joined_pose_mm": {
+          "female": {
+            "hand_l in hand_r": 14.4,
+            "deepest_while_fading": [
+              14.4,
+              0,
+              "hand_l in hand_r"
+            ]
+          },
+          "male": {
+            "hand_l in hand_r": 8.1,
+            "pistol in hand_l": 7.8,
+            "deepest_while_fading": [
+              9.5,
+              21,
+              "pistol in hand_l"
+            ]
+          }
+        },
+        "gun_nearest_head_or_trunk_mm": {
+          "female": [
+            58.0,
+            2
+          ],
+          "male": [
+            79.9,
+            2
+          ]
+        },
+        "snap_m_s": {
+          "spine_03": [
+            0.08,
+            5
+          ],
+          "Head": [
+            0.38,
+            5
+          ],
+          "upperarm_l": [
+            0.69,
+            4
+          ],
+          "lowerarm_l": [
+            1.17,
+            22
+          ],
+          "hand_l": [
+            1.45,
+            22
+          ],
+          "upperarm_r": [
+            0.83,
+            5
+          ],
+          "lowerarm_r": [
+            3.77,
+            1
+          ],
+          "hand_r": [
+            4.47,
+            4
+          ]
+        },
+        "start_speed_m_s": 5.36
+      }
+    },
+    "Melee_Unarmed_Cross": {
+      "length": 0.6,
+      "frames": 18,
+      "loop": false,
+      "weapon": "fists",
+      "joins": "Idle_Loop",
+      "what": "the rear (right) fist straight through behind a hard turn of the chest, the left fist up at the jaw",
+      "contact": 0.2,
+      "hit_start": 0.1786,
+      "hit_end": 0.2846,
+      "striking_bone": "hand_r",
+      "striking_point": "the middle finger's knuckle (the middle_01 bone's joint)",
+      "reach": 0.667,
+      "point_at_contact": [
+        0.0069,
+        0.6144,
+        1.4967
+      ],
+      "into_contact_m_s": 8.7,
+      "male": {
+        "reach": 0.729,
+        "point": [
+          -0.0041,
+          0.6753,
+          1.5447
+        ],
+        "hit_start": 0.1806,
+        "hit_end": 0.2812
+      },
+      "checks": {
+        "join_mm": {
+          "first": [
+            0.0,
+            null
+          ],
+          "last": [
+            0.0,
+            null
+          ]
+        },
+        "straightest_arm": [
+          0.955,
+          6,
+          "r"
+        ],
+        "wind_up_lean_back": {
+          "chest_deg": [
+            0.0,
+            0
+          ],
+          "head_deg": [
+            0.0,
+            null
+          ],
+          "head_back_mm": [
+            0.0,
+            null
+          ]
+        },
+        "wrist_bend_deg": [
+          13.6,
+          17,
+          "r"
+        ],
+        "fist_open_mm": [
+          68.8,
+          18,
+          "index_r (male)"
+        ],
+        "overlap_mm": {
+          "female": [
+            0.0,
+            null,
+            null
+          ],
+          "male": [
+            0.0,
+            null,
+            null
+          ]
+        },
+        "joined_pose_mm": {
+          "female": {},
+          "male": {}
+        },
+        "snap_m_s": {
+          "spine_03": [
+            0.08,
+            3
+          ],
+          "Head": [
+            0.41,
+            3
+          ],
+          "upperarm_l": [
+            0.72,
+            2
+          ],
+          "lowerarm_l": [
+            3.75,
+            1
+          ],
+          "hand_l": [
+            4.76,
+            18
+          ],
+          "upperarm_r": [
+            1.15,
+            6
+          ],
+          "lowerarm_r": [
+            5.54,
+            5
+          ],
+          "hand_r": [
+            4.45,
+            6
+          ]
+        },
+        "start_speed_m_s": 2.64
+      }
+    },
+    "Melee_Unarmed_Hook": {
+      "length": 0.6,
+      "frames": 18,
+      "loop": false,
+      "weapon": "fists",
+      "joins": "Idle_Loop",
+      "what": "the lead (left) fist round in a level arc, the arm bent and carried by the chest's turn",
+      "contact": 0.2,
+      "hit_start": 0.1789,
+      "hit_end": 0.2215,
+      "striking_bone": "hand_l",
+      "striking_point": "the middle finger's knuckle (the middle_01 bone's joint)",
+      "reach": 0.647,
+      "point_at_contact": [
+        -0.0461,
+        0.594,
+        1.5034
+      ],
+      "into_contact_m_s": 6.77,
+      "male": {
+        "reach": 0.711,
+        "point": [
+          -0.047,
+          0.6577,
+          1.5501
+        ],
+        "hit_start": 0.1811,
+        "hit_end": 0.2198
+      },
+      "checks": {
+        "join_mm": {
+          "first": [
+            0.0,
+            null
+          ],
+          "last": [
+            0.0,
+            null
+          ]
+        },
+        "straightest_arm": [
+          0.82,
+          6,
+          "l"
+        ],
+        "wind_up_lean_back": {
+          "chest_deg": [
+            0.0,
+            0
+          ],
+          "head_deg": [
+            0.0,
+            null
+          ],
+          "head_back_mm": [
+            0.0,
+            null
+          ]
+        },
+        "wrist_bend_deg": [
+          11.5,
+          17,
+          "l"
+        ],
+        "fist_open_mm": [
+          68.8,
+          18,
+          "index_r (male)"
+        ],
+        "overlap_mm": {
+          "female": [
+            0.0,
+            null,
+            null
+          ],
+          "male": [
+            0.0,
+            null,
+            null
+          ]
+        },
+        "joined_pose_mm": {
+          "female": {},
+          "male": {}
+        },
+        "snap_m_s": {
+          "spine_03": [
+            0.09,
+            4
+          ],
+          "Head": [
+            0.53,
+            3
+          ],
+          "upperarm_l": [
+            1.56,
+            4
+          ],
+          "lowerarm_l": [
+            3.32,
+            3
+          ],
+          "hand_l": [
+            3.67,
+            6
+          ],
+          "upperarm_r": [
+            0.91,
+            3
+          ],
+          "lowerarm_r": [
+            4.17,
+            17
+          ],
+          "hand_r": [
+            5.62,
+            18
+          ]
+        },
+        "start_speed_m_s": 4.54
+      }
+    },
+    "Melee_Unarmed_Jab": {
+      "length": 0.5333,
+      "frames": 16,
+      "loop": false,
+      "weapon": "fists",
+      "joins": "Idle_Loop",
+      "what": "the lead (left) fist straight out and straight back, the right fist up at the jaw",
+      "contact": 0.1667,
+      "hit_start": 0.1387,
+      "hit_end": 0.2302,
+      "striking_bone": "hand_l",
+      "striking_point": "the middle finger's knuckle (the middle_01 bone's joint)",
+      "reach": 0.667,
+      "point_at_contact": [
+        0.0367,
+        0.6136,
+        1.5116
+      ],
+      "into_contact_m_s": 7.71,
+      "male": {
+        "reach": 0.728,
+        "point": [
+          0.0508,
+          0.6749,
+          1.5588
+        ],
+        "hit_start": 0.1408,
+        "hit_end": 0.226
+      },
+      "checks": {
+        "join_mm": {
+          "first": [
+            0.0,
+            null
+          ],
+          "last": [
+            0.0,
+            null
+          ]
+        },
+        "straightest_arm": [
+          0.944,
+          5,
+          "l"
+        ],
+        "wind_up_lean_back": {
+          "chest_deg": [
+            0.0,
+            0
+          ],
+          "head_deg": [
+            0.0,
+            null
+          ],
+          "head_back_mm": [
+            0.0,
+            null
+          ]
+        },
+        "wrist_bend_deg": [
+          11.9,
+          15,
+          "l"
+        ],
+        "fist_open_mm": [
+          68.8,
+          16,
+          "index_r (male)"
+        ],
+        "overlap_mm": {
+          "female": [
+            0.0,
+            null,
+            null
+          ],
+          "male": [
+            0.0,
+            null,
+            null
+          ]
+        },
+        "joined_pose_mm": {
+          "female": {},
+          "male": {}
+        },
+        "snap_m_s": {
+          "spine_03": [
+            0.12,
+            5
+          ],
+          "Head": [
+            0.4,
+            5
+          ],
+          "upperarm_l": [
+            0.87,
+            5
+          ],
+          "lowerarm_l": [
+            5.25,
+            2
+          ],
+          "hand_l": [
+            4.48,
+            5
+          ],
+          "upperarm_r": [
+            0.23,
+            2
+          ],
+          "lowerarm_r": [
+            2.78,
+            2
+          ],
+          "hand_r": [
+            2.77,
+            16
+          ]
+        },
+        "start_speed_m_s": 3.67
+      }
+    },
+    "Melee_Rifle_Butt_Stroke": {
+      "variant": "A",
+      "length": 0.8,
+      "frames": 24,
+      "loop": false,
+      "weapon": "rifle",
+      "joins": "Rifle_Idle_Loop",
+      "what": "the butt swung up and forward in an arc into the jaw, the muzzle pulled down and back by the left hand",
+      "contact": 0.3,
+      "hit_start": 0.2573,
+      "hit_end": 0.4366,
+      "striking_bone": "hand_r",
+      "striking_point": "the rifle's heel (rifle_points, in the Rifle node's space)",
+      "reach": 0.637,
+      "point_at_contact": [
+        -0.1202,
+        0.6506,
+        1.5486
+      ],
+      "into_contact_m_s": 3.93,
+      "male": {
+        "reach": 0.675,
+        "point": [
+          -0.1424,
+          0.6903,
+          1.5776
+        ],
+        "hit_start": 0.2588,
+        "hit_end": 0.435
+      },
+      "checks": {
+        "join_mm": {
+          "first": [
+            0.01,
+            "lowerarm_l"
+          ],
+          "last": [
+            0.01,
+            "lowerarm_l"
+          ]
+        },
+        "straightest_arm": [
+          0.965,
+          6,
+          "l"
+        ],
+        "wind_up_lean_back": {
+          "chest_deg": [
+            0.0,
+            null
+          ],
+          "head_deg": [
+            0.0,
+            0
+          ],
+          "head_back_mm": [
+            0.0,
+            null
+          ]
+        },
+        "wrist_bend_deg": [
+          46.7,
+          11,
+          "r"
+        ],
+        "overlap_mm": {
+          "female": [
+            0.0,
+            null,
+            null
+          ],
+          "male": [
+            1.9,
+            0,
+            "thigh_l in thigh_r"
+          ]
+        },
+        "gun_in_body_mm": {
+          "female": [
+            3.5,
+            1,
+            "rifle in chest"
+          ],
+          "male": [
+            0.0,
+            null,
+            null
+          ]
+        },
+        "joined_pose_mm": {
+          "female": {
+            "deepest_while_fading": [
+              0.0,
+              null,
+              null
+            ]
+          },
+          "male": {
+            "thigh_l in thigh_r": 1.9,
+            "deepest_while_fading": [
+              0.0,
+              null,
+              null
+            ]
+          }
+        },
+        "gun_nearest_head_or_trunk_mm": {
+          "female": [
+            0.0,
+            1
+          ],
+          "male": [
+            12.0,
+            1
+          ]
+        },
+        "left_hand_off_rifle_mm": {
+          "female": [
+            0.0,
+            24
+          ],
+          "male": [
+            0.0,
+            null
+          ]
+        },
+        "snap_m_s": {
+          "spine_03": [
+            0.09,
+            3
+          ],
+          "Head": [
+            0.35,
+            3
+          ],
+          "upperarm_l": [
+            0.62,
+            3
+          ],
+          "lowerarm_l": [
+            5.54,
+            17
+          ],
+          "hand_l": [
+            1.88,
+            3
+          ],
+          "upperarm_r": [
+            0.51,
+            3
+          ],
+          "lowerarm_r": [
+            2.92,
+            8
+          ],
+          "hand_r": [
+            2.4,
+            3
+          ]
+        },
+        "start_speed_m_s": 2.31
+      },
+      "notes": "the reference: a short drop of the butt by the right hip, then up through the jaw"
+    },
+    "Melee_Rifle_Butt_Jab": {
+      "variant": "A",
+      "length": 0.7333,
+      "frames": 22,
+      "loop": false,
+      "weapon": "rifle",
+      "joins": "Rifle_Idle_Loop",
+      "what": "the butt lifted beside the right shoulder, the muzzle down by the left hip, then driven a short way straight out and back like a jab",
+      "contact": 0.3,
+      "hit_start": 0.2573,
+      "hit_end": 0.4378,
+      "striking_bone": "hand_r",
+      "striking_point": "the rifle's heel (rifle_points, in the Rifle node's space)",
+      "reach": 0.638,
+      "point_at_contact": [
+        -0.1439,
+        0.6518,
+        1.5571
+      ],
+      "into_contact_m_s": 3.73,
+      "male": {
+        "reach": 0.675,
+        "point": [
+          -0.1662,
+          0.6902,
+          1.587
+        ],
+        "hit_start": 0.2596,
+        "hit_end": 0.4353
+      },
+      "checks": {
+        "join_mm": {
+          "first": [
+            0.01,
+            "lowerarm_l"
+          ],
+          "last": [
+            0.01,
+            "lowerarm_l"
+          ]
+        },
+        "straightest_arm": [
+          0.846,
+          10,
+          "l"
+        ],
+        "wind_up_lean_back": {
+          "chest_deg": [
+            0.0,
+            null
+          ],
+          "head_deg": [
+            0.0,
+            0
+          ],
+          "head_back_mm": [
+            0.0,
+            null
+          ]
+        },
+        "wrist_bend_deg": [
+          41.7,
+          9,
+          "r"
+        ],
+        "overlap_mm": {
+          "female": [
+            0.0,
+            null,
+            null
+          ],
+          "male": [
+            1.9,
+            0,
+            "thigh_l in thigh_r"
+          ]
+        },
+        "gun_in_body_mm": {
+          "female": [
+            0.0,
+            null,
+            null
+          ],
+          "male": [
+            0.0,
+            null,
+            null
+          ]
+        },
+        "joined_pose_mm": {
+          "female": {
+            "deepest_while_fading": [
+              0.0,
+              null,
+              null
+            ]
+          },
+          "male": {
+            "thigh_l in thigh_r": 1.9,
+            "deepest_while_fading": [
+              0.0,
+              null,
+              null
+            ]
+          }
+        },
+        "gun_nearest_head_or_trunk_mm": {
+          "female": [
+            11.6,
+            6
+          ],
+          "male": [
+            11.8,
+            6
+          ]
+        },
+        "left_hand_off_rifle_mm": {
+          "female": [
+            0.0,
+            22
+          ],
+          "male": [
+            0.0,
+            null
+          ]
+        },
+        "snap_m_s": {
+          "spine_03": [
+            0.07,
+            8
+          ],
+          "Head": [
+            0.23,
+            8
+          ],
+          "upperarm_l": [
+            0.31,
+            6
+          ],
+          "lowerarm_l": [
+            5.55,
+            2
+          ],
+          "hand_l": [
+            2.17,
+            6
+          ],
+          "upperarm_r": [
+            0.5,
+            9
+          ],
+          "lowerarm_r": [
+            3.57,
+            3
+          ],
+          "hand_r": [
+            1.97,
+            9
+          ]
+        },
+        "start_speed_m_s": 0.64
+      },
+      "notes": "the reference: lifted in four frames, out in four, the chest turning a little behind it"
+    },
+    "Melee_Rifle_Smash": {
+      "variant": "A",
+      "length": 0.7667,
+      "frames": 23,
+      "loop": false,
+      "weapon": "rifle",
+      "joins": "Rifle_Idle_Loop",
+      "what": "the rifle swung level from the right across the front behind a turn of the chest and smashed forward, the receiver's right flat leading",
+      "contact": 0.3,
+      "hit_start": 0.2516,
+      "hit_end": 0.4447,
+      "striking_bone": "hand_r",
+      "striking_point": "the rifle's side (rifle_points, in the Rifle node's space)",
+      "reach": 0.596,
+      "point_at_contact": [
+        0.0552,
+        0.6103,
+        1.5279
+      ],
+      "into_contact_m_s": 3.49,
+      "male": {
+        "reach": 0.641,
+        "point": [
+          0.0401,
+          0.6565,
+          1.5664
+        ],
+        "hit_start": 0.2543,
+        "hit_end": 0.4415
+      },
+      "checks": {
+        "join_mm": {
+          "first": [
+            0.01,
+            "lowerarm_l"
+          ],
+          "last": [
+            0.01,
+            "lowerarm_l"
+          ]
+        },
+        "straightest_arm": [
+          0.917,
+          11,
+          "l"
+        ],
+        "wind_up_lean_back": {
+          "chest_deg": [
+            0.0,
+            null
+          ],
+          "head_deg": [
+            0.0,
+            0
+          ],
+          "head_back_mm": [
+            0.0,
+            null
+          ]
+        },
+        "wrist_bend_deg": [
+          55.6,
+          3,
+          "l"
+        ],
+        "overlap_mm": {
+          "female": [
+            0.0,
+            null,
+            null
+          ],
+          "male": [
+            1.9,
+            0,
+            "thigh_l in thigh_r"
+          ]
+        },
+        "gun_in_body_mm": {
+          "female": [
+            0.0,
+            null,
+            null
+          ],
+          "male": [
+            0.0,
+            null,
+            null
+          ]
+        },
+        "joined_pose_mm": {
+          "female": {
+            "deepest_while_fading": [
+              0.0,
+              null,
+              null
+            ]
+          },
+          "male": {
+            "thigh_l in thigh_r": 1.9,
+            "deepest_while_fading": [
+              0.0,
+              null,
+              null
+            ]
+          }
+        },
+        "gun_nearest_head_or_trunk_mm": {
+          "female": [
+            14.7,
+            0
+          ],
+          "male": [
+            36.9,
+            0
+          ]
+        },
+        "left_hand_off_rifle_mm": {
+          "female": [
+            0.0,
+            23
+          ],
+          "male": [
+            0.0,
+            null
+          ]
+        },
+        "snap_m_s": {
+          "spine_03": [
+            0.09,
+            8
+          ],
+          "Head": [
+            0.37,
+            6
+          ],
+          "upperarm_l": [
+            0.49,
+            6
+          ],
+          "lowerarm_l": [
+            5.61,
+            4
+          ],
+          "hand_l": [
+            1.58,
+            5
+          ],
+          "upperarm_r": [
+            0.78,
+            6
+          ],
+          "lowerarm_r": [
+            1.71,
+            8
+          ],
+          "hand_r": [
+            1.64,
+            8
+          ]
+        },
+        "start_speed_m_s": 1.08
+      },
+      "notes": "the reference: the rifle raised level and drawn to the right, swung across at the chin's height"
+    }
+  },
+  "review": {
+    "file": "review/melee_rifle.glb",
+    "sha256": "4874c03f48aa9f8dd562993807236c6e78028ff52eb3c88b3c0342a0ef8a98df",
+    "clips": {
+      "Melee_Rifle_Butt_Jab_A": {
+        "variant": "A",
+        "length": 0.7333,
+        "frames": 22,
+        "loop": false,
+        "weapon": "rifle",
+        "joins": "Rifle_Idle_Loop",
+        "what": "the butt lifted beside the right shoulder, the muzzle down by the left hip, then driven a short way straight out and back like a jab",
+        "contact": 0.3,
+        "hit_start": 0.2573,
+        "hit_end": 0.4378,
+        "striking_bone": "hand_r",
+        "striking_point": "the rifle's heel (rifle_points, in the Rifle node's space)",
+        "reach": 0.638,
+        "point_at_contact": [
+          -0.1439,
+          0.6518,
+          1.5571
+        ],
+        "into_contact_m_s": 3.73,
+        "male": {
+          "reach": 0.675,
+          "point": [
+            -0.1662,
+            0.6902,
+            1.587
+          ],
+          "hit_start": 0.2596,
+          "hit_end": 0.4353
+        },
+        "checks": {
+          "join_mm": {
+            "first": [
+              0.01,
+              "lowerarm_l"
+            ],
+            "last": [
+              0.01,
+              "lowerarm_l"
+            ]
+          },
+          "straightest_arm": [
+            0.846,
+            10,
+            "l"
+          ],
+          "wind_up_lean_back": {
+            "chest_deg": [
+              0.0,
+              null
+            ],
+            "head_deg": [
+              0.0,
+              0
+            ],
+            "head_back_mm": [
+              0.0,
+              null
+            ]
+          },
+          "wrist_bend_deg": [
+            41.7,
+            9,
+            "r"
+          ],
+          "overlap_mm": {
+            "female": [
+              0.0,
+              null,
+              null
+            ],
+            "male": [
+              1.9,
+              0,
+              "thigh_l in thigh_r"
+            ]
+          },
+          "gun_in_body_mm": {
+            "female": [
+              0.0,
+              null,
+              null
+            ],
+            "male": [
+              0.0,
+              null,
+              null
+            ]
+          },
+          "joined_pose_mm": {
+            "female": {
+              "deepest_while_fading": [
+                0.0,
+                null,
+                null
+              ]
+            },
+            "male": {
+              "thigh_l in thigh_r": 1.9,
+              "deepest_while_fading": [
+                0.0,
+                null,
+                null
+              ]
+            }
+          },
+          "gun_nearest_head_or_trunk_mm": {
+            "female": [
+              11.6,
+              6
+            ],
+            "male": [
+              11.8,
+              6
+            ]
+          },
+          "left_hand_off_rifle_mm": {
+            "female": [
+              0.0,
+              22
+            ],
+            "male": [
+              0.0,
+              null
+            ]
+          },
+          "snap_m_s": {
+            "spine_03": [
+              0.07,
+              8
+            ],
+            "Head": [
+              0.23,
+              8
+            ],
+            "upperarm_l": [
+              0.31,
+              6
+            ],
+            "lowerarm_l": [
+              5.55,
+              2
+            ],
+            "hand_l": [
+              2.17,
+              6
+            ],
+            "upperarm_r": [
+              0.5,
+              9
+            ],
+            "lowerarm_r": [
+              3.57,
+              3
+            ],
+            "hand_r": [
+              1.97,
+              9
+            ]
+          },
+          "start_speed_m_s": 0.64
+        },
+        "notes": "the reference: lifted in four frames, out in four, the chest turning a little behind it"
+      },
+      "Melee_Rifle_Butt_Jab_B": {
+        "variant": "B",
+        "length": 0.7333,
+        "frames": 22,
+        "loop": false,
+        "weapon": "rifle",
+        "joins": "Rifle_Idle_Loop",
+        "what": "the butt lifted beside the right shoulder, the muzzle down by the left hip, then driven a short way straight out and back like a jab",
+        "contact": 0.3,
+        "hit_start": 0.2692,
+        "hit_end": 0.4382,
+        "striking_bone": "hand_r",
+        "striking_point": "the rifle's heel (rifle_points, in the Rifle node's space)",
+        "reach": 0.631,
+        "point_at_contact": [
+          -0.1436,
+          0.6456,
+          1.5429
+        ],
+        "into_contact_m_s": 3.57,
+        "male": {
+          "reach": 0.668,
+          "point": [
+            -0.1661,
+            0.6836,
+            1.5718
+          ],
+          "hit_start": 0.2715,
+          "hit_end": 0.4356
+        },
+        "checks": {
+          "join_mm": {
+            "first": [
+              0.01,
+              "lowerarm_l"
+            ],
+            "last": [
+              0.01,
+              "lowerarm_l"
+            ]
+          },
+          "straightest_arm": [
+            0.863,
+            10,
+            "l"
+          ],
+          "wind_up_lean_back": {
+            "chest_deg": [
+              0.0,
+              null
+            ],
+            "head_deg": [
+              0.0,
+              0
+            ],
+            "head_back_mm": [
+              0.0,
+              null
+            ]
+          },
+          "wrist_bend_deg": [
+            38.6,
+            9,
+            "r"
+          ],
+          "overlap_mm": {
+            "female": [
+              0.0,
+              null,
+              null
+            ],
+            "male": [
+              1.9,
+              0,
+              "thigh_l in thigh_r"
+            ]
+          },
+          "gun_in_body_mm": {
+            "female": [
+              0.0,
+              null,
+              null
+            ],
+            "male": [
+              0.0,
+              null,
+              null
+            ]
+          },
+          "joined_pose_mm": {
+            "female": {
+              "deepest_while_fading": [
+                0.0,
+                null,
+                null
+              ]
+            },
+            "male": {
+              "thigh_l in thigh_r": 1.9,
+              "deepest_while_fading": [
+                0.0,
+                null,
+                null
+              ]
+            }
+          },
+          "gun_nearest_head_or_trunk_mm": {
+            "female": [
+              14.7,
+              0
+            ],
+            "male": [
+              36.9,
+              0
+            ]
+          },
+          "left_hand_off_rifle_mm": {
+            "female": [
+              0.0,
+              22
+            ],
+            "male": [
+              0.0,
+              null
+            ]
+          },
+          "snap_m_s": {
+            "spine_03": [
+              0.11,
+              9
+            ],
+            "Head": [
+              0.37,
+              9
+            ],
+            "upperarm_l": [
+              0.39,
+              6
+            ],
+            "lowerarm_l": [
+              5.47,
+              18
+            ],
+            "hand_l": [
+              3.06,
+              7
+            ],
+            "upperarm_r": [
+              0.66,
+              9
+            ],
+            "lowerarm_r": [
+              3.65,
+              3
+            ],
+            "hand_r": [
+              3.1,
+              9
+            ]
+          },
+          "start_speed_m_s": 0.77
+        },
+        "notes": "high: lifted by the cheek and driven a little down into the face, the lift a frame slower"
+      },
+      "Melee_Rifle_Butt_Jab_C": {
+        "variant": "C",
+        "length": 0.7333,
+        "frames": 22,
+        "loop": false,
+        "weapon": "rifle",
+        "joins": "Rifle_Idle_Loop",
+        "what": "the butt lifted beside the right shoulder, the muzzle down by the left hip, then driven a short way straight out and back like a jab",
+        "contact": 0.3,
+        "hit_start": 0.2595,
+        "hit_end": 0.4389,
+        "striking_bone": "hand_r",
+        "striking_point": "the rifle's heel (rifle_points, in the Rifle node's space)",
+        "reach": 0.633,
+        "point_at_contact": [
+          -0.1435,
+          0.6476,
+          1.5714
+        ],
+        "into_contact_m_s": 4.06,
+        "male": {
+          "reach": 0.672,
+          "point": [
+            -0.1652,
+            0.6867,
+            1.6025
+          ],
+          "hit_start": 0.2616,
+          "hit_end": 0.4361
+        },
+        "checks": {
+          "join_mm": {
+            "first": [
+              0.01,
+              "lowerarm_l"
+            ],
+            "last": [
+              0.01,
+              "lowerarm_l"
+            ]
+          },
+          "straightest_arm": [
+            0.83,
+            10,
+            "l"
+          ],
+          "wind_up_lean_back": {
+            "chest_deg": [
+              0.0,
+              null
+            ],
+            "head_deg": [
+              0.0,
+              0
+            ],
+            "head_back_mm": [
+              0.0,
+              null
+            ]
+          },
+          "wrist_bend_deg": [
+            39.8,
+            9,
+            "r"
+          ],
+          "overlap_mm": {
+            "female": [
+              0.0,
+              null,
+              null
+            ],
+            "male": [
+              1.9,
+              0,
+              "thigh_l in thigh_r"
+            ]
+          },
+          "gun_in_body_mm": {
+            "female": [
+              0.0,
+              null,
+              null
+            ],
+            "male": [
+              0.0,
+              null,
+              null
+            ]
+          },
+          "joined_pose_mm": {
+            "female": {
+              "deepest_while_fading": [
+                0.0,
+                null,
+                null
+              ]
+            },
+            "male": {
+              "thigh_l in thigh_r": 1.9,
+              "deepest_while_fading": [
+                0.0,
+                null,
+                null
+              ]
+            }
+          },
+          "gun_nearest_head_or_trunk_mm": {
+            "female": [
+              3.7,
+              6
+            ],
+            "male": [
+              19.9,
+              6
+            ]
+          },
+          "left_hand_off_rifle_mm": {
+            "female": [
+              0.0,
+              22
+            ],
+            "male": [
+              0.0,
+              null
+            ]
+          },
+          "snap_m_s": {
+            "spine_03": [
+              0.08,
+              8
+            ],
+            "Head": [
+              0.27,
+              8
+            ],
+            "upperarm_l": [
+              0.42,
+              6
+            ],
+            "lowerarm_l": [
+              5.31,
+              18
+            ],
+            "hand_l": [
+              2.34,
+              6
+            ],
+            "upperarm_r": [
+              0.63,
+              9
+            ],
+            "lowerarm_r": [
+              3.12,
+              3
+            ],
+            "hand_r": [
+              2.16,
+              9
+            ]
+          },
+          "start_speed_m_s": 0.3
+        },
+        "notes": "low: lifted only to the ribs and driven up into the chin, the chest turning more"
+      },
+      "Melee_Rifle_Butt_Stroke_A": {
+        "variant": "A",
+        "length": 0.8,
+        "frames": 24,
+        "loop": false,
+        "weapon": "rifle",
+        "joins": "Rifle_Idle_Loop",
+        "what": "the butt swung up and forward in an arc into the jaw, the muzzle pulled down and back by the left hand",
+        "contact": 0.3,
+        "hit_start": 0.2573,
+        "hit_end": 0.4366,
+        "striking_bone": "hand_r",
+        "striking_point": "the rifle's heel (rifle_points, in the Rifle node's space)",
+        "reach": 0.637,
+        "point_at_contact": [
+          -0.1202,
+          0.6506,
+          1.5486
+        ],
+        "into_contact_m_s": 3.93,
+        "male": {
+          "reach": 0.675,
+          "point": [
+            -0.1424,
+            0.6903,
+            1.5776
+          ],
+          "hit_start": 0.2588,
+          "hit_end": 0.435
+        },
+        "checks": {
+          "join_mm": {
+            "first": [
+              0.01,
+              "lowerarm_l"
+            ],
+            "last": [
+              0.01,
+              "lowerarm_l"
+            ]
+          },
+          "straightest_arm": [
+            0.965,
+            6,
+            "l"
+          ],
+          "wind_up_lean_back": {
+            "chest_deg": [
+              0.0,
+              null
+            ],
+            "head_deg": [
+              0.0,
+              0
+            ],
+            "head_back_mm": [
+              0.0,
+              null
+            ]
+          },
+          "wrist_bend_deg": [
+            46.7,
+            11,
+            "r"
+          ],
+          "overlap_mm": {
+            "female": [
+              0.0,
+              null,
+              null
+            ],
+            "male": [
+              1.9,
+              0,
+              "thigh_l in thigh_r"
+            ]
+          },
+          "gun_in_body_mm": {
+            "female": [
+              3.5,
+              1,
+              "rifle in chest"
+            ],
+            "male": [
+              0.0,
+              null,
+              null
+            ]
+          },
+          "joined_pose_mm": {
+            "female": {
+              "deepest_while_fading": [
+                0.0,
+                null,
+                null
+              ]
+            },
+            "male": {
+              "thigh_l in thigh_r": 1.9,
+              "deepest_while_fading": [
+                0.0,
+                null,
+                null
+              ]
+            }
+          },
+          "gun_nearest_head_or_trunk_mm": {
+            "female": [
+              0.0,
+              1
+            ],
+            "male": [
+              12.0,
+              1
+            ]
+          },
+          "left_hand_off_rifle_mm": {
+            "female": [
+              0.0,
+              24
+            ],
+            "male": [
+              0.0,
+              null
+            ]
+          },
+          "snap_m_s": {
+            "spine_03": [
+              0.09,
+              3
+            ],
+            "Head": [
+              0.35,
+              3
+            ],
+            "upperarm_l": [
+              0.62,
+              3
+            ],
+            "lowerarm_l": [
+              5.54,
+              17
+            ],
+            "hand_l": [
+              1.88,
+              3
+            ],
+            "upperarm_r": [
+              0.51,
+              3
+            ],
+            "lowerarm_r": [
+              2.92,
+              8
+            ],
+            "hand_r": [
+              2.4,
+              3
+            ]
+          },
+          "start_speed_m_s": 2.31
+        },
+        "notes": "the reference: a short drop of the butt by the right hip, then up through the jaw"
+      },
+      "Melee_Rifle_Butt_Stroke_B": {
+        "variant": "B",
+        "length": 0.8,
+        "frames": 24,
+        "loop": false,
+        "weapon": "rifle",
+        "joins": "Rifle_Idle_Loop",
+        "what": "the butt swung up and forward in an arc into the jaw, the muzzle pulled down and back by the left hand",
+        "contact": 0.3,
+        "hit_start": 0.2614,
+        "hit_end": 0.4356,
+        "striking_bone": "hand_r",
+        "striking_point": "the rifle's heel (rifle_points, in the Rifle node's space)",
+        "reach": 0.642,
+        "point_at_contact": [
+          -0.1204,
+          0.6566,
+          1.5627
+        ],
+        "into_contact_m_s": 4.36,
+        "male": {
+          "reach": 0.682,
+          "point": [
+            -0.1421,
+            0.6968,
+            1.5942
+          ],
+          "hit_start": 0.2627,
+          "hit_end": 0.4339
+        },
+        "checks": {
+          "join_mm": {
+            "first": [
+              0.01,
+              "lowerarm_l"
+            ],
+            "last": [
+              0.01,
+              "lowerarm_l"
+            ]
+          },
+          "straightest_arm": [
+            0.954,
+            6,
+            "l"
+          ],
+          "wind_up_lean_back": {
+            "chest_deg": [
+              0.0,
+              null
+            ],
+            "head_deg": [
+              0.0,
+              0
+            ],
+            "head_back_mm": [
+              0.0,
+              null
+            ]
+          },
+          "wrist_bend_deg": [
+            49.1,
+            11,
+            "r"
+          ],
+          "overlap_mm": {
+            "female": [
+              0.0,
+              null,
+              null
+            ],
+            "male": [
+              1.9,
+              0,
+              "thigh_l in thigh_r"
+            ]
+          },
+          "gun_in_body_mm": {
+            "female": [
+              3.9,
+              3,
+              "rifle in upperarm_r"
+            ],
+            "male": [
+              0.0,
+              null,
+              null
+            ]
+          },
+          "joined_pose_mm": {
+            "female": {
+              "deepest_while_fading": [
+                0.0,
+                null,
+                null
+              ]
+            },
+            "male": {
+              "thigh_l in thigh_r": 1.9,
+              "deepest_while_fading": [
+                0.0,
+                null,
+                null
+              ]
+            }
+          },
+          "gun_nearest_head_or_trunk_mm": {
+            "female": [
+              0.0,
+              1
+            ],
+            "male": [
+              12.6,
+              1
+            ]
+          },
+          "left_hand_off_rifle_mm": {
+            "female": [
+              0.0,
+              24
+            ],
+            "male": [
+              0.0,
+              null
+            ]
+          },
+          "snap_m_s": {
+            "spine_03": [
+              0.07,
+              3
+            ],
+            "Head": [
+              0.27,
+              3
+            ],
+            "upperarm_l": [
+              0.61,
+              3
+            ],
+            "lowerarm_l": [
+              5.49,
+              17
+            ],
+            "hand_l": [
+              1.68,
+              3
+            ],
+            "upperarm_r": [
+              0.49,
+              3
+            ],
+            "lowerarm_r": [
+              3.74,
+              8
+            ],
+            "hand_r": [
+              2.16,
+              3
+            ]
+          },
+          "start_speed_m_s": 2.31
+        },
+        "notes": "high: the same drop, the arc carried up to the temple, the chest rolling further into it"
+      },
+      "Melee_Rifle_Butt_Stroke_C": {
+        "variant": "C",
+        "length": 0.7333,
+        "frames": 22,
+        "loop": false,
+        "weapon": "rifle",
+        "joins": "Rifle_Idle_Loop",
+        "what": "the butt swung up and forward in an arc into the jaw, the muzzle pulled down and back by the left hand",
+        "contact": 0.2667,
+        "hit_start": 0.2242,
+        "hit_end": 0.4055,
+        "striking_bone": "hand_r",
+        "striking_point": "the rifle's heel (rifle_points, in the Rifle node's space)",
+        "reach": 0.617,
+        "point_at_contact": [
+          -0.1248,
+          0.6308,
+          1.5377
+        ],
+        "into_contact_m_s": 3.53,
+        "male": {
+          "reach": 0.654,
+          "point": [
+            -0.1473,
+            0.669,
+            1.5651
+          ],
+          "hit_start": 0.2257,
+          "hit_end": 0.4036
+        },
+        "checks": {
+          "join_mm": {
+            "first": [
+              0.01,
+              "lowerarm_l"
+            ],
+            "last": [
+              0.01,
+              "lowerarm_l"
+            ]
+          },
+          "straightest_arm": [
+            0.953,
+            5,
+            "l"
+          ],
+          "wind_up_lean_back": {
+            "chest_deg": [
+              0.0,
+              null
+            ],
+            "head_deg": [
+              0.0,
+              0
+            ],
+            "head_back_mm": [
+              0.0,
+              null
+            ]
+          },
+          "wrist_bend_deg": [
+            41.9,
+            10,
+            "r"
+          ],
+          "overlap_mm": {
+            "female": [
+              0.0,
+              null,
+              null
+            ],
+            "male": [
+              1.9,
+              0,
+              "thigh_l in thigh_r"
+            ]
+          },
+          "gun_in_body_mm": {
+            "female": [
+              0.0,
+              null,
+              null
+            ],
+            "male": [
+              0.0,
+              null,
+              null
+            ]
+          },
+          "joined_pose_mm": {
+            "female": {
+              "deepest_while_fading": [
+                0.0,
+                null,
+                null
+              ]
+            },
+            "male": {
+              "thigh_l in thigh_r": 1.9,
+              "deepest_while_fading": [
+                0.0,
+                null,
+                null
+              ]
+            }
+          },
+          "gun_nearest_head_or_trunk_mm": {
+            "female": [
+              10.2,
+              1
+            ],
+            "male": [
+              27.6,
+              1
+            ]
+          },
+          "left_hand_off_rifle_mm": {
+            "female": [
+              0.0,
+              22
+            ],
+            "male": [
+              0.0,
+              null
+            ]
+          },
+          "snap_m_s": {
+            "spine_03": [
+              0.08,
+              2
+            ],
+            "Head": [
+              0.28,
+              2
+            ],
+            "upperarm_l": [
+              0.66,
+              2
+            ],
+            "lowerarm_l": [
+              4.87,
+              16
+            ],
+            "hand_l": [
+              1.13,
+              2
+            ],
+            "upperarm_r": [
+              0.44,
+              2
+            ],
+            "lowerarm_r": [
+              3.09,
+              7
+            ],
+            "hand_r": [
+              2.18,
+              2
+            ]
+          },
+          "start_speed_m_s": 2.33
+        },
+        "notes": "short: no drop, the butt rising straight up from the low ready into the chin, a frame sooner"
+      },
+      "Melee_Rifle_Smash_A": {
+        "variant": "A",
+        "length": 0.7667,
+        "frames": 23,
+        "loop": false,
+        "weapon": "rifle",
+        "joins": "Rifle_Idle_Loop",
+        "what": "the rifle swung level from the right across the front behind a turn of the chest and smashed forward, the receiver's right flat leading",
+        "contact": 0.3,
+        "hit_start": 0.2516,
+        "hit_end": 0.4447,
+        "striking_bone": "hand_r",
+        "striking_point": "the rifle's side (rifle_points, in the Rifle node's space)",
+        "reach": 0.596,
+        "point_at_contact": [
+          0.0552,
+          0.6103,
+          1.5279
+        ],
+        "into_contact_m_s": 3.49,
+        "male": {
+          "reach": 0.641,
+          "point": [
+            0.0401,
+            0.6565,
+            1.5664
+          ],
+          "hit_start": 0.2543,
+          "hit_end": 0.4415
+        },
+        "checks": {
+          "join_mm": {
+            "first": [
+              0.01,
+              "lowerarm_l"
+            ],
+            "last": [
+              0.01,
+              "lowerarm_l"
+            ]
+          },
+          "straightest_arm": [
+            0.917,
+            11,
+            "l"
+          ],
+          "wind_up_lean_back": {
+            "chest_deg": [
+              0.0,
+              null
+            ],
+            "head_deg": [
+              0.0,
+              0
+            ],
+            "head_back_mm": [
+              0.0,
+              null
+            ]
+          },
+          "wrist_bend_deg": [
+            55.6,
+            3,
+            "l"
+          ],
+          "overlap_mm": {
+            "female": [
+              0.0,
+              null,
+              null
+            ],
+            "male": [
+              1.9,
+              0,
+              "thigh_l in thigh_r"
+            ]
+          },
+          "gun_in_body_mm": {
+            "female": [
+              0.0,
+              null,
+              null
+            ],
+            "male": [
+              0.0,
+              null,
+              null
+            ]
+          },
+          "joined_pose_mm": {
+            "female": {
+              "deepest_while_fading": [
+                0.0,
+                null,
+                null
+              ]
+            },
+            "male": {
+              "thigh_l in thigh_r": 1.9,
+              "deepest_while_fading": [
+                0.0,
+                null,
+                null
+              ]
+            }
+          },
+          "gun_nearest_head_or_trunk_mm": {
+            "female": [
+              14.7,
+              0
+            ],
+            "male": [
+              36.9,
+              0
+            ]
+          },
+          "left_hand_off_rifle_mm": {
+            "female": [
+              0.0,
+              23
+            ],
+            "male": [
+              0.0,
+              null
+            ]
+          },
+          "snap_m_s": {
+            "spine_03": [
+              0.09,
+              8
+            ],
+            "Head": [
+              0.37,
+              6
+            ],
+            "upperarm_l": [
+              0.49,
+              6
+            ],
+            "lowerarm_l": [
+              5.61,
+              4
+            ],
+            "hand_l": [
+              1.58,
+              5
+            ],
+            "upperarm_r": [
+              0.78,
+              6
+            ],
+            "lowerarm_r": [
+              1.71,
+              8
+            ],
+            "hand_r": [
+              1.64,
+              8
+            ]
+          },
+          "start_speed_m_s": 1.08
+        },
+        "notes": "the reference: the rifle raised level and drawn to the right, swung across at the chin's height"
+      },
+      "Melee_Rifle_Smash_B": {
+        "variant": "B",
+        "length": 0.7667,
+        "frames": 23,
+        "loop": false,
+        "weapon": "rifle",
+        "joins": "Rifle_Idle_Loop",
+        "what": "the rifle swung level from the right across the front behind a turn of the chest and smashed forward, the receiver's right flat leading",
+        "contact": 0.3,
+        "hit_start": 0.2543,
+        "hit_end": 0.4421,
+        "striking_bone": "hand_r",
+        "striking_point": "the rifle's side (rifle_points, in the Rifle node's space)",
+        "reach": 0.591,
+        "point_at_contact": [
+          0.0686,
+          0.6051,
+          1.5278
+        ],
+        "into_contact_m_s": 3.7,
+        "male": {
+          "reach": 0.637,
+          "point": [
+            0.0551,
+            0.6524,
+            1.5662
+          ],
+          "hit_start": 0.257,
+          "hit_end": 0.4385
+        },
+        "checks": {
+          "join_mm": {
+            "first": [
+              0.01,
+              "lowerarm_l"
+            ],
+            "last": [
+              0.01,
+              "lowerarm_l"
+            ]
+          },
+          "straightest_arm": [
+            0.914,
+            9,
+            "l"
+          ],
+          "wind_up_lean_back": {
+            "chest_deg": [
+              0.0,
+              null
+            ],
+            "head_deg": [
+              0.0,
+              0
+            ],
+            "head_back_mm": [
+              0.0,
+              null
+            ]
+          },
+          "wrist_bend_deg": [
+            55.2,
+            3,
+            "l"
+          ],
+          "overlap_mm": {
+            "female": [
+              0.0,
+              null,
+              null
+            ],
+            "male": [
+              1.9,
+              0,
+              "thigh_l in thigh_r"
+            ]
+          },
+          "gun_in_body_mm": {
+            "female": [
+              0.0,
+              null,
+              null
+            ],
+            "male": [
+              0.0,
+              null,
+              null
+            ]
+          },
+          "joined_pose_mm": {
+            "female": {
+              "deepest_while_fading": [
+                0.0,
+                null,
+                null
+              ]
+            },
+            "male": {
+              "thigh_l in thigh_r": 1.9,
+              "deepest_while_fading": [
+                0.0,
+                null,
+                null
+              ]
+            }
+          },
+          "gun_nearest_head_or_trunk_mm": {
+            "female": [
+              14.7,
+              0
+            ],
+            "male": [
+              36.9,
+              0
+            ]
+          },
+          "left_hand_off_rifle_mm": {
+            "female": [
+              0.0,
+              23
+            ],
+            "male": [
+              0.0,
+              null
+            ]
+          },
+          "snap_m_s": {
+            "spine_03": [
+              0.09,
+              6
+            ],
+            "Head": [
+              0.41,
+              6
+            ],
+            "upperarm_l": [
+              0.57,
+              6
+            ],
+            "lowerarm_l": [
+              5.57,
+              4
+            ],
+            "hand_l": [
+              1.68,
+              5
+            ],
+            "upperarm_r": [
+              0.91,
+              6
+            ],
+            "lowerarm_r": [
+              1.77,
+              8
+            ],
+            "hand_r": [
+              1.68,
+              8
+            ]
+          },
+          "start_speed_m_s": 1.14
+        },
+        "notes": "wide: wound further to the right and carried further through to the left, the chest turning 26 degrees"
+      },
+      "Melee_Rifle_Smash_C": {
+        "variant": "C",
+        "length": 0.7667,
+        "frames": 23,
+        "loop": false,
+        "weapon": "rifle",
+        "joins": "Rifle_Idle_Loop",
+        "what": "the rifle swung level from the right across the front behind a turn of the chest and smashed forward, the receiver's right flat leading",
+        "contact": 0.3,
+        "hit_start": 0.2545,
+        "hit_end": 0.4433,
+        "striking_bone": "hand_r",
+        "striking_point": "the rifle's side (rifle_points, in the Rifle node's space)",
+        "reach": 0.585,
+        "point_at_contact": [
+          0.0518,
+          0.5988,
+          1.5738
+        ],
+        "into_contact_m_s": 3.61,
+        "male": {
+          "reach": 0.629,
+          "point": [
+            0.0363,
+            0.6437,
+            1.6161
+          ],
+          "hit_start": 0.257,
+          "hit_end": 0.4404
+        },
+        "checks": {
+          "join_mm": {
+            "first": [
+              0.01,
+              "lowerarm_l"
+            ],
+            "last": [
+              0.01,
+              "lowerarm_l"
+            ]
+          },
+          "straightest_arm": [
+            0.947,
+            11,
+            "l"
+          ],
+          "wind_up_lean_back": {
+            "chest_deg": [
+              0.0,
+              null
+            ],
+            "head_deg": [
+              0.0,
+              0
+            ],
+            "head_back_mm": [
+              0.0,
+              null
+            ]
+          },
+          "wrist_bend_deg": [
+            54.7,
+            3,
+            "l"
+          ],
+          "overlap_mm": {
+            "female": [
+              0.0,
+              null,
+              null
+            ],
+            "male": [
+              1.9,
+              0,
+              "thigh_l in thigh_r"
+            ]
+          },
+          "gun_in_body_mm": {
+            "female": [
+              0.0,
+              null,
+              null
+            ],
+            "male": [
+              0.0,
+              null,
+              null
+            ]
+          },
+          "joined_pose_mm": {
+            "female": {
+              "deepest_while_fading": [
+                0.0,
+                null,
+                null
+              ]
+            },
+            "male": {
+              "thigh_l in thigh_r": 1.9,
+              "deepest_while_fading": [
+                0.0,
+                null,
+                null
+              ]
+            }
+          },
+          "gun_nearest_head_or_trunk_mm": {
+            "female": [
+              14.7,
+              0
+            ],
+            "male": [
+              36.9,
+              0
+            ]
+          },
+          "left_hand_off_rifle_mm": {
+            "female": [
+              0.0,
+              23
+            ],
+            "male": [
+              0.0,
+              null
+            ]
+          },
+          "snap_m_s": {
+            "spine_03": [
+              0.08,
+              6
+            ],
+            "Head": [
+              0.33,
+              6
+            ],
+            "upperarm_l": [
+              0.45,
+              6
+            ],
+            "lowerarm_l": [
+              5.3,
+              4
+            ],
+            "hand_l": [
+              1.68,
+              5
+            ],
+            "upperarm_r": [
+              0.7,
+              6
+            ],
+            "lowerarm_r": [
+              1.66,
+              8
+            ],
+            "hand_r": [
+              1.58,
+              8
+            ]
+          },
+          "start_speed_m_s": 0.98
+        },
+        "notes": "rising: from the waist up into the chin, the rifle levelling as it comes"
+      }
+    }
+  }
+}

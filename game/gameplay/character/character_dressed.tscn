@@ -1,0 +1,295 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://gameplay/character/character.tscn" id="1_character"]
+[ext_resource type="Script" path="res://gameplay/character/character_model.gd" id="2_model"]
+[ext_resource type="PackedScene" path="res://assets/characters/prototype/form_female.glb" id="3_mannequin"]
+[ext_resource type="PackedScene" path="res://assets/weapons/pistol/pistol_held.tscn" id="4_pistol"]
+[ext_resource type="AnimationLibrary" path="res://assets/animation/universal/ual1.glb" id="5_ual1"]
+[ext_resource type="AnimationLibrary" path="res://assets/animation/universal/ual2.glb" id="6_ual2"]
+[ext_resource type="AnimationLibrary" path="res://assets/animation/prone/prone.glb" id="6_prone"]
+[ext_resource type="AnimationLibrary" path="res://assets/animation/prone/prone_aim.glb" id="6_prone_aim"]
+[ext_resource type="AnimationLibrary" path="res://assets/animation/prone/prone_reload.glb" id="6_prone_reload"]
+[ext_resource type="AnimationLibrary" path="res://assets/animation/prone/prone_reload_male.glb" id="6_prone_reload_male"]
+[ext_resource type="AnimationLibrary" path="res://assets/animation/prone/prone_aim_male.glb" id="6_prone_aim_male"]
+[ext_resource type="AnimationLibrary" path="res://assets/animation/vault/vault.glb" id="6_vault"]
+[ext_resource type="AnimationLibrary" path="res://assets/animation/prone/prone_male.glb" id="6_prone_male"]
+[ext_resource type="AnimationLibrary" path="res://assets/animation/prone/prone_form_female.glb" id="6_prone_form_female"]
+[ext_resource type="AnimationLibrary" path="res://assets/animation/prone/prone_form_male.glb" id="6_prone_form_male"]
+[ext_resource type="AnimationLibrary" path="res://assets/animation/vault/vault_male.glb" id="6_vault_male"]
+[ext_resource type="AnimationLibrary" path="res://assets/animation/vault/vault_quaternius.glb" id="6_vault_quaternius"]
+[ext_resource type="AnimationLibrary" path="res://assets/animation/fixed/fixed.glb" id="6_fixed"]
+[ext_resource type="AnimationLibrary" path="res://assets/animation/melee/melee.glb" id="6_melee"]
+[ext_resource type="AnimationLibrary" path="res://assets/animation/own/locomotion.glb" id="7_gds"]
+[ext_resource type="AnimationLibrary" path="res://assets/animation/rifle/rifle_clips.glb" id="7_rifle"]
+[ext_resource type="AnimationLibrary" path="res://assets/animation/pistol/pistol_rack.glb" id="7_pistol"]
+[ext_resource type="AnimationLibrary" uid="uid://cfxvqys7dqktj" path="res://assets/animation/pistol/pistol_reload.glb" id="7_pistol_reload"]
+[ext_resource type="Script" path="res://gameplay/character/character_animation.gd" id="7_animation"]
+[ext_resource type="PackedScene" path="res://gameplay/character/footsteps.tscn" id="8_footsteps"]
+[ext_resource type="Script" path="res://gameplay/character/character_ragdoll.gd" id="9_ragdoll"]
+[ext_resource type="Script" path="res://gameplay/hit_zones/hit_zones.gd" id="10_hit_zones"]
+[ext_resource type="Script" path="res://gameplay/hit_zones/hit_zone.gd" id="11_hit_zone"]
+[ext_resource type="Script" path="res://gameplay/character/hit_reaction.gd" id="12_hit_reaction"]
+[ext_resource type="Script" path="res://gameplay/hit_zones/shot_hull.gd" id="17_shot_hull"]
+[ext_resource type="Script" path="res://gameplay/character/peek/peek_layer.gd" id="16_peek"]
+[ext_resource type="Script" path="res://gameplay/weapon/hold/left_shoulder.gd" id="17_left_shoulder"]
+[ext_resource type="PackedScene" path="res://gameplay/weapon/hold/weapon_hold.tscn" id="13_hold"]
+[ext_resource type="Script" path="res://core/minimap/minimap_heading.gd" id="14_heading"]
+[ext_resource type="Script" path="res://gameplay/character/aim/aim_layer.gd" id="15_aim"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_head"]
+radius = 0.11
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_chest"]
+radius = 0.15
+height = 0.44
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pelvis"]
+radius = 0.16
+height = 0.36
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_upperarml"]
+radius = 0.055
+height = 0.33
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_forearml"]
+radius = 0.05
+height = 0.44
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_upperarmr"]
+radius = 0.055
+height = 0.33
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_forearmr"]
+radius = 0.05
+height = 0.44
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_thighl"]
+radius = 0.09
+height = 0.48
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_shinl"]
+radius = 0.06
+height = 0.46
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_thighr"]
+radius = 0.09
+height = 0.48
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_shinr"]
+radius = 0.06
+height = 0.46
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_shot_hull"]
+resource_local_to_scene = true
+radius = 0.46
+height = 1.79
+
+[node name="CharacterDressed" node_paths=PackedStringArray("model", "ragdoll_body") instance=ExtResource("1_character")]
+model = NodePath("Model")
+ragdoll_body = NodePath("Ragdoll")
+
+[node name="Model" type="Node3D" parent="." index="1"]
+script = ExtResource("2_model")
+
+[node name="Mannequin" parent="Model" instance=ExtResource("3_mannequin")]
+
+[node name="PistolHeld" parent="Model" instance=ExtResource("4_pistol")]
+use_external_skeleton = true
+external_skeleton = NodePath("../Mannequin/Armature/Skeleton3D")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="4"]
+root_node = NodePath("../Model/Mannequin")
+libraries = {
+&"ual1": ExtResource("5_ual1"),
+&"ual2": ExtResource("6_ual2"),
+&"prone": ExtResource("6_prone_form_female"),
+&"prone_aim": ExtResource("6_prone_aim"),
+&"vault": ExtResource("6_vault"),
+&"fixed": ExtResource("6_fixed"),
+&"melee": ExtResource("6_melee"),
+&"gds": ExtResource("7_gds"),
+&"rifle": ExtResource("7_rifle"),
+&"pistol": ExtResource("7_pistol"),
+&"pistol_reload": ExtResource("7_pistol_reload"),
+&"prone_reload": ExtResource("6_prone_reload")
+}
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="5"]
+
+[node name="Animation" type="Node" parent="." index="6" node_paths=PackedStringArray("character", "model", "animation_player", "tree")]
+script = ExtResource("7_animation")
+character = NodePath("..")
+model = NodePath("../Model")
+animation_player = NodePath("../AnimationPlayer")
+tree = NodePath("../AnimationTree")
+prone_aim_libraries = Dictionary[String, AnimationLibrary]({
+"res://assets/characters/prototype/form_male.glb": ExtResource("6_prone_aim_male")
+})
+prone_reload_libraries = Dictionary[String, AnimationLibrary]({
+"res://assets/characters/prototype/form_male.glb": ExtResource("6_prone_reload_male")
+})
+prone_libraries = Dictionary[String, AnimationLibrary]({
+"res://assets/characters/mannequin/mannequin_female.glb": ExtResource("6_prone"),
+"res://assets/characters/mannequin/mannequin_male.glb": ExtResource("6_prone_male"),
+"res://assets/characters/prototype/form_male.glb": ExtResource("6_prone_form_male")
+})
+vault_libraries = Dictionary[String, AnimationLibrary]({
+"res://assets/characters/mannequin/mannequin_female.glb": ExtResource("6_vault_quaternius"),
+"res://assets/characters/mannequin/mannequin_male.glb": ExtResource("6_vault_quaternius"),
+"res://assets/characters/prototype/form_male.glb": ExtResource("6_vault_male")
+})
+
+[node name="Weapon" parent="." node_paths=PackedStringArray("muzzle")]
+muzzle = NodePath("../Model/PistolHeld/Pistol/Pistol/Muzzle")
+
+[node name="Loadout" parent="." node_paths=PackedStringArray("model")]
+model = NodePath("../Model")
+
+[node name="Footsteps" parent="." node_paths=PackedStringArray("character", "model") instance=ExtResource("8_footsteps")]
+character = NodePath("..")
+model = NodePath("../Model")
+
+[node name="Ragdoll" type="Node" parent="." node_paths=PackedStringArray("model")]
+script = ExtResource("9_ragdoll")
+model = NodePath("../Model")
+
+[node name="HitZones" type="StaticBody3D" parent="." node_paths=PackedStringArray("receiver", "model", "ragdoll", "hull")]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("10_hit_zones")
+receiver = NodePath("..")
+model = NodePath("../Model")
+ragdoll = NodePath("../Ragdoll")
+hull = NodePath("../ShotHull")
+
+[node name="Head" type="CollisionShape3D" parent="HitZones"]
+shape = SubResource("SphereShape3D_head")
+script = ExtResource("11_hit_zone")
+zone = &"head"
+bone = &"Head"
+offset = Vector3(0, 0.105, 0.01)
+damage_multiplier = 3
+
+[node name="Chest" type="CollisionShape3D" parent="HitZones"]
+shape = SubResource("CapsuleShape3D_chest")
+script = ExtResource("11_hit_zone")
+zone = &"chest"
+bone = &"spine_03"
+offset = Vector3(0, 0.03, 0)
+
+[node name="Pelvis" type="CollisionShape3D" parent="HitZones"]
+shape = SubResource("CapsuleShape3D_pelvis")
+script = ExtResource("11_hit_zone")
+zone = &"pelvis"
+bone = &"pelvis"
+offset = Vector3(0, 0.05, 0)
+
+[node name="UpperArmL" type="CollisionShape3D" parent="HitZones"]
+shape = SubResource("CapsuleShape3D_upperarml")
+script = ExtResource("11_hit_zone")
+zone = &"arm_l"
+bone = &"upperarm_l"
+offset = Vector3(0, 0.13, 0)
+damage_multiplier = 0.6
+
+[node name="ForearmL" type="CollisionShape3D" parent="HitZones"]
+shape = SubResource("CapsuleShape3D_forearml")
+script = ExtResource("11_hit_zone")
+zone = &"forearm_l"
+bone = &"lowerarm_l"
+offset = Vector3(0, 0.21, 0)
+damage_multiplier = 0.6
+
+[node name="UpperArmR" type="CollisionShape3D" parent="HitZones"]
+shape = SubResource("CapsuleShape3D_upperarmr")
+script = ExtResource("11_hit_zone")
+zone = &"arm_r"
+bone = &"upperarm_r"
+offset = Vector3(0, 0.13, 0)
+damage_multiplier = 0.6
+
+[node name="ForearmR" type="CollisionShape3D" parent="HitZones"]
+shape = SubResource("CapsuleShape3D_forearmr")
+script = ExtResource("11_hit_zone")
+zone = &"forearm_r"
+bone = &"lowerarm_r"
+offset = Vector3(0, 0.21, 0)
+damage_multiplier = 0.6
+
+[node name="ThighL" type="CollisionShape3D" parent="HitZones"]
+shape = SubResource("CapsuleShape3D_thighl")
+script = ExtResource("11_hit_zone")
+zone = &"thigh_l"
+bone = &"thigh_l"
+offset = Vector3(0, 0.19, 0)
+damage_multiplier = 0.7
+
+[node name="ShinL" type="CollisionShape3D" parent="HitZones"]
+shape = SubResource("CapsuleShape3D_shinl")
+script = ExtResource("11_hit_zone")
+zone = &"shin_l"
+bone = &"calf_l"
+offset = Vector3(0, 0.23, 0)
+damage_multiplier = 0.7
+
+[node name="ThighR" type="CollisionShape3D" parent="HitZones"]
+shape = SubResource("CapsuleShape3D_thighr")
+script = ExtResource("11_hit_zone")
+zone = &"thigh_r"
+bone = &"thigh_r"
+offset = Vector3(0, 0.19, 0)
+damage_multiplier = 0.7
+
+[node name="ShinR" type="CollisionShape3D" parent="HitZones"]
+shape = SubResource("CapsuleShape3D_shinr")
+script = ExtResource("11_hit_zone")
+zone = &"shin_r"
+bone = &"calf_r"
+offset = Vector3(0, 0.23, 0)
+damage_multiplier = 0.7
+
+[node name="ShotHull" type="StaticBody3D" parent="."]
+top_level = true
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("17_shot_hull")
+
+[node name="Shape" type="CollisionShape3D" parent="ShotHull"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.895, 0)
+shape = SubResource("CapsuleShape3D_shot_hull")
+
+[node name="HitReaction" type="Node" parent="." node_paths=PackedStringArray("character", "ragdoll")]
+script = ExtResource("12_hit_reaction")
+character = NodePath("..")
+ragdoll = NodePath("../Ragdoll")
+
+[node name="WeaponHold" parent="." node_paths=PackedStringArray("model", "seat", "animation") instance=ExtResource("13_hold")]
+model = NodePath("../Model")
+seat = NodePath("../Model/PistolHeld")
+animation = NodePath("../Animation")
+
+[node name="AimLayer" type="Node" parent="." node_paths=PackedStringArray("character", "model", "animation", "hold", "peek")]
+script = ExtResource("15_aim")
+character = NodePath("..")
+model = NodePath("../Model")
+animation = NodePath("../Animation")
+hold = NodePath("../WeaponHold")
+peek = NodePath("../PeekLayer")
+
+[node name="PeekLayer" type="Node" parent="." node_paths=PackedStringArray("character", "model", "animation")]
+script = ExtResource("16_peek")
+character = NodePath("..")
+model = NodePath("../Model")
+animation = NodePath("../Animation")
+
+[node name="LeftShoulder" type="Node" parent="." node_paths=PackedStringArray("character", "model", "hold", "aim")]
+script = ExtResource("17_left_shoulder")
+character = NodePath("..")
+model = NodePath("../Model")
+hold = NodePath("../WeaponHold")
+aim = NodePath("../AimLayer")
+
+[node name="MinimapHeading" type="Node" parent="." node_paths=PackedStringArray("turns")]
+script = ExtResource("14_heading")
+turns = NodePath("../Model")
+front = 1

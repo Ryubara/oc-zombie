@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="HandPose" format=3]
+
+[ext_resource type="Script" path="res://gameplay/weapon/hold/hand_pose.gd" id="1_6akjc"]
+
+[resource]
+script = ExtResource("1_6akjc")
+rotations = Dictionary[StringName, Quaternion]({
+&"index_01_r": Quaternion(0.21997, -0.70673, -0.02314, 0.67202),
+&"index_02_r": Quaternion(0.1132, 0, 0, 0.99357),
+&"index_03_r": Quaternion(0.07411, 0, 0, 0.99725)
+})

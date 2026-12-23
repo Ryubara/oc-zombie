@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/gds_game/inventory/inventory.gd" id="1_inventory"]
+[ext_resource type="Script" path="res://addons/gds_game/inventory/item_stack.gd" id="2_stack"]
+[ext_resource type="Resource" path="res://gameplay/inventory/coin.tres" id="3_coin"]
+[ext_resource type="Resource" path="res://gameplay/inventory/bandage.tres" id="4_bandage"]
+[ext_resource type="Script" path="res://addons/gds_game/inventory/item_def.gd" id="5_def"]
+[ext_resource type="Script" path="res://addons/gds_game/inventory/hotbar.gd" id="6_hotbar"]
+[ext_resource type="Script" path="res://gameplay/character/item_use.gd" id="7_item_use"]
+
+[sub_resource type="Resource" id="ItemStack_bandages"]
+script = ExtResource("2_stack")
+item = ExtResource("4_bandage")
+count = 3
+
+[node name="BodyItems" type="Node"]
+
+[node name="Inventory" type="Node" parent="."]
+script = ExtResource("1_inventory")
+start_items = Array[ExtResource("2_stack")]([SubResource("ItemStack_bandages")])
+catalog = Array[ExtResource("5_def")]([ExtResource("3_coin"), ExtResource("4_bandage")])
+
+[node name="Hotbar" type="Node" parent="."]
+script = ExtResource("6_hotbar")
+start_items = Array[Resource]([ExtResource("4_bandage")])
+
+[node name="ItemUse" type="Node" parent="."]
+script = ExtResource("7_item_use")

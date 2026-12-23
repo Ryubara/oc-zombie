@@ -1,0 +1,1533 @@
+{
+ "clips": {
+  "Jog_Stop_L_A": {
+   "bones": [
+    "Head",
+    "ball_l",
+    "ball_r",
+    "calf_l",
+    "calf_r",
+    "clavicle_l",
+    "clavicle_r",
+    "foot_l",
+    "foot_r",
+    "hand_l",
+    "hand_r",
+    "index_01_l",
+    "index_01_r",
+    "index_02_l",
+    "index_02_r",
+    "index_03_l",
+    "index_03_r",
+    "lowerarm_l",
+    "lowerarm_r",
+    "middle_01_l",
+    "middle_01_r",
+    "middle_02_l",
+    "middle_02_r",
+    "middle_03_l",
+    "middle_03_r",
+    "neck_01",
+    "pelvis",
+    "pinky_01_l",
+    "pinky_01_r",
+    "pinky_02_l",
+    "pinky_02_r",
+    "pinky_03_l",
+    "pinky_03_r",
+    "ring_01_l",
+    "ring_01_r",
+    "ring_02_l",
+    "ring_02_r",
+    "ring_03_l",
+    "ring_03_r",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "thigh_l",
+    "thigh_r",
+    "thumb_01_l",
+    "thumb_01_r",
+    "thumb_02_l",
+    "thumb_02_r",
+    "thumb_03_l",
+    "thumb_03_r",
+    "upperarm_l",
+    "upperarm_r"
+   ],
+   "contacts": {
+    "l": [
+     [
+      -0.0,
+      8.0
+     ],
+     [
+      18.0,
+      28.0
+     ]
+    ],
+    "r": [
+     [
+      9.0,
+      28.0
+     ]
+    ]
+   },
+   "end_foot": "l",
+   "events": [
+    {
+     "foot": "r",
+     "frame": 9.0,
+     "name": "footstep"
+    },
+    {
+     "foot": "l",
+     "frame": 18.0,
+     "name": "footstep"
+    },
+    {
+     "frame": 18.0,
+     "name": "free"
+    }
+   ],
+   "flat": {
+    "l": [
+     [
+      1.5,
+      2.6
+     ],
+     [
+      21.0,
+      28.0
+     ]
+    ],
+    "r": [
+     [
+      12.0,
+      28.0
+     ]
+    ]
+   },
+   "frames": 28,
+   "joins": {
+    "first": "Jog",
+    "first_frame": 0,
+    "last": "Idle"
+   },
+   "kind": "transition",
+   "loop": false,
+   "reduced_to_deg": 0.0125,
+   "replaces": "",
+   "seconds": 0.9333,
+   "speed": 0.853,
+   "start_foot": "l",
+   "style": "A",
+   "travel": [
+    [
+     0,
+     0.0,
+     0.0
+    ],
+    [
+     1,
+     0.1324,
+     0.0
+    ],
+    [
+     2,
+     0.2563,
+     0.0
+    ],
+    [
+     3,
+     0.367,
+     0.0
+    ],
+    [
+     4,
+     0.4643,
+     0.0
+    ],
+    [
+     5,
+     0.5483,
+     0.0
+    ],
+    [
+     6,
+     0.619,
+     0.0
+    ],
+    [
+     7,
+     0.6765,
+     0.0
+    ],
+    [
+     8,
+     0.7225,
+     0.0
+    ],
+    [
+     9,
+     0.7574,
+     0.0
+    ],
+    [
+     10,
+     0.7812,
+     0.0
+    ],
+    [
+     11,
+     0.7938,
+     0.0
+    ],
+    [
+     12,
+     0.7961,
+     0.0
+    ],
+    [
+     28,
+     0.7961,
+     0.0
+    ]
+   ],
+   "turn": [
+    [
+     0,
+     0.0
+    ],
+    [
+     1,
+     0.0
+    ],
+    [
+     2,
+     0.0
+    ],
+    [
+     3,
+     0.0
+    ],
+    [
+     4,
+     0.0
+    ],
+    [
+     5,
+     0.0
+    ],
+    [
+     6,
+     0.0
+    ],
+    [
+     7,
+     0.0
+    ],
+    [
+     8,
+     0.0
+    ],
+    [
+     9,
+     0.0
+    ],
+    [
+     10,
+     0.0
+    ],
+    [
+     11,
+     0.0
+    ],
+    [
+     12,
+     0.0
+    ],
+    [
+     28,
+     0.0
+    ]
+   ]
+  },
+  "Jog_Stop_L_B": {
+   "bones": [
+    "Head",
+    "ball_l",
+    "ball_r",
+    "calf_l",
+    "calf_r",
+    "clavicle_l",
+    "clavicle_r",
+    "foot_l",
+    "foot_r",
+    "hand_l",
+    "hand_r",
+    "index_01_l",
+    "index_01_r",
+    "index_02_l",
+    "index_02_r",
+    "index_03_l",
+    "index_03_r",
+    "lowerarm_l",
+    "lowerarm_r",
+    "middle_01_l",
+    "middle_01_r",
+    "middle_02_l",
+    "middle_02_r",
+    "middle_03_l",
+    "middle_03_r",
+    "neck_01",
+    "pelvis",
+    "pinky_01_l",
+    "pinky_01_r",
+    "pinky_02_l",
+    "pinky_02_r",
+    "pinky_03_l",
+    "pinky_03_r",
+    "ring_01_l",
+    "ring_01_r",
+    "ring_02_l",
+    "ring_02_r",
+    "ring_03_l",
+    "ring_03_r",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "thigh_l",
+    "thigh_r",
+    "thumb_01_l",
+    "thumb_01_r",
+    "thumb_02_l",
+    "thumb_02_r",
+    "thumb_03_l",
+    "thumb_03_r",
+    "upperarm_l",
+    "upperarm_r"
+   ],
+   "contacts": {
+    "l": [
+     [
+      -0.0,
+      8.0
+     ],
+     [
+      18.0,
+      32.0
+     ]
+    ],
+    "r": [
+     [
+      9.0,
+      32.0
+     ]
+    ]
+   },
+   "end_foot": "l",
+   "events": [
+    {
+     "foot": "r",
+     "frame": 9.0,
+     "name": "footstep"
+    },
+    {
+     "foot": "l",
+     "frame": 18.0,
+     "name": "footstep"
+    },
+    {
+     "frame": 18.0,
+     "name": "free"
+    }
+   ],
+   "flat": {
+    "l": [
+     [
+      1.5,
+      2.6
+     ],
+     [
+      21.0,
+      32.0
+     ]
+    ],
+    "r": [
+     [
+      12.0,
+      32.0
+     ]
+    ]
+   },
+   "frames": 32,
+   "joins": {
+    "first": "Jog",
+    "first_frame": 0,
+    "last": "Idle"
+   },
+   "kind": "transition",
+   "loop": false,
+   "reduced_to_deg": 0.0125,
+   "replaces": "",
+   "seconds": 1.0667,
+   "speed": 0.7464,
+   "start_foot": "l",
+   "style": "B",
+   "travel": [
+    [
+     0,
+     0.0,
+     0.0
+    ],
+    [
+     1,
+     0.1324,
+     0.0
+    ],
+    [
+     2,
+     0.2563,
+     0.0
+    ],
+    [
+     3,
+     0.367,
+     0.0
+    ],
+    [
+     4,
+     0.4643,
+     0.0
+    ],
+    [
+     5,
+     0.5483,
+     0.0
+    ],
+    [
+     6,
+     0.619,
+     0.0
+    ],
+    [
+     7,
+     0.6765,
+     0.0
+    ],
+    [
+     8,
+     0.7225,
+     0.0
+    ],
+    [
+     9,
+     0.7574,
+     0.0
+    ],
+    [
+     10,
+     0.7812,
+     0.0
+    ],
+    [
+     11,
+     0.7938,
+     0.0
+    ],
+    [
+     12,
+     0.7961,
+     0.0
+    ],
+    [
+     32,
+     0.7961,
+     0.0
+    ]
+   ],
+   "turn": [
+    [
+     0,
+     0.0
+    ],
+    [
+     1,
+     0.0
+    ],
+    [
+     2,
+     0.0
+    ],
+    [
+     3,
+     0.0
+    ],
+    [
+     4,
+     0.0
+    ],
+    [
+     5,
+     0.0
+    ],
+    [
+     6,
+     0.0
+    ],
+    [
+     7,
+     0.0
+    ],
+    [
+     8,
+     0.0
+    ],
+    [
+     9,
+     0.0
+    ],
+    [
+     10,
+     0.0
+    ],
+    [
+     11,
+     0.0
+    ],
+    [
+     12,
+     0.0
+    ],
+    [
+     32,
+     0.0
+    ]
+   ]
+  },
+  "Jog_Stop_L_C": {
+   "bones": [
+    "Head",
+    "ball_l",
+    "ball_r",
+    "calf_l",
+    "calf_r",
+    "clavicle_l",
+    "clavicle_r",
+    "foot_l",
+    "foot_r",
+    "hand_l",
+    "hand_r",
+    "index_01_l",
+    "index_01_r",
+    "index_02_l",
+    "index_02_r",
+    "index_03_l",
+    "index_03_r",
+    "lowerarm_l",
+    "lowerarm_r",
+    "middle_01_l",
+    "middle_01_r",
+    "middle_02_l",
+    "middle_02_r",
+    "middle_03_l",
+    "middle_03_r",
+    "neck_01",
+    "pelvis",
+    "pinky_01_l",
+    "pinky_01_r",
+    "pinky_02_l",
+    "pinky_02_r",
+    "pinky_03_l",
+    "pinky_03_r",
+    "ring_01_l",
+    "ring_01_r",
+    "ring_02_l",
+    "ring_02_r",
+    "ring_03_l",
+    "ring_03_r",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "thigh_l",
+    "thigh_r",
+    "thumb_01_l",
+    "thumb_01_r",
+    "thumb_02_l",
+    "thumb_02_r",
+    "thumb_03_l",
+    "thumb_03_r",
+    "upperarm_l",
+    "upperarm_r"
+   ],
+   "contacts": {
+    "l": [
+     [
+      -0.0,
+      8.0
+     ],
+     [
+      18.0,
+      26.0
+     ]
+    ],
+    "r": [
+     [
+      9.0,
+      26.0
+     ]
+    ]
+   },
+   "end_foot": "l",
+   "events": [
+    {
+     "foot": "r",
+     "frame": 9.0,
+     "name": "footstep"
+    },
+    {
+     "foot": "l",
+     "frame": 18.0,
+     "name": "footstep"
+    },
+    {
+     "frame": 18.0,
+     "name": "free"
+    }
+   ],
+   "flat": {
+    "l": [
+     [
+      1.5,
+      2.6
+     ],
+     [
+      21.0,
+      26.0
+     ]
+    ],
+    "r": [
+     [
+      12.0,
+      26.0
+     ]
+    ]
+   },
+   "frames": 26,
+   "joins": {
+    "first": "Jog",
+    "first_frame": 0,
+    "last": "Idle"
+   },
+   "kind": "transition",
+   "loop": false,
+   "reduced_to_deg": 0.0125,
+   "replaces": "",
+   "seconds": 0.8667,
+   "speed": 0.9186,
+   "start_foot": "l",
+   "style": "C",
+   "travel": [
+    [
+     0,
+     0.0,
+     0.0
+    ],
+    [
+     1,
+     0.1324,
+     0.0
+    ],
+    [
+     2,
+     0.2563,
+     0.0
+    ],
+    [
+     3,
+     0.367,
+     0.0
+    ],
+    [
+     4,
+     0.4643,
+     0.0
+    ],
+    [
+     5,
+     0.5483,
+     0.0
+    ],
+    [
+     6,
+     0.619,
+     0.0
+    ],
+    [
+     7,
+     0.6765,
+     0.0
+    ],
+    [
+     8,
+     0.7225,
+     0.0
+    ],
+    [
+     9,
+     0.7574,
+     0.0
+    ],
+    [
+     10,
+     0.7812,
+     0.0
+    ],
+    [
+     11,
+     0.7938,
+     0.0
+    ],
+    [
+     12,
+     0.7961,
+     0.0
+    ],
+    [
+     26,
+     0.7961,
+     0.0
+    ]
+   ],
+   "turn": [
+    [
+     0,
+     0.0
+    ],
+    [
+     1,
+     0.0
+    ],
+    [
+     2,
+     0.0
+    ],
+    [
+     3,
+     0.0
+    ],
+    [
+     4,
+     0.0
+    ],
+    [
+     5,
+     0.0
+    ],
+    [
+     6,
+     0.0
+    ],
+    [
+     7,
+     0.0
+    ],
+    [
+     8,
+     0.0
+    ],
+    [
+     9,
+     0.0
+    ],
+    [
+     10,
+     0.0
+    ],
+    [
+     11,
+     0.0
+    ],
+    [
+     12,
+     0.0
+    ],
+    [
+     26,
+     0.0
+    ]
+   ]
+  },
+  "Jog_Stop_R_A": {
+   "bones": [
+    "Head",
+    "ball_l",
+    "ball_r",
+    "calf_l",
+    "calf_r",
+    "clavicle_l",
+    "clavicle_r",
+    "foot_l",
+    "foot_r",
+    "hand_l",
+    "hand_r",
+    "index_01_l",
+    "index_01_r",
+    "index_02_l",
+    "index_02_r",
+    "index_03_l",
+    "index_03_r",
+    "lowerarm_l",
+    "lowerarm_r",
+    "middle_01_l",
+    "middle_01_r",
+    "middle_02_l",
+    "middle_02_r",
+    "middle_03_l",
+    "middle_03_r",
+    "neck_01",
+    "pelvis",
+    "pinky_01_l",
+    "pinky_01_r",
+    "pinky_02_l",
+    "pinky_02_r",
+    "pinky_03_l",
+    "pinky_03_r",
+    "ring_01_l",
+    "ring_01_r",
+    "ring_02_l",
+    "ring_02_r",
+    "ring_03_l",
+    "ring_03_r",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "thigh_l",
+    "thigh_r",
+    "thumb_01_l",
+    "thumb_01_r",
+    "thumb_02_l",
+    "thumb_02_r",
+    "thumb_03_l",
+    "thumb_03_r",
+    "upperarm_l",
+    "upperarm_r"
+   ],
+   "contacts": {
+    "l": [
+     [
+      9.0,
+      28.0
+     ]
+    ],
+    "r": [
+     [
+      -0.0,
+      8.0
+     ],
+     [
+      18.0,
+      28.0
+     ]
+    ]
+   },
+   "end_foot": "r",
+   "events": [
+    {
+     "foot": "l",
+     "frame": 9.0,
+     "name": "footstep"
+    },
+    {
+     "foot": "r",
+     "frame": 18.0,
+     "name": "footstep"
+    },
+    {
+     "frame": 18.0,
+     "name": "free"
+    }
+   ],
+   "flat": {
+    "l": [
+     [
+      12.0,
+      28.0
+     ]
+    ],
+    "r": [
+     [
+      1.5,
+      2.724
+     ],
+     [
+      21.0,
+      28.0
+     ]
+    ]
+   },
+   "frames": 28,
+   "joins": {
+    "first": "Jog",
+    "first_frame": 10,
+    "last": "Idle"
+   },
+   "kind": "transition",
+   "loop": false,
+   "reduced_to_deg": 0.0125,
+   "replaces": "",
+   "seconds": 0.9333,
+   "speed": 0.853,
+   "start_foot": "r",
+   "style": "A",
+   "travel": [
+    [
+     0,
+     0.0,
+     0.0
+    ],
+    [
+     1,
+     0.1324,
+     0.0
+    ],
+    [
+     2,
+     0.2563,
+     0.0
+    ],
+    [
+     3,
+     0.367,
+     0.0
+    ],
+    [
+     4,
+     0.4643,
+     0.0
+    ],
+    [
+     5,
+     0.5483,
+     0.0
+    ],
+    [
+     6,
+     0.619,
+     0.0
+    ],
+    [
+     7,
+     0.6765,
+     0.0
+    ],
+    [
+     8,
+     0.7225,
+     0.0
+    ],
+    [
+     9,
+     0.7574,
+     0.0
+    ],
+    [
+     10,
+     0.7812,
+     0.0
+    ],
+    [
+     11,
+     0.7938,
+     0.0
+    ],
+    [
+     12,
+     0.7961,
+     0.0
+    ],
+    [
+     28,
+     0.7961,
+     0.0
+    ]
+   ],
+   "turn": [
+    [
+     0,
+     0.0
+    ],
+    [
+     1,
+     0.0
+    ],
+    [
+     2,
+     0.0
+    ],
+    [
+     3,
+     0.0
+    ],
+    [
+     4,
+     0.0
+    ],
+    [
+     5,
+     0.0
+    ],
+    [
+     6,
+     0.0
+    ],
+    [
+     7,
+     0.0
+    ],
+    [
+     8,
+     0.0
+    ],
+    [
+     9,
+     0.0
+    ],
+    [
+     10,
+     0.0
+    ],
+    [
+     11,
+     0.0
+    ],
+    [
+     12,
+     0.0
+    ],
+    [
+     28,
+     0.0
+    ]
+   ]
+  },
+  "Jog_Stop_R_B": {
+   "bones": [
+    "Head",
+    "ball_l",
+    "ball_r",
+    "calf_l",
+    "calf_r",
+    "clavicle_l",
+    "clavicle_r",
+    "foot_l",
+    "foot_r",
+    "hand_l",
+    "hand_r",
+    "index_01_l",
+    "index_01_r",
+    "index_02_l",
+    "index_02_r",
+    "index_03_l",
+    "index_03_r",
+    "lowerarm_l",
+    "lowerarm_r",
+    "middle_01_l",
+    "middle_01_r",
+    "middle_02_l",
+    "middle_02_r",
+    "middle_03_l",
+    "middle_03_r",
+    "neck_01",
+    "pelvis",
+    "pinky_01_l",
+    "pinky_01_r",
+    "pinky_02_l",
+    "pinky_02_r",
+    "pinky_03_l",
+    "pinky_03_r",
+    "ring_01_l",
+    "ring_01_r",
+    "ring_02_l",
+    "ring_02_r",
+    "ring_03_l",
+    "ring_03_r",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "thigh_l",
+    "thigh_r",
+    "thumb_01_l",
+    "thumb_01_r",
+    "thumb_02_l",
+    "thumb_02_r",
+    "thumb_03_l",
+    "thumb_03_r",
+    "upperarm_l",
+    "upperarm_r"
+   ],
+   "contacts": {
+    "l": [
+     [
+      9.0,
+      32.0
+     ]
+    ],
+    "r": [
+     [
+      -0.0,
+      8.0
+     ],
+     [
+      18.0,
+      32.0
+     ]
+    ]
+   },
+   "end_foot": "r",
+   "events": [
+    {
+     "foot": "l",
+     "frame": 9.0,
+     "name": "footstep"
+    },
+    {
+     "foot": "r",
+     "frame": 18.0,
+     "name": "footstep"
+    },
+    {
+     "frame": 18.0,
+     "name": "free"
+    }
+   ],
+   "flat": {
+    "l": [
+     [
+      12.0,
+      32.0
+     ]
+    ],
+    "r": [
+     [
+      1.5,
+      2.724
+     ],
+     [
+      21.0,
+      32.0
+     ]
+    ]
+   },
+   "frames": 32,
+   "joins": {
+    "first": "Jog",
+    "first_frame": 10,
+    "last": "Idle"
+   },
+   "kind": "transition",
+   "loop": false,
+   "reduced_to_deg": 0.025,
+   "replaces": "",
+   "seconds": 1.0667,
+   "speed": 0.7464,
+   "start_foot": "r",
+   "style": "B",
+   "travel": [
+    [
+     0,
+     0.0,
+     0.0
+    ],
+    [
+     1,
+     0.1324,
+     0.0
+    ],
+    [
+     2,
+     0.2563,
+     0.0
+    ],
+    [
+     3,
+     0.367,
+     0.0
+    ],
+    [
+     4,
+     0.4643,
+     0.0
+    ],
+    [
+     5,
+     0.5483,
+     0.0
+    ],
+    [
+     6,
+     0.619,
+     0.0
+    ],
+    [
+     7,
+     0.6765,
+     0.0
+    ],
+    [
+     8,
+     0.7225,
+     0.0
+    ],
+    [
+     9,
+     0.7574,
+     0.0
+    ],
+    [
+     10,
+     0.7812,
+     0.0
+    ],
+    [
+     11,
+     0.7938,
+     0.0
+    ],
+    [
+     12,
+     0.7961,
+     0.0
+    ],
+    [
+     32,
+     0.7961,
+     0.0
+    ]
+   ],
+   "turn": [
+    [
+     0,
+     0.0
+    ],
+    [
+     1,
+     0.0
+    ],
+    [
+     2,
+     0.0
+    ],
+    [
+     3,
+     0.0
+    ],
+    [
+     4,
+     0.0
+    ],
+    [
+     5,
+     0.0
+    ],
+    [
+     6,
+     0.0
+    ],
+    [
+     7,
+     0.0
+    ],
+    [
+     8,
+     0.0
+    ],
+    [
+     9,
+     0.0
+    ],
+    [
+     10,
+     0.0
+    ],
+    [
+     11,
+     0.0
+    ],
+    [
+     12,
+     0.0
+    ],
+    [
+     32,
+     0.0
+    ]
+   ]
+  },
+  "Jog_Stop_R_C": {
+   "bones": [
+    "Head",
+    "ball_l",
+    "ball_r",
+    "calf_l",
+    "calf_r",
+    "clavicle_l",
+    "clavicle_r",
+    "foot_l",
+    "foot_r",
+    "hand_l",
+    "hand_r",
+    "index_01_l",
+    "index_01_r",
+    "index_02_l",
+    "index_02_r",
+    "index_03_l",
+    "index_03_r",
+    "lowerarm_l",
+    "lowerarm_r",
+    "middle_01_l",
+    "middle_01_r",
+    "middle_02_l",
+    "middle_02_r",
+    "middle_03_l",
+    "middle_03_r",
+    "neck_01",
+    "pelvis",
+    "pinky_01_l",
+    "pinky_01_r",
+    "pinky_02_l",
+    "pinky_02_r",
+    "pinky_03_l",
+    "pinky_03_r",
+    "ring_01_l",
+    "ring_01_r",
+    "ring_02_l",
+    "ring_02_r",
+    "ring_03_l",
+    "ring_03_r",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "thigh_l",
+    "thigh_r",
+    "thumb_01_l",
+    "thumb_01_r",
+    "thumb_02_l",
+    "thumb_02_r",
+    "thumb_03_l",
+    "thumb_03_r",
+    "upperarm_l",
+    "upperarm_r"
+   ],
+   "contacts": {
+    "l": [
+     [
+      9.0,
+      26.0
+     ]
+    ],
+    "r": [
+     [
+      -0.0,
+      8.0
+     ],
+     [
+      18.0,
+      26.0
+     ]
+    ]
+   },
+   "end_foot": "r",
+   "events": [
+    {
+     "foot": "l",
+     "frame": 9.0,
+     "name": "footstep"
+    },
+    {
+     "foot": "r",
+     "frame": 18.0,
+     "name": "footstep"
+    },
+    {
+     "frame": 18.0,
+     "name": "free"
+    }
+   ],
+   "flat": {
+    "l": [
+     [
+      12.0,
+      26.0
+     ]
+    ],
+    "r": [
+     [
+      1.5,
+      2.724
+     ],
+     [
+      21.0,
+      26.0
+     ]
+    ]
+   },
+   "frames": 26,
+   "joins": {
+    "first": "Jog",
+    "first_frame": 10,
+    "last": "Idle"
+   },
+   "kind": "transition",
+   "loop": false,
+   "reduced_to_deg": 0.0125,
+   "replaces": "",
+   "seconds": 0.8667,
+   "speed": 0.9186,
+   "start_foot": "r",
+   "style": "C",
+   "travel": [
+    [
+     0,
+     0.0,
+     0.0
+    ],
+    [
+     1,
+     0.1324,
+     0.0
+    ],
+    [
+     2,
+     0.2563,
+     0.0
+    ],
+    [
+     3,
+     0.367,
+     0.0
+    ],
+    [
+     4,
+     0.4643,
+     0.0
+    ],
+    [
+     5,
+     0.5483,
+     0.0
+    ],
+    [
+     6,
+     0.619,
+     0.0
+    ],
+    [
+     7,
+     0.6765,
+     0.0
+    ],
+    [
+     8,
+     0.7225,
+     0.0
+    ],
+    [
+     9,
+     0.7574,
+     0.0
+    ],
+    [
+     10,
+     0.7812,
+     0.0
+    ],
+    [
+     11,
+     0.7938,
+     0.0
+    ],
+    [
+     12,
+     0.7961,
+     0.0
+    ],
+    [
+     26,
+     0.7961,
+     0.0
+    ]
+   ],
+   "turn": [
+    [
+     0,
+     0.0
+    ],
+    [
+     1,
+     0.0
+    ],
+    [
+     2,
+     0.0
+    ],
+    [
+     3,
+     0.0
+    ],
+    [
+     4,
+     0.0
+    ],
+    [
+     5,
+     0.0
+    ],
+    [
+     6,
+     0.0
+    ],
+    [
+     7,
+     0.0
+    ],
+    [
+     8,
+     0.0
+    ],
+    [
+     9,
+     0.0
+    ],
+    [
+     10,
+     0.0
+    ],
+    [
+     11,
+     0.0
+    ],
+    [
+     12,
+     0.0
+    ],
+    [
+     26,
+     0.0
+    ]
+   ]
+  }
+ },
+ "fps": 30,
+ "frozen": [
+  "Jog_Stop_L_A",
+  "Jog_Stop_R_A",
+  "Jog_Stop_L_B",
+  "Jog_Stop_R_B",
+  "Jog_Stop_L_C",
+  "Jog_Stop_R_C"
+ ],
+ "reference_hips": 0.9166,
+ "rig": "form_female.glb"
+}

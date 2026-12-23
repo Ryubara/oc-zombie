@@ -1,0 +1,972 @@
+{
+  "fps": 24,
+  "body": "quaternius_female",
+  "model": "mannequin_female.glb",
+  "units": "metres and seconds; forward 0 is the obstacle's front face",
+  "measured": {
+    "file": "vault_quaternius.glb",
+    "sha256": "4a3c236d942750454a3deca8677fda5b1e4c066fb5f3274c502cdaa62d6909f2",
+    "overlap_limit_mm": 5.0,
+    "measure_sha256": "1797ff617610ae39f922b2c3d2f5d8f0c7c6869b9cbb69bba30d60fd7c1fc4f4",
+    "bodies_sha256": {
+      "mannequin_female": "2ee6cc3fe888d9b144afa8cc4b2ab7bfc5d13a0d5b7548df777f61f64ad65fa6"
+    }
+  },
+  "clips": {
+    "Vault_Low": {
+      "length": 0.7917,
+      "frames": 19,
+      "loop": false,
+      "speed": 4.0,
+      "travel": 3.1667,
+      "events": {
+        "takeoff": 0.1667,
+        "hand_plant": 0.25,
+        "over": 0.375,
+        "hand_release": 0.375,
+        "push_off": 0.4167,
+        "land": 0.7917
+      },
+      "hand_place": {
+        "left": 0.27,
+        "forward": 0.12,
+        "wrist_above_top": 0.036
+      },
+      "hand": "left",
+      "takeoff_foot": "left",
+      "landing_foot": "right",
+      "weapon": "the right hand keeps the sprint's fist",
+      "obstacle": {
+        "height": 0.8,
+        "depth": 0.4
+      },
+      "root_start": -1.3,
+      "root_at": {
+        "takeoff": -0.6333,
+        "hand_plant": -0.3,
+        "over": 0.2,
+        "hand_release": 0.2,
+        "push_off": 0.3667,
+        "land": 1.8667
+      },
+      "contacts": {
+        "lowest": -0.0036,
+        "deepest_in_box": 0.0039,
+        "foot_l_drift_mm": 0.4,
+        "hand_l_drift_mm": 1.4,
+        "palm_gap_mm": [
+          -3.9,
+          2.1
+        ],
+        "overlap_mm": {
+          "quaternius_female": {
+            "deepest": 0.0,
+            "frame": null,
+            "pair": null,
+            "by_class": {}
+          }
+        },
+        "between_keys": {
+          "samples_a_second": 240,
+          "joint_limit_mm": 5.0,
+          "lowest": [
+            -0.0208,
+            0.0167
+          ],
+          "skin_in_box_mm": [
+            0.0,
+            null,
+            null
+          ],
+          "planted_hand_in_box_mm": [
+            15.1,
+            "hand_l,thumb_01_l",
+            0.3583
+          ],
+          "joint_in_box_mm": {
+            "quaternius_female": [
+              0.0,
+              null,
+              null
+            ]
+          }
+        }
+      },
+      "motion": {
+        "air_1": {
+          "frames": [
+            4,
+            6
+          ],
+          "seconds": 0.0833,
+          "speed_up_at_start": 1.6,
+          "rise_to_top": null,
+          "seconds_to_top": null,
+          "fall_from_top": null,
+          "speed_down_at_end": -0.78,
+          "off_the_arc_mm": 1.7
+        },
+        "air_2": {
+          "frames": [
+            10,
+            19
+          ],
+          "seconds": 0.375,
+          "speed_up_at_start": 0.89,
+          "rise_to_top": 0.04,
+          "seconds_to_top": 0.091,
+          "fall_from_top": 0.396,
+          "speed_down_at_end": 2.79,
+          "off_the_arc_mm": 0.2
+        },
+        "push": {
+          "frames": [
+            6,
+            10
+          ],
+          "elbow_deg": [
+            152,
+            114,
+            128,
+            176,
+            176
+          ],
+          "arm_length_share": [
+            0.97,
+            0.84,
+            0.9,
+            1.0,
+            1.0
+          ],
+          "shoulder_over_wrist": [
+            0.405,
+            0.38,
+            0.435,
+            0.475,
+            0.447
+          ],
+          "weight_carried": 1.07,
+          "speed_up_on": 0.78,
+          "speed_up_off": 0.89
+        },
+        "release_r": {
+          "frames": [
+            4,
+            19
+          ],
+          "wrist_over_shoulder": [
+            -0.245,
+            -0.164,
+            -0.053,
+            0.019,
+            0.013,
+            0.005,
+            -0.028,
+            -0.067,
+            -0.1,
+            -0.132,
+            -0.18,
+            -0.275,
+            -0.36,
+            -0.356,
+            -0.299,
+            -0.231
+          ],
+          "peak_over_shoulder": 0.019,
+          "peak_over_head_bone": 0.148,
+          "speed": [
+            5.54,
+            6.34,
+            4.0,
+            3.67,
+            3.46,
+            3.84,
+            5.18,
+            5.36,
+            4.76,
+            4.09,
+            4.04,
+            4.22,
+            4.27,
+            4.97,
+            5.62
+          ],
+          "peak_speed": 6.34,
+          "speed_up": [
+            2.88,
+            2.56,
+            0.77,
+            0.33,
+            0.97,
+            0.98,
+            0.76,
+            0.37,
+            -0.36,
+            -1.36,
+            -3.07,
+            -3.21,
+            -1.39,
+            -0.54,
+            -1.11
+          ],
+          "peak_speed_up": 2.88,
+          "speed_against_shoulder": [
+            3.03,
+            3.06,
+            1.73,
+            0.41,
+            0.5,
+            1.03,
+            1.32,
+            1.12,
+            1.08,
+            1.26,
+            3.19,
+            2.77,
+            0.62,
+            1.48,
+            1.76
+          ],
+          "peak_speed_against_shoulder": 3.19,
+          "speed_change_a_frame": [
+            1.21,
+            3.53,
+            1.18,
+            0.9,
+            0.83,
+            1.58,
+            0.47,
+            0.95,
+            1.53,
+            2.87,
+            0.18,
+            2.46,
+            1.24,
+            0.81
+          ],
+          "peak_speed_change_a_frame": 3.53
+        },
+        "reach": {
+          "frames": [
+            13,
+            19
+          ],
+          "knee_deg": [
+            89,
+            95,
+            105,
+            114,
+            128,
+            139,
+            162
+          ],
+          "foot_up": [
+            0.865,
+            0.746,
+            0.626,
+            0.499,
+            0.357,
+            0.234,
+            0.135
+          ]
+        }
+      }
+    },
+    "Vault_High": {
+      "length": 1.25,
+      "frames": 30,
+      "loop": false,
+      "speed": 3.0,
+      "travel": 3.75,
+      "events": {
+        "takeoff": 0.4583,
+        "hand_plant": 0.4583,
+        "right_hand_release": 0.5,
+        "over": 0.6667,
+        "hand_release": 0.6667,
+        "push_off": 0.7083,
+        "land": 1.25
+      },
+      "hand_place": {
+        "left": 0.24,
+        "forward": 0.1,
+        "wrist_above_top": 0.036
+      },
+      "hand": "both, the left stays longer",
+      "takeoff_foot": "right",
+      "landing_foot": "right",
+      "weapon": "none: both hands are open on the obstacle",
+      "obstacle": {
+        "height": 1.2,
+        "depth": 0.4
+      },
+      "root_start": -1.86,
+      "root_at": {
+        "takeoff": -0.485,
+        "hand_plant": -0.485,
+        "right_hand_release": -0.36,
+        "over": 0.14,
+        "hand_release": 0.14,
+        "push_off": 0.265,
+        "land": 1.89
+      },
+      "contacts": {
+        "lowest": -0.0036,
+        "deepest_in_box": 0.0045,
+        "foot_l_drift_mm": 0.4,
+        "foot_r_drift_mm": 0.0,
+        "hand_l_drift_mm": 0.0,
+        "hand_r_drift_mm": 0.0,
+        "palm_gap_mm": [
+          -4.5,
+          4.3
+        ],
+        "overlap_mm": {
+          "quaternius_female": {
+            "deepest": 0.0,
+            "frame": null,
+            "pair": null,
+            "by_class": {}
+          }
+        },
+        "between_keys": {
+          "samples_a_second": 240,
+          "joint_limit_mm": 5.0,
+          "lowest": [
+            -0.0161,
+            0.0167
+          ],
+          "skin_in_box_mm": [
+            4.4,
+            "lowerarm_l",
+            0.475
+          ],
+          "planted_hand_in_box_mm": [
+            16.3,
+            "hand_r,thumb_01_r",
+            0.4792
+          ],
+          "joint_in_box_mm": {
+            "quaternius_female": [
+              0.0,
+              null,
+              null
+            ]
+          }
+        }
+      },
+      "motion": {
+        "air_1": {
+          "frames": [
+            17,
+            30
+          ],
+          "seconds": 0.5417,
+          "speed_up_at_start": 1.36,
+          "rise_to_top": 0.095,
+          "seconds_to_top": 0.139,
+          "fall_from_top": 0.796,
+          "speed_down_at_end": 3.95,
+          "off_the_arc_mm": 0.3
+        },
+        "push": {
+          "frames": [
+            11,
+            17
+          ],
+          "elbow_deg": [
+            78,
+            77,
+            89,
+            94,
+            107,
+            136,
+            176
+          ],
+          "arm_length_share": [
+            0.64,
+            0.63,
+            0.7,
+            0.74,
+            0.81,
+            0.93,
+            1.0
+          ],
+          "shoulder_over_wrist": [
+            0.201,
+            0.295,
+            0.343,
+            0.333,
+            0.33,
+            0.346,
+            0.347
+          ],
+          "weight_carried": 0.4,
+          "speed_up_on": 2.83,
+          "speed_up_off": 1.36
+        },
+        "legs": {
+          "frames": [
+            11,
+            23
+          ],
+          "hips_over_top": [
+            -0.119,
+            0.018,
+            0.116,
+            0.187,
+            0.263,
+            0.336,
+            0.387,
+            0.421,
+            0.436,
+            0.427,
+            0.412,
+            0.39,
+            0.346
+          ],
+          "hips_forward": [
+            -0.52,
+            -0.39,
+            -0.261,
+            -0.13,
+            0.007,
+            0.14,
+            0.265,
+            0.39,
+            0.513,
+            0.633,
+            0.752,
+            0.87,
+            0.988
+          ],
+          "knee_spread": [
+            2.32,
+            1.75,
+            1.88,
+            1.16,
+            1.56,
+            1.31,
+            1.24,
+            1.17,
+            1.0,
+            0.98,
+            1.16,
+            1.8,
+            2.43
+          ],
+          "ankle_spread": [
+            2.21,
+            1.77,
+            1.7,
+            1.88,
+            2.01,
+            1.73,
+            1.23,
+            0.91,
+            0.88,
+            1.36,
+            2.1,
+            2.84,
+            3.34
+          ],
+          "ankle_l_forward": [
+            -0.405,
+            -0.41,
+            -0.421,
+            -0.41,
+            -0.313,
+            -0.14,
+            0.055,
+            0.26,
+            0.463,
+            0.613,
+            0.702,
+            0.78,
+            0.861
+          ],
+          "ankle_l_over_top": [
+            -0.78,
+            -0.602,
+            -0.424,
+            -0.173,
+            0.113,
+            0.216,
+            0.337,
+            0.401,
+            0.386,
+            0.267,
+            0.142,
+            0.03,
+            -0.04
+          ],
+          "knee_l_forward": [
+            -0.18,
+            -0.09,
+            -0.052,
+            -0.094,
+            0.094,
+            0.285,
+            0.471,
+            0.649,
+            0.834,
+            0.989,
+            1.1,
+            1.197,
+            1.283
+          ],
+          "knee_l_over_top": [
+            -0.414,
+            -0.317,
+            -0.243,
+            0.001,
+            0.11,
+            0.276,
+            0.367,
+            0.411,
+            0.416,
+            0.376,
+            0.279,
+            0.12,
+            0.003
+          ],
+          "toe_l_forward": [
+            -0.405,
+            -0.453,
+            -0.457,
+            -0.349,
+            -0.186,
+            -0.061,
+            0.048,
+            0.238,
+            0.458,
+            0.624,
+            0.716,
+            0.798,
+            0.88
+          ],
+          "toe_l_over_top": [
+            -0.951,
+            -0.764,
+            -0.579,
+            -0.31,
+            0.027,
+            0.142,
+            0.278,
+            0.336,
+            0.296,
+            0.155,
+            0.014,
+            -0.112,
+            -0.194
+          ],
+          "knee_l_deg": [
+            102,
+            92,
+            80,
+            66,
+            65,
+            72,
+            79,
+            83,
+            77,
+            67,
+            61,
+            61,
+            61
+          ],
+          "ankle_l_speed": [
+            3.43,
+            4.05,
+            5.72,
+            5.88,
+            3.34,
+            3.38,
+            2.38,
+            2.11,
+            3.34,
+            3.8,
+            3.73,
+            2.83
+          ],
+          "ankle_l_speed_change": [
+            1.17,
+            2.73,
+            2.11,
+            4.73,
+            1.4,
+            1.56,
+            2.21,
+            2.68,
+            1.61,
+            0.59,
+            1.56
+          ],
+          "ankle_l_turn_deg": [
+            15,
+            26,
+            21,
+            54,
+            24,
+            24,
+            59,
+            53,
+            25,
+            9,
+            23
+          ],
+          "ankle_r_forward": [
+            -0.74,
+            -0.67,
+            -0.565,
+            -0.5,
+            -0.375,
+            -0.18,
+            0.015,
+            0.25,
+            0.533,
+            0.773,
+            1.012,
+            1.23,
+            1.416
+          ],
+          "ankle_r_over_top": [
+            -0.896,
+            -0.656,
+            -0.4,
+            -0.13,
+            0.15,
+            0.336,
+            0.437,
+            0.481,
+            0.396,
+            0.287,
+            0.152,
+            0.03,
+            -0.05
+          ],
+          "knee_r_forward": [
+            -0.536,
+            -0.341,
+            -0.239,
+            -0.17,
+            -0.009,
+            0.187,
+            0.378,
+            0.597,
+            0.828,
+            1.007,
+            1.165,
+            1.304,
+            1.433
+          ],
+          "knee_r_over_top": [
+            -0.518,
+            -0.383,
+            -0.146,
+            0.142,
+            0.346,
+            0.47,
+            0.546,
+            0.589,
+            0.568,
+            0.526,
+            0.47,
+            0.408,
+            0.367
+          ],
+          "toe_r_forward": [
+            -0.697,
+            -0.672,
+            -0.549,
+            -0.419,
+            -0.269,
+            -0.124,
+            0.008,
+            0.239,
+            0.537,
+            0.791,
+            1.049,
+            1.287,
+            1.496
+          ],
+          "toe_r_over_top": [
+            -1.064,
+            -0.829,
+            -0.569,
+            -0.265,
+            0.055,
+            0.259,
+            0.378,
+            0.416,
+            0.313,
+            0.181,
+            0.024,
+            -0.111,
+            -0.195
+          ],
+          "knee_r_deg": [
+            162,
+            129,
+            107,
+            105,
+            114,
+            114,
+            107,
+            97,
+            87,
+            84,
+            86,
+            92,
+            93
+          ],
+          "ankle_r_speed": [
+            2.92,
+            5.19,
+            6.24,
+            6.08,
+            3.42,
+            2.08,
+            2.65,
+            4.55,
+            3.87,
+            4.5,
+            4.16,
+            3.6
+          ],
+          "ankle_r_speed_change": [
+            3.38,
+            1.41,
+            1.3,
+            3.54,
+            1.95,
+            1.38,
+            2.94,
+            1.07,
+            1.07,
+            0.83,
+            1.84
+          ],
+          "ankle_r_turn_deg": [
+            38,
+            9,
+            12,
+            30,
+            31,
+            31,
+            38,
+            11,
+            12,
+            10,
+            26
+          ],
+          "frames_over_the_top": [
+            15,
+            18
+          ],
+          "peak_knee_spread_over_the_top": 1.56,
+          "peak_ankle_spread_over_the_top": 2.01,
+          "tightest_knee_over_the_top": 65,
+          "lowest_leg_bone_over_the_top": 0.027,
+          "peak_ankle_l_speed_change": 4.73,
+          "ankle_l_frames_held": 0,
+          "peak_ankle_r_speed_change": 3.54,
+          "ankle_r_frames_held": 0
+        },
+        "release_r": {
+          "frames": [
+            12,
+            30
+          ],
+          "wrist_over_shoulder": [
+            -0.313,
+            -0.35,
+            -0.294,
+            -0.155,
+            -0.025,
+            -0.02,
+            -0.05,
+            -0.065,
+            -0.09,
+            -0.126,
+            -0.149,
+            -0.16,
+            -0.186,
+            -0.232,
+            -0.28,
+            -0.335,
+            -0.37,
+            -0.325,
+            -0.231
+          ],
+          "peak_over_shoulder": -0.02,
+          "peak_over_head_bone": 0.069,
+          "speed": [
+            2.64,
+            4.61,
+            5.66,
+            4.68,
+            4.72,
+            2.0,
+            2.14,
+            2.19,
+            2.76,
+            3.24,
+            3.0,
+            2.94,
+            3.32,
+            3.51,
+            3.95,
+            3.95,
+            3.98,
+            4.72
+          ],
+          "peak_speed": 5.66,
+          "speed_up": [
+            2.02,
+            3.12,
+            4.65,
+            4.11,
+            1.31,
+            0.66,
+            1.25,
+            0.85,
+            -0.06,
+            -0.39,
+            -1.05,
+            -2.02,
+            -2.79,
+            -3.12,
+            -3.58,
+            -3.36,
+            -2.07,
+            -1.81
+          ],
+          "peak_speed_up": 4.65,
+          "speed_against_shoulder": [
+            3.26,
+            4.18,
+            3.89,
+            3.19,
+            2.21,
+            0.9,
+            0.48,
+            0.79,
+            0.97,
+            0.59,
+            0.58,
+            1.14,
+            1.5,
+            1.57,
+            2.53,
+            2.15,
+            1.23,
+            2.36
+          ],
+          "peak_speed_against_shoulder": 4.18,
+          "speed_change_a_frame": [
+            2.02,
+            2.29,
+            1.14,
+            3.62,
+            2.79,
+            0.9,
+            0.7,
+            1.2,
+            0.59,
+            0.81,
+            1.25,
+            0.89,
+            0.5,
+            1.51,
+            0.59,
+            2.5,
+            0.99
+          ],
+          "peak_speed_change_a_frame": 3.62
+        },
+        "reach": {
+          "frames": [
+            24,
+            30
+          ],
+          "knee_deg": [
+            95,
+            101,
+            109,
+            117,
+            128,
+            139,
+            162
+          ],
+          "foot_up": [
+            1.067,
+            0.933,
+            0.78,
+            0.625,
+            0.462,
+            0.29,
+            0.135
+          ]
+        }
+      }
+    },
+    "Vault_Land": {
+      "length": 0.4167,
+      "frames": 10,
+      "loop": false,
+      "speed": 4.0,
+      "travel": 1.6667,
+      "events": {
+        "land": 0.0,
+        "lowest": 0.125,
+        "push_off": 0.2083,
+        "sprint": 0.4167
+      },
+      "landing_foot": "right",
+      "next": "Sprint at 0 s (the left foot lands)",
+      "contacts": {
+        "lowest": -0.0036,
+        "deepest_in_box": 0.0,
+        "foot_r_drift_mm": 0.0,
+        "overlap_mm": {
+          "quaternius_female": {
+            "deepest": 0.0,
+            "frame": null,
+            "pair": null,
+            "by_class": {}
+          }
+        },
+        "between_keys": {
+          "samples_a_second": 240,
+          "joint_limit_mm": 5.0,
+          "lowest": [
+            -0.0036,
+            0.4167
+          ]
+        }
+      },
+      "motion": {
+        "absorb": {
+          "frames": [
+            0,
+            3
+          ],
+          "knee_deg": [
+            162,
+            113,
+            95,
+            94
+          ],
+          "pelvis_up": [
+            0.867,
+            0.8,
+            0.752,
+            0.73
+          ],
+          "drop": 0.137
+        }
+      }
+    }
+  }
+}

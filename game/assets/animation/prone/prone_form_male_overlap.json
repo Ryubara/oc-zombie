@@ -1,0 +1,40 @@
+{
+ "clips_file": "prone_form_male.glb",
+ "sha256": "8486c980b1176e8f846ae22c887052b5caf925f923524344b7a20a39ffe089a4",
+ "measure_sha256": "1797ff617610ae39f922b2c3d2f5d8f0c7c6869b9cbb69bba30d60fd7c1fc4f4",
+ "bodies_sha256": {
+  "form_male": "849173d1d1bf583ff7135713da7ddfdebcabc7b709c93476fd4c67d0790cbe3d"
+ },
+ "fps": 30,
+ "limit_mm": 5.0,
+ "clips": {
+  "Crawl_Fwd_Loop": {
+   "form_male": {
+    "deepest_mm": 0.0,
+    "frame": null,
+    "pair": null
+   }
+  },
+  "Crouch_To_Prone": {
+   "form_male": {
+    "deepest_mm": 0.0,
+    "frame": null,
+    "pair": null
+   }
+  },
+  "Prone_Idle_Loop": {
+   "form_male": {
+    "deepest_mm": 0.0,
+    "frame": null,
+    "pair": null
+   }
+  },
+  "Prone_To_Crouch": {
+   "form_male": {
+    "deepest_mm": 2.2,
+    "frame": 5,
+    "pair": "chest in lowerarm_l"
+   }
+  }
+ }
+}

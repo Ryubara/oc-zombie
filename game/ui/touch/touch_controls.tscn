@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://1c5ncocxi3pg"]
+
+[ext_resource type="Script" uid="uid://bp8u28whtk0ob" path="res://ui/touch/touch_controls.gd" id="1_touch"]
+[ext_resource type="PackedScene" path="res://ui/touch/touch_stick.tscn" id="2_stick"]
+[ext_resource type="PackedScene" path="res://ui/touch/touch_button.tscn" id="3_button"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_zone"]
+bg_color = Color(1, 1, 1, 0.06)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.3)
+
+[node name="TouchControls" type="CanvasLayer" unique_id=616975180 node_paths=PackedStringArray("safe_area", "stick", "buttons_root", "move_zone", "look_zone")]
+layer = 100
+script = ExtResource("1_touch")
+safe_area = NodePath("SafeArea")
+stick = NodePath("SafeArea/TouchStick")
+buttons_root = NodePath("SafeArea/Buttons")
+move_zone = NodePath("MoveZone")
+look_zone = NodePath("LookZone")
+
+[node name="MoveZone" type="Panel" parent="." unique_id=1844893470]
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_zone")
+
+[node name="Hint" type="Label" parent="MoveZone" unique_id=41181819]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -60.0
+offset_right = 150.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.6)
+text = "Move: a finger here works the stick"
+horizontal_alignment = 1
+
+[node name="LookZone" type="Panel" parent="." unique_id=1155679336]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_zone")
+
+[node name="Hint" type="Label" parent="LookZone" unique_id=2056292297]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -60.0
+offset_right = 150.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.6)
+text = "Look: a finger here turns the view"
+horizontal_alignment = 1
+
+[node name="SafeArea" type="Control" parent="." unique_id=1952767149]
+modulate = Color(1, 1, 1, 0.5)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 70.0
+offset_top = 70.0
+offset_right = -70.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TouchStick" parent="SafeArea" unique_id=1250453092 instance=ExtResource("2_stick")]
+layout_mode = 1
+anchors_preset = -1
+
+[node name="Buttons" type="Control" parent="SafeArea" unique_id=1625677096]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Jump" parent="SafeArea/Buttons" unique_id=494577749 instance=ExtResource("3_button")]
+layout_mode = 1
+
+[node name="Use" parent="SafeArea/Buttons" unique_id=1352458881 instance=ExtResource("3_button")]
+layout_mode = 1
+offset_left = -378.0
+offset_top = -234.0
+offset_right = -208.0
+offset_bottom = -64.0
+action = &"interact"
+label = "Use"

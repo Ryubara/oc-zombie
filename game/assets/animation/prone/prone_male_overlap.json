@@ -1,0 +1,40 @@
+{
+ "clips_file": "prone_male.glb",
+ "sha256": "0b6746cfcf778954beaae1752fc7822e13928b1dc27f1ae6f243889d25664dec",
+ "measure_sha256": "1797ff617610ae39f922b2c3d2f5d8f0c7c6869b9cbb69bba30d60fd7c1fc4f4",
+ "bodies_sha256": {
+  "mannequin_male": "0a67bc1965336dff6d6e61c997719dcae2824b00b97c130d18acbbca31e7dcc6"
+ },
+ "fps": 30,
+ "limit_mm": 5.0,
+ "clips": {
+  "Crawl_Fwd_Loop": {
+   "mannequin_male": {
+    "deepest_mm": 0.0,
+    "frame": null,
+    "pair": null
+   }
+  },
+  "Crouch_To_Prone": {
+   "mannequin_male": {
+    "deepest_mm": 0.0,
+    "frame": null,
+    "pair": null
+   }
+  },
+  "Prone_Idle_Loop": {
+   "mannequin_male": {
+    "deepest_mm": 0.0,
+    "frame": null,
+    "pair": null
+   }
+  },
+  "Prone_To_Crouch": {
+   "mannequin_male": {
+    "deepest_mm": 0.0,
+    "frame": null,
+    "pair": null
+   }
+  }
+ }
+}

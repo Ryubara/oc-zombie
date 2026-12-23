@@ -1,0 +1,14 @@
+[gd_scene format=3 load_steps=2]
+
+[ext_resource type="PackedScene" path="res://ui/hud/hud_stat.tscn" id="1_stat"]
+
+[node name="HudAmmo" instance=ExtResource("1_stat")]
+size_flags_horizontal = 8
+touch_region = "TopRight"
+source = 1
+value_property = &"ammo"
+max_property = &"magazine_size"
+extra_property = &"reserve"
+refresh_signals = Array[StringName]([&"ammo_changed", &"fired", &"reloaded", &"definition_changed", &"weapon_changed", &"died", &"revived"])
+title = "Ammo"
+extra_format = "{value} | {extra}"

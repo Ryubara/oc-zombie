@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/world.tscn" id="1_world"]
+[ext_resource type="PackedScene" path="res://ui/player_rig/player_rig.tscn" id="2_rig"]
+[ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://ui/menus/screen_host.tscn" id="4_screens"]
+
+[node name="Main" type="Node"]
+
+[node name="World" parent="." instance=ExtResource("1_world")]
+
+[node name="PlayerRig" parent="." instance=ExtResource("2_rig")]
+
+[node name="Hud" parent="." node_paths=PackedStringArray("player", "touch_controls") instance=ExtResource("3_hud")]
+player = NodePath("../PlayerRig/Player")
+touch_controls = NodePath("../PlayerRig/TouchControls")
+
+[node name="Screens" parent="." instance=ExtResource("4_screens")]
+
+[connection signal="opened" from="Screens" to="PlayerRig/TouchControls" method="suspend"]
+[connection signal="closed" from="Screens" to="PlayerRig/TouchControls" method="resume"]

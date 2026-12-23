@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="WeaponDef" load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://gameplay/weapon/weapon_def.gd" id="1_def"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/weapon_pistol.svg" id="i1_icon"]
+[ext_resource type="PackedScene" path="res://gameplay/projectile/projectile.tscn" id="2_projectile"]
+[ext_resource type="Resource" path="res://gameplay/weapon/muzzle_flash.tres" id="3_flash"]
+[ext_resource type="AudioStream" path="res://assets/audio/pistol/pistol_shot_1.ogg" id="s1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pistol/pistol_shot_2.ogg" id="s2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pistol/pistol_shot_3.ogg" id="s3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pistol/pistol_shot_4.ogg" id="s4"]
+[ext_resource type="AudioStream" path="res://assets/audio/pistol/pistol_shot_5.ogg" id="s5"]
+[ext_resource type="AudioStream" path="res://assets/audio/pistol/pistol_empty_1.ogg" id="e1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pistol/pistol_empty_2.ogg" id="e2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pistol/pistol_reload_mag_out.ogg" id="r1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pistol/pistol_reload_mag_in.ogg" id="r2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pistol/pistol_reload_slide.ogg" id="r3"]
+[ext_resource type="AudioStream" path="res://assets/audio/pistol/pistol_draw.ogg" id="d1"]
+[ext_resource type="Resource" path="res://gameplay/weapon/categories/pistol.tres" id="c1_category"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_shot"]
+streams_count = 5
+stream_0/stream = ExtResource("s1")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("s2")
+stream_1/weight = 1.0
+stream_2/stream = ExtResource("s3")
+stream_2/weight = 1.0
+stream_3/stream = ExtResource("s4")
+stream_3/weight = 1.0
+stream_4/stream = ExtResource("s5")
+stream_4/weight = 1.0
+random_pitch = 1.04
+random_volume_offset_db = 1.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_empty"]
+streams_count = 2
+stream_0/stream = ExtResource("e1")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("e2")
+stream_1/weight = 1.0
+random_pitch = 1.03
+
+[resource]
+script = ExtResource("1_def")
+display_name = "Pistol"
+icon = ExtResource("i1_icon")
+kind = 0
+fire_rate = 4.0
+damage = 34.0
+magazine_size = 12
+start_reserve = 36
+max_reserve = 96
+ammo_item = &"pistol_ammo"
+reload_time = 1.6
+projectile_scene = ExtResource("2_projectile")
+category = ExtResource("c1_category")
+view = NodePath("PistolHeld")
+muzzle = NodePath("PistolHeld/Pistol/Pistol/Muzzle")
+grip_clip = &"ual1/Pistol_Idle"
+aim_clip = &"ual1/Pistol_Aim_Neutral"
+aim_up_clip = &"ual1/Pistol_Aim_Up"
+aim_down_clip = &"ual1/Pistol_Aim_Down"
+prone_aim_clip = &"prone_aim/Prone_Aim_Neutral"
+prone_aim_up_clip = &"prone_aim/Prone_Aim_Up"
+prone_aim_down_clip = &"prone_aim/Prone_Aim_Down"
+shoot_clips = Array[StringName]([&"ual1/Pistol_Shoot"])
+shoot_additive = true
+reload_clip = &"pistol_reload/Pistol_Reload"
+prone_reload_clip = &"prone_reload/Prone_Reload_Pistol"
+rack_clip = &"pistol/Pistol_Rack"
+rack_sound_at = 0.482
+shot_sound = SubResource("AudioStreamRandomizer_shot")
+shot_volume_db = -22.5
+empty_sound = SubResource("AudioStreamRandomizer_empty")
+reload_sounds = Array[AudioStream]([ExtResource("r1"), ExtResource("r2"), ExtResource("r3")])
+reload_sound_at = PackedFloat32Array(0.2, 0.6, 0.85)
+draw_sound = ExtResource("d1")
+muzzle_flash = ExtResource("3_flash")

@@ -1,0 +1,44 @@
+{
+ "fps": 30,
+ "base": {
+  "clip": "gds/Idle",
+  "seconds": 8.5
+ },
+ "clips": {
+  "Rifle_Idle": {
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true
+  },
+  "Rifle_Aim_Neutral": {
+   "frames": 60,
+   "seconds": 2.0,
+   "loop": true
+  },
+  "Rifle_Aim_Up": {
+   "frames": 60,
+   "seconds": 2.0,
+   "loop": true
+  },
+  "Rifle_Aim_Down": {
+   "frames": 60,
+   "seconds": 2.0,
+   "loop": true
+  },
+  "Rifle_Shoot": {
+   "frames": 12,
+   "seconds": 0.4,
+   "loop": false
+  },
+  "Rifle_Reload": {
+   "frames": 66,
+   "seconds": 2.2,
+   "loop": false
+  },
+  "Rifle_Reload_Empty": {
+   "frames": 66,
+   "seconds": 2.2,
+   "loop": false
+  }
+ }
+}

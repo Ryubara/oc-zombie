@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://gameplay/weapon/hold/weapon_hold.gd" id="1_hold"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/pistol_grip_pose.tres" id="2_grip"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/pistol_trigger_pose.tres" id="3_trigger"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/pistol_support_pose.tres" id="4_support"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/pistol_magazine_pose.tres" id="5_magazine"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/pistol_open_pose.tres" id="6_open"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/pistol_trigger_way_pose.tres" id="7_trigger_way"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/pistol_thumb_pose.tres" id="8_thumb"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/pistol_carry_pose.tres" id="12_carry"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/pistol_carry_open_pose.tres" id="13_carry_open"]
+[ext_resource type="Script" path="res://gameplay/weapon/hold/hold_fit.gd" id="9_fit"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/pistol_thumb_way_pose.tres" id="11_thumb_way"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/pistol_fit_male.tres" id="10_fit_male"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/pistol_one_hand_pose.tres" id="14_one_hand"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/pistol_one_hand_way_pose.tres" id="15_one_hand_way"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/pistol_slide_rack.tres" id="16_rack"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/pistol_trigger_way.tres" id="16_trigger_way"]
+[ext_resource type="Script" path="res://gameplay/weapon/hold/hold_arm_carry.gd" id="17_arm_carry"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/pistol_arm_carry.tres" id="18_arm_carry_settings"]
+
+[node name="WeaponHold" type="Node"]
+script = ExtResource("1_hold")
+grip_pose = ExtResource("2_grip")
+trigger_pose = ExtResource("3_trigger")
+trigger_way_pose = ExtResource("7_trigger_way")
+trigger_way = ExtResource("16_trigger_way")
+thumb_pose = ExtResource("8_thumb")
+thumb_way_pose = ExtResource("11_thumb_way")
+support_pose = ExtResource("4_support")
+magazine_pose = ExtResource("5_magazine")
+open_pose = ExtResource("6_open")
+carry_arrive = Vector2(0.8, 1.0)
+carry_release = Vector2(0.1, 0.8)
+magazine_approach = Vector3(0.03723, -0.11408, 0)
+carry_pose = ExtResource("12_carry")
+carry_open_pose = ExtResource("13_carry_open")
+one_hand_pose = ExtResource("14_one_hand")
+one_hand_way_pose = ExtResource("15_one_hand_way")
+support_way = Vector3(0.00478, -0.02052, 0.05618)
+rack = ExtResource("16_rack")
+fits = Array[ExtResource("9_fit")]([ExtResource("10_fit_male")])
+
+[node name="ArmCarry" type="Node" parent="."]
+script = ExtResource("17_arm_carry")
+settings = ExtResource("18_arm_carry_settings")

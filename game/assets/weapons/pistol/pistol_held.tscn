@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://bss8sibyu6oj7" path="res://assets/weapons/pistol/pistol.glb" id="1_pistol"]
+
+[node name="PistolHeld" type="BoneAttachment3D"]
+bone_name = "hand_r"
+
+[node name="Pistol" parent="." instance=ExtResource("1_pistol")]
+transform = Transform3D(-0.0436, -0.17571, -0.9835, -0.93505, -0.33949, 0.10208, -0.35178, 0.92411, -0.14949, -0.03133, 0.10339, -0.01348)
+
+[node name="SupportHand" type="Marker3D" parent="Pistol"]
+transform = Transform3D(0.02895, -0.8384, -0.54432, -0.03131, -0.54502, 0.83778, -0.99907, -0.00725, -0.04201, 0.05603, 0.04805, 0.0382)
+
+[node name="MagazineHand" type="Marker3D" parent="Pistol"]
+transform = Transform3D(0.01783, -0.93743, -0.34777, 0.99038, -0.0311, 0.13466, -0.13707, -0.3468, 0.92782, 0.07466, -0.06547, 0.00564)

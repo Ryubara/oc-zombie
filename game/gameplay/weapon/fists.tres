@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponDef" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://gameplay/weapon/weapon_def.gd" id="1_def"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/weapon_fists.svg" id="i1_icon"]
+[ext_resource type="Resource" path="res://gameplay/weapon/categories/unarmed.tres" id="c1_category"]
+
+[resource]
+script = ExtResource("1_def")
+display_name = "Fists"
+icon = ExtResource("i1_icon")
+kind = 2
+fire_zooms = false
+recoil = 0.0
+impacts = false
+magazine_size = 0
+start_reserve = 0
+max_reserve = 0
+auto_reload = false
+holster_time = 0.12
+draw_time = 0.15
+category = ExtResource("c1_category")
+grip_bones = Array[StringName]([])

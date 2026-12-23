@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/item_counter.gd" id="1_counter"]
+
+[node name="ItemCounter" type="PanelContainer" node_paths=PackedStringArray("label")]
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_type_variation = &"HudCard"
+script = ExtResource("1_counter")
+label = NodePath("Text")
+
+[node name="Text" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"HudNumber"
+text = "coin 0"

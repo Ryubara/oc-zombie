@@ -1,0 +1,1628 @@
+{
+ "letter": "B",
+ "name": "loose",
+ "vision": "The hips lead and everything that hangs follows late and swings past: a deep contrapposto, long overlap on the arms and the head.",
+ "overlap": {
+  "chest": [
+   4.0,
+   0.15
+  ],
+  "head": [
+   6.0,
+   0.2
+  ],
+  "upperarm": [
+   4.0,
+   0.3
+  ],
+  "forearm": [
+   4.0,
+   0.3
+  ],
+  "hand": [
+   5.0,
+   0.35
+  ]
+ },
+ "idle": {
+  "frames": 360,
+  "share": 0.8,
+  "hip_tip": 6.5,
+  "hip_turn": 5.0,
+  "counter": 0.8,
+  "shift_frames": 75,
+  "shift_settle": [
+   6.0,
+   0.12
+  ],
+  "breath_frames": 120,
+  "breath_ribs": 1.6,
+  "breath_clavicle": 2.0,
+  "breath_arms": 1.0,
+  "head_yaw": 7.0,
+  "head_pitch": 2.0,
+  "finger_live": 8.0,
+  "stagger": 0.04,
+  "toe_out": 12.0
+ },
+ "crouch_idle": {
+  "frames": 320,
+  "fold": 0.585,
+  "foot_ahead": [
+   0.0,
+   -0.64
+  ],
+  "foot_wide": [
+   0.0,
+   0.05
+  ],
+  "heel": [
+   0.0,
+   54.0
+  ],
+  "knee_out": [
+   5.0,
+   -2.0
+  ],
+  "share": 0.64,
+  "shift": 0.042,
+  "shift_settle": [
+   6.0,
+   0.12
+  ],
+  "pelvis": [
+   6.0,
+   -17.0,
+   -8.0
+  ],
+  "chest": [
+   84.0,
+   11.0,
+   6.0
+  ],
+  "head": [
+   29.0,
+   -7.0,
+   4.0
+  ],
+  "hip_tip": 2.0,
+  "hip_turn": 3.0,
+  "head_yaw": 10.0,
+  "breath_ribs": 1.6,
+  "breath_clavicle": 2.2,
+  "arm_swing": [
+   50.0,
+   40.0
+  ],
+  "arm_out": [
+   8.0,
+   16.0
+  ],
+  "arm_twist": [
+   30.0,
+   12.0
+  ],
+  "elbow": [
+   74.0,
+   44.0
+  ],
+  "pronate": [
+   36.0,
+   55.0
+  ],
+  "wrist": [
+   34.0,
+   22.0
+  ],
+  "carry": [
+   0.5,
+   0.5
+  ],
+  "arm_rest": [
+   0.115,
+   0.115
+  ],
+  "arm_clear": [
+   0.0,
+   0.0
+  ],
+  "curl_more": [
+   -4.0,
+   -10.0
+  ],
+  "finger_live": [
+   7.0,
+   3.0
+  ],
+  "hand_rest": [
+   0.075,
+   0.195
+  ],
+  "foot_turn": [
+   0.0,
+   26.0
+  ],
+  "shift_frames": 72,
+  "hold_front": 0.28,
+  "hold_back": 0.22,
+  "shift_sharp": 0.15,
+  "settle": [
+   0.004,
+   0.006
+  ]
+ },
+ "crouch_walk": {
+  "frames": 24,
+  "dip": 0.024,
+  "hip_turn": 11.0,
+  "chest_turn": 10.0,
+  "hip_tip": 5.0,
+  "arm_swing": [
+   13.0,
+   22.0
+  ],
+  "shift": 0.45,
+  "head_turn": 0.5,
+  "arm_bend": [
+   0.2,
+   0.4
+  ]
+ },
+ "stand_to_crouch": {
+  "frames": 20,
+  "fall": 0.55,
+  "chest": [
+   0.08,
+   1.0
+  ],
+  "arms": [
+   0.0,
+   0.5
+  ],
+  "head": [
+   0.2,
+   1.0
+  ],
+  "meet": 6,
+  "arm_wide": [
+   20.0,
+   18.0
+  ],
+  "arm_fore": [
+   8.0,
+   0.0
+  ]
+ },
+ "crouch_to_stand": {
+  "frames": 20,
+  "chest": [
+   0.3,
+   1.0
+  ],
+  "arms": [
+   0.4,
+   1.0
+  ],
+  "meet": 4,
+  "step": [
+   0.34,
+   0.8
+  ],
+  "arm_wide": [
+   10.0,
+   22.0
+  ],
+  "arm_fore": [
+   0.0,
+   30.0
+  ],
+  "rest_arms": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.1,
+    0.9
+   ]
+  ]
+ },
+ "overlap_crouch_walk": {
+  "chest": [
+   1.5,
+   0.15
+  ],
+  "head": [
+   2.0,
+   0.2
+  ],
+  "upperarm": [
+   1.5,
+   0.3
+  ],
+  "forearm": [
+   1.5,
+   0.25
+  ],
+  "hand": [
+   1.5,
+   0.3
+  ]
+ },
+ "notes": {
+  "idle": [
+   "For a loose, lived-in character: the weight goes 80 % onto a leg and the hips tip 13 degrees.",
+   "Could not be done: the deepest shift still reads 1.3 mm of hand in thigh on the female (the limit is 5); the free foot stays flat, a heel that lifts was not tried."
+  ],
+  "crouch_idle": [
+   "Shipped as gds/Crouch_Idle (the maintainer's choice, 2026-11-12). A deep, wide kneel: the right foot 0.65 m behind and 0.10 m wider, turned out 35 degrees with its heel up 54; the hips turned 18 degrees and the shoulders 17 the other way, the head looking over the left knee; the right hand is held over the low right thigh and the left forearm on the left thigh.",
+   "Could not be done: the left arm hanging free outside the high knee or between the knees: its forearm went 20 to 55 mm into the thigh; and the weight shifting as far as the first loose crouch did (0.14 of the share): the rear knee bent 150 degrees (the limit is 140), so the shift is 0.04. The right hand lying on the knee: the pistol it holds sat 32 mm inside the form female's thigh, so the hand is held 0.06 m higher and the pistol is 11 mm clear of her and 26 mm of the form male. The left elbow bends 74 degrees (58 in A): at 58 the forearm lay 15 mm inside the form female's knee."
+  ],
+  "crouch_walk": [
+   "Shipped as gds/Crouch_Walk (the maintainer's choice, 2026-11-11). Loose: 150 steps a minute, the pelvis dipping 24 mm and turning 11 degrees, the left arm swinging 13 degrees and the right 22.",
+   "Fixed on the form bodies: the left arm is carried 25 degrees out. At 18 the left hand went 10 to 30 mm into the form female's calf as the knee came up to it at the end of the stride; it reads 0 mm on the four bodies now.",
+   "The audit's planted rows count the frame before each landing as planted (the sole 6 mm up, inside its band of a fifth of the lift) and read 37.9 mm of wander; in the declared contacts the sole wanders 2.2 mm on the form female."
+  ],
+  "stand_to_crouch": [
+   "Shipped as gds/Stand_To_Crouch (the maintainer's choice, 2026-11-12). Loose: 20 frames, the step back taken slowly, the arms opening 20 and 18 degrees round the thighs; 0.54 of gravity.",
+   "Tried: the loose hand overlap (3 frames, 0.35 past): the left hand trailed 21 mm into the thigh that rose under it; the forearm and the hand trail 1.5 frames here."
+  ],
+  "crouch_to_stand": [
+   "Kept for review (shipped first, then the maintainer chose A on 2026-11-12). Loose: 20 frames, the right foot landing at frame 16, the trunk unfolding last; the rise stops at 0.50 of gravity.",
+   "Tried: the foot landing at frame 18: the head and the left forearm kicked 0.8 and 1.1 degrees on the landing frame as the ends were let go; it lands at 16 and the ends are let go over 4 frames."
+  ],
+  "walk": [
+   "Loose: a longer step (129 steps a minute), the hips turn 12 degrees and tip 9, the pelvis sways 64 mm, the left arm goes through 65 degrees and the forearm and the hand trail two frames and swing past. Each side has its own numbers and its own timing: the right arm is held tighter with its shoulder lower and comes forward later, the right foot turns out more and its heel comes up later.",
+   "Tried and held back: an overshoot of 0.25 to 0.3 on the forearm and the hand. At a gait's pace the spring rings: the elbow went 21 degrees past straight and the hand 100 degrees from the forearm; it is 0.15 and 0.2. The hands keep 22 cm from the thigh's line to clear the hips."
+  ],
+  "jog": [
+   "Loose: the hips turn 16 degrees and the shoulders 25, the pelvis sways 52 mm, the hands are half open and the left arm goes through 108 degrees, trailing a frame and a half. Each side has its own numbers and its own timing: the right arm is held tighter with its shoulder lower and comes forward later, the right foot turns out more and its heel comes up later.",
+   "Could not be done: the hands as near the hips as the grounded one's (62 mm inside the pelvis on the male with the wider swing); the elbows go 18 degrees out as they pass back."
+  ],
+  "sprint": [
+   "Loose: trunk 19 degrees forward (pelvis 11, chest 19), the hips turn 22 degrees and the shoulders 31, the left arm swinging wide with an open elbow, the head lets the chest's turn through (11 degrees). Each side has its own numbers and its own timing: the right arm is held tighter with its shoulder lower and comes forward later, the right foot turns out more and its heel comes up later.",
+   "Could not be done: the closing elbow of the grounded one (the trailing hand was 31 to 110 mm inside the chest); the elbow holds 80 degrees and gives 6."
+  ],
+  "walk_left": [
+   "Loose: 1.2 m/s on the forward walk's 26-frame cycle; the hips stay turned 36 degrees toward the step, the open step is 0.66 m and the crossing foot lands 0.38 m past the other, in a lane 0.24 m ahead of it; the chest leans 3.5 degrees into the step, the forearm trails 2 frames and the chest 2.5.",
+   "Could not be done: both knees a third toward the step. The leading knee points 58 degrees toward it and the crossing one 18: with one turn for both, the thighs met by 50 mm as the crossing foot landed. Limbs inside limbs on the four bodies: 0.4, 2.5, 0, 0 mm (form_male's thighs meet by 2 at rest). The fingers hold their curl: these gaits play while aiming, a weapon in the hands."
+  ],
+  "walk_right": [
+   "Loose: 1.2 m/s on the forward walk's 26-frame cycle; the hips stay turned 32 degrees toward the step, the open step is 0.71 m and the crossing foot lands 0.33 m past the other, in a lane 0.24 m ahead of it; the chest leans 3 degrees into the step, the forearm trails 2 frames and the chest 2.5.",
+   "Could not be done: both knees a third toward the step. The leading knee points 60 degrees toward it and the crossing one 17: with one turn for both, the thighs met by 50 mm as the crossing foot landed. Limbs inside limbs on the four bodies: 0, 2.7, 0, 0 mm (form_male's thighs meet by 2 at rest; the feet land 0.02 m off the middle line along the step, since at 0 his thighs met by 4.6, over the strafes' 3.5). The fingers hold their curl: these gaits play while aiming, a weapon in the hands."
+  ],
+  "jog_left": [
+   "Loose: 3 m/s on the forward jog's 20-frame cycle; the hips stay turned 40 degrees toward the step, the open step is 1.26 m and the crossing foot lands 0.74 m past the other, in a lane 0.24 m ahead of it; the chest leans 6 degrees into the step, the forearm trails 1.2 frames and the chest 2.",
+   "Could not be done: both knees a third toward the step. The leading knee points 62 degrees toward it and the crossing one 22: with one turn for both, the thighs met by 50 mm as the crossing foot landed. Limbs inside limbs on the four bodies: 0, 2.9, 0, 0 mm (form_male's thighs meet by 2 at rest; the feet land 0.02 m off the middle line along the step, since at 0 his thighs met by 3.5, at the strafes' 3.5). The fingers hold their curl: these gaits play while aiming, a weapon in the hands."
+  ],
+  "jog_right": [
+   "Loose: 3 m/s on the forward jog's 20-frame cycle; the hips stay turned 35 degrees toward the step, the open step is 1.29 m and the crossing foot lands 0.71 m past the other, in a lane 0.24 m ahead of it; the chest leans 5 degrees into the step, the forearm trails 1.2 frames and the chest 2.",
+   "Could not be done: both knees a third toward the step. The leading knee points 63 degrees toward it and the crossing one 20: with one turn for both, the thighs met by 50 mm as the crossing foot landed. Limbs inside limbs on the four bodies: 0, 1.6, 0, 0 mm (form_male's thighs meet by 2 at rest). The fingers hold their curl: these gaits play while aiming, a weapon in the hands."
+  ],
+  "walk_back": [
+   "Loose: 1.3 m/s on the forward walk's 26-frame cycle, 0.56 m steps, a foot down 62% of the cycle; the ball of the foot lands with the heel 20 degrees up and the sole is lifted whole; the trunk leans 3 degrees forward, the hips turn 10, the pelvis rises and falls 38.9 mm; the forearm trails 2 frames.",
+   "Could not be done: the heel leaving last with the toes up (a forward walk played backward). The ball of the foot rose 20 mm inside its declared contact, and no source we could open says which part of the foot leaves last. Limbs inside limbs on the four bodies: 0, 2.3, 0, 0 mm. The fingers hold their curl (a weapon in the hands)."
+  ],
+  "jog_back": [
+   "Loose: 3 m/s on the forward jog's 20-frame cycle, 1.00 m steps, a foot down 35% of the cycle; the ball of the foot lands with the heel 20 degrees up and the foot leaves over its ball, the heel 22 degrees up; the trunk leans 11 degrees forward, the hips turn 12, the pelvis rises and falls 60.6 mm; the forearm trails 1.2 frames.",
+   "Not tried: the game's 4.0 m/s. People run backward on shorter strides at a quicker step (2.5 m strides at 5.1 m/s flat out), so the clip is 3.0 m/s on the forward jog's cycle and the tree plays it faster. Limbs inside limbs on the four bodies: 0, 1.5, 0, 0 mm. The fingers hold their curl."
+  ],
+  "lean_left": [
+   "Loose: the centre of mass 10 degrees off the upright over the reference's feet, both soles flat; the pelvis leans 4.0 degrees, the chest 17.0, the head 10.0, the ankles take what is left; the knees bend 10.9 and 8.1 degrees.",
+   "Not done here: the lean over a gait's moving feet. The difference is made on the standing reference; over a gait the legs' share moves the feet, which the tree's foot placement holds (kit #1158). Limbs inside limbs on the four bodies: 0, 4.7, 0, 0 mm."
+  ],
+  "lean_right": [
+   "Loose: the centre of mass 10 degrees off the upright over the reference's feet, both soles flat; the pelvis leans 6.0 degrees, the chest 13.0, the head 9.0, the ankles take what is left; the knees bend 7.0 and 27.4 degrees.",
+   "Not done here: the lean over a gait's moving feet. The difference is made on the standing reference; over a gait the legs' share moves the feet, which the tree's foot placement holds (kit #1158). Limbs inside limbs on the four bodies: 0, 1.8, 0, 0 mm."
+  ],
+  "lean_fwd": [
+   "Loose: the centre of mass 12 degrees off the upright over the reference's feet, both soles flat; the pelvis leans 6.0 degrees, the chest 21.6, the head 12.0, the ankles take what is left; the knees bend 8.2 and 15.8 degrees.",
+   "Not done here: the lean over a gait's moving feet. The difference is made on the standing reference; over a gait the legs' share moves the feet, which the tree's foot placement holds (kit #1158). Limbs inside limbs on the four bodies: 0, 2, 0, 0 mm."
+  ],
+  "lean_back": [
+   "Loose: the centre of mass 8 degrees off the upright over the reference's feet, both soles flat; the pelvis leans 2.4 degrees, the chest 13.6, the head 6.4, the ankles take what is left; the knees bend 6.9 and 17.1 degrees.",
+   "Not done here: the lean over a gait's moving feet. The difference is made on the standing reference; over a gait the legs' share moves the feet, which the tree's foot placement holds (kit #1158). Limbs inside limbs on the four bodies: 0, 1.7, 0, 0 mm."
+  ],
+  "jump_start": [
+   "Loose: a push of 7 frames, the arms wider, the chest arches 10 degrees back; the trunk and head trail by 2.5 to 3.5 frames.",
+   "The game gives a take-off no frame on the floor (the capsule leaves on the tick of the press at 6.25 m/s), so no variant crouches first: at 0.2 m a frame the feet would be 0.2 to 0.4 m under the capsule."
+  ],
+  "jump_start_run_l": [
+   "Loose: a push of 7 frames, the knee driven 7 cm and the arm pumped 4 degrees.",
+   "The style's own overlap (4 to 6 frames) is longer than the clip; the trunk's in the take-offs and landings is 2.5 to 3.5, and the arms trail in the description."
+  ],
+  "jump_start_run_r": [
+   "Loose: a push of 7 frames, 4 cm of drive and trail, the arm pumped 4 degrees.",
+   "As the left-strike one: the trunk trails 2.5 to 3.5 frames, not the style's 4 to 6."
+  ],
+  "jump_rise": [
+   "Loose: the arms 56 and 34 degrees forward and out at 34 and 48, the knees at 20 and 58, the thighs 7 and 10 degrees apart, the limbs drifting 1.6 times as far over 1.33 s.",
+   "Its hips and shoulders are turned 6 and 8 degrees against each other, half as much again as the grounded one's."
+  ],
+  "jump_apex": [
+   "Loose: a wider gather, the thighs 11 and 14 degrees out, the arms out at 42 and 56.",
+   "The drift is 1.6 times the grounded one's, and the centre of mass stays within 1.2 mm of its place."
+  ],
+  "jump_fall": [
+   "Loose: the right foot 0.18 m ahead and 7 cm up, turned out 20 degrees, the arms out at 46 and 60.",
+   "The feet are wider (1 and 4 cm), so its landings would start wider; the review's landings all start on the shipped fall."
+  ],
+  "land_soft": [
+   "Loose: down 0.24 m, 25 frames, the right foot 0.18 m ahead and drawn back over frames 12 to 19, the chest folds 38 degrees and the arms reach their low pose 7 frames after the weight.",
+   "The elbows are 32 and 38, near the idle's: the game takes control back at frame 9 and blends to the idle in 0.15 s from there (kit #1369)."
+  ],
+  "land_hard": [
+   "Loose: 42 frames, held 4 at the bottom, the right foot 0.26 m ahead, the chest folds 58 degrees; control at frame 22.",
+   "Could not be done: the same depth as the grounded one. At 0.34 m the left ankle was at its 55 degrees; it goes down 0.32."
+  ],
+  "land_to_jog": [
+   "Loose: the weight sinks 7 cm more and the chest folds 14 degrees as the leg takes it.",
+   "It keeps 3.8 m/s of the fall on its first frame, the most of the three."
+  ],
+  "idle_to_walk": [
+   "Gathers longer and leans more: 38 and 35 frames (left, right) over 1.23 m, the chest taking 90 % of the acceleration's lean three frames late and swinging 20 % past, the hips sinking 25 mm first.",
+   "Its lean is the closest to the acceleration's (5.9 degrees over a step, declared 9): three more frames of gathering are three more frames of falling."
+  ],
+  "idle_to_jog": [
+   "46 and 44 frames (left, right) over 3.21 m: the arms are at the jog's swing by 70 % of the clip while the trunk is still coming up, and the lean arrives three frames late.",
+   "Tried: the arms on the window of the grounded one (to 80 %): the left upper arm turned 0.7 degrees by itself on the second landing. Lean 10.9 degrees off (declared 12)."
+  ],
+  "idle_to_sprint": [
+   "29 and 28 frames (left, right) over 3.16 m: a slightly longer gather and first step into the 20-degree sprint lean.",
+   "Lean 30.7 degrees off (declared 34): the shorter three-landing start pushes hard from rest."
+  ],
+  "walk_stop": [
+   "34 frames over 0.19 m: the same braking as A, the trunk 2.5 frames late and 35 % past, a 14 frame settle.",
+   "Lean 5.3 degrees off (declared 7)."
+  ],
+  "jog_stop": [
+   "32 frames over 0.80 m: the same braking and landings as A, the hips 45 mm down, a 14 frame settle with the trunk swinging past.",
+   "Lean 41.6 degrees off (declared 42): the trunk's late swing adds to it."
+  ],
+  "sprint_stop": [
+   "42 frames over 1.96 m: the same braking and landings as A, the hips 55 mm down, a 14 frame settle.",
+   "Lean 47.5 degrees off (declared 48). Tried: the trunk 3 frames late and the hips 65 mm down: the centre of mass dropped at 4 times gravity."
+  ],
+  "turn_in_place_90": [
+   "Slower and looser: 59 and 57 frames; the hips turn late on a skewed curve (`yaw_turn` 0.55) while the head runs 9 degrees past them, the arms open 13 and 14 degrees, and the steps before each foot's last land 0.12 m wider than the idle's places.",
+   "Tried: steps on the idle's places with the hips turning early put form_male's thighs 6.5 mm into each other; the wider steps then put the left hand 5.5 mm into its thigh on the Quaternius female until the arm opens 18 degrees while its foot is up."
+  ],
+  "jog_turn_90": [
+   "Loose cut: a longer plant and more carry (18 degrees), the head leading later.",
+   "The push lands flatter (toes down 8 degrees)."
+  ],
+  "turn_in_place_180": [
+   "Five steps over 79 and 77 frames: the hips late on a skewed curve, the head 14 degrees past them, the arms opening wide, the early steps 0.12 m wider than the idle's places.",
+   "Tried: steps on the idle's places with the hips turning early put form_male's thighs 6.2 mm into each other; wider, the left hand went 10.3 mm into its thigh on the Quaternius female until the arm opens 18 degrees while its foot is up."
+  ],
+  "jog_turn_180": [
+   "Loose: a longer plant (18 frames) and a later turn; the parts trail further behind.",
+   "Carried lean 40 degrees; the body hangs over the plant longest before it turns (limit 35, declared)."
+  ],
+  "sprint_turn_180": [
+   "Loose: a 20-frame plant and the latest turn; arms and head trail.",
+   "Carried lean held to 28 degrees: over that the long plant folds the ankle past its cone."
+  ]
+ },
+ "overlap_stand_to_crouch": {
+  "head": [
+   3.0,
+   0.2
+  ],
+  "upperarm": [
+   2.0,
+   0.3
+  ],
+  "forearm": [
+   1.5,
+   0.25
+  ],
+  "hand": [
+   1.5,
+   0.3
+  ]
+ },
+ "overlap_crouch_to_stand": {
+  "upperarm": [
+   2.0,
+   0.3
+  ],
+  "forearm": [
+   1.5,
+   0.25
+  ],
+  "hand": [
+   1.5,
+   0.3
+  ]
+ },
+ "overlap_walk": {
+  "chest": [
+   2.5,
+   0.1
+  ],
+  "head": [
+   3.0,
+   0.15
+  ],
+  "upperarm": [
+   1.5,
+   0.15
+  ],
+  "forearm": [
+   2.0,
+   0.15
+  ],
+  "hand": [
+   2.0,
+   0.2
+  ]
+ },
+ "walk": {
+  "frames": 28,
+  "duty": 0.5714285714285714,
+  "hip_turn": 6.0,
+  "hip_tip": 4.5,
+  "counter_turn": 6.0,
+  "sway": 0.022,
+  "bob": 0.042,
+  "arm_fore": 22.0,
+  "arm_back": 28.0,
+  "elbow_live": 16.0,
+  "wrist_live": 9.0,
+  "finger_live": 6.0,
+  "uneven": 1.6,
+  "lean": 2.0,
+  "elbow": 24.0,
+  "arm_clear": 0.22,
+  "arm_out": 11.0,
+  "left": {
+   "toe_out": 3.2,
+   "arm_fore": 26.2,
+   "arm_back": 30.8,
+   "elbow": 26.8
+  },
+  "right": {
+   "toe_out": 11.6,
+   "width": 0.089,
+   "arm_fore": 16.4,
+   "arm_back": 23.8,
+   "elbow": 32.4,
+   "arm_out": 13.8,
+   "pronate": 22.4,
+   "curl": [
+    32.4,
+    62.0,
+    72.0,
+    77.2,
+    80.4
+   ],
+   "roll_out": 6.53,
+   "kick_at": 0.34,
+   "arm_at": 0.51
+  },
+  "hip_turn_rest": 1.4,
+  "hip_tip_rest": 1.4,
+  "chest_turn_rest": -2.8,
+  "chest_tip_rest": 2.1,
+  "head_turn_rest": 2.1,
+  "head_tip_rest": 1.4,
+  "pelvis_waves": 3,
+  "swing_early": 0.0,
+  "swing_ease": 1.0,
+  "speed_limit": 24.0
+ },
+ "overlap_jog": {
+  "chest": [
+   2.0,
+   0.1
+  ],
+  "head": [
+   2.0,
+   0.15
+  ],
+  "upperarm": [
+   1.2,
+   0.15
+  ],
+  "forearm": [
+   1.5,
+   0.1
+  ],
+  "hand": [
+   1.5,
+   0.15
+  ]
+ },
+ "jog": {
+  "hip_turn": 8.0,
+  "hip_tip": 5.5,
+  "counter_turn": 13.0,
+  "sway": 0.012,
+  "bob": 0.07,
+  "arm_fore": 34.0,
+  "arm_back": 50.0,
+  "elbow": 76.0,
+  "elbow_live": 14.0,
+  "wrist_live": 10.0,
+  "curl": [
+   45.0,
+   110.0,
+   120.0,
+   128.0,
+   134.0
+  ],
+  "uneven": 1.6,
+  "arm_out_back": 18.0,
+  "arm_out": 15.0,
+  "left": {
+   "toe_out": 2.6,
+   "width": 0.056,
+   "arm_fore": 39.6,
+   "arm_back": 54.2
+  },
+  "right": {
+   "toe_out": 9.6,
+   "width": 0.064,
+   "arm_fore": 27.0,
+   "arm_back": 44.4,
+   "elbow": 81.6,
+   "arm_twist": 9.8,
+   "shrug": 2.1,
+   "roll_out": 3.04,
+   "kick_at": 0.4,
+   "arm_at": 0.27
+  },
+  "hip_turn_rest": 1.4,
+  "hip_tip_rest": 1.4,
+  "chest_turn_rest": -3.5,
+  "chest_tip_rest": 2.1,
+  "head_turn_rest": 2.1,
+  "head_tip_rest": 1.4
+ },
+ "overlap_sprint": {
+  "chest": [
+   1.5,
+   0.1
+  ],
+  "head": [
+   2.0,
+   0.15
+  ],
+  "upperarm": [
+   1.2,
+   0.15
+  ],
+  "forearm": [
+   1.4,
+   0.1
+  ],
+  "hand": [
+   1.5,
+   0.15
+  ]
+ },
+ "sprint": {
+  "hip_turn": 11.0,
+  "hip_tip": 5.0,
+  "counter_turn": 16.0,
+  "pelvis_pitch": 11.0,
+  "lean": 19.0,
+  "arm_fore": 64.0,
+  "arm_back": 66.0,
+  "elbow_live": 6.0,
+  "bob": 0.04,
+  "uneven": 1.5,
+  "arm_twist": 0.0,
+  "elbow": 80.0,
+  "arm_out": 16.0,
+  "left": {
+   "toe_out": 1.6,
+   "arm_fore": 69.0,
+   "arm_back": 71.0,
+   "elbow": 74.4
+  },
+  "right": {
+   "toe_out": 7.2,
+   "width": 0.058,
+   "arm_fore": 58.0,
+   "arm_back": 59.0,
+   "elbow": 87.0,
+   "arm_out": 18.8,
+   "shrug": 4.1,
+   "kick": 0.24,
+   "roll_out": 2.17,
+   "kick_at": 0.38,
+   "arm_at": 0.27
+  },
+  "hip_turn_rest": 1.4,
+  "hip_tip_rest": 1.12,
+  "chest_turn_rest": -2.8,
+  "chest_tip_rest": 2.1,
+  "head_turn_rest": 1.4,
+  "head_tip_rest": 1.4
+ },
+ "walk_back": {
+  "left": {
+   "toe_out": 5.0,
+   "arm_fore": 17.0,
+   "arm_back": 14.0
+  },
+  "right": {
+   "toe_out": 10.0,
+   "width": 0.092,
+   "arm_fore": 11.0,
+   "arm_back": 10.0,
+   "elbow": 26.0,
+   "arm_out": 10.0,
+   "roll_out": 3.2,
+   "kick_at": 0.43,
+   "arm_at": 1.0,
+   "curl": [
+    30.0,
+    58.0,
+    68.0,
+    74.0,
+    78.0
+   ]
+  },
+  "hip_turn_rest": 1.4,
+  "hip_tip_rest": 1.4,
+  "chest_tip_rest": 2.1,
+  "head_tip_rest": 1.4,
+  "chest_turn_rest": -2.8,
+  "head_turn_rest": 2.1,
+  "bob": 0.032,
+  "sway": 0.026,
+  "hip_turn": 5.0,
+  "hip_tip": 4.0,
+  "counter_turn": 5.0,
+  "elbow_live": 9.0,
+  "lean": 3.0,
+  "heel_strike": -20.0,
+  "uneven": 1.6,
+  "wrist_live": 6.0
+ },
+ "walk_left": {
+  "left": {
+   "toe_out": 5.0,
+   "arm_fore": 14.0,
+   "arm_back": 15.0,
+   "ahead": 0.62,
+   "foot_turn": 38.0
+  },
+  "right": {
+   "toe_out": 8.0,
+   "arm_fore": 10.0,
+   "arm_back": 11.0,
+   "elbow": 24.0,
+   "arm_out": 10.0,
+   "roll_out": 5.5,
+   "kick_at": 0.38,
+   "arm_at": 0.52,
+   "curl": [
+    30.0,
+    58.0,
+    68.0,
+    74.0,
+    78.0
+   ],
+   "ahead": 0.38,
+   "foot_turn": 30.0
+  },
+  "hip_turn_rest": 1.4,
+  "hip_tip_rest": 1.4,
+  "chest_tip_rest": 2.1,
+  "head_tip_rest": 1.4,
+  "head_turn_rest": -2.8,
+  "face": 36.0,
+  "hip_turn": 6.0,
+  "hip_tip": 4.5,
+  "sway": 0.026,
+  "bob": 0.03,
+  "lean_side": 3.5,
+  "counter_turn": 5.0,
+  "chest_turn_rest": 13.0,
+  "uneven": 1.6,
+  "elbow_live": 9.0,
+  "arm_out": 12.0
+ },
+ "walk_right": {
+  "width": 0.02,
+  "left": {
+   "toe_out": 4.0,
+   "arm_fore": 15.0,
+   "arm_back": 13.0,
+   "roll_out": 6.4,
+   "kick_at": 0.33,
+   "ahead": 0.34,
+   "foot_turn": -27.0
+  },
+  "right": {
+   "toe_out": 9.0,
+   "arm_fore": 9.0,
+   "arm_back": 12.0,
+   "elbow": 25.0,
+   "arm_out": 11.0,
+   "arm_at": 0.52,
+   "curl": [
+    30.0,
+    58.0,
+    68.0,
+    74.0,
+    78.0
+   ],
+   "ahead": 0.66,
+   "foot_turn": -38.0
+  },
+  "hip_turn_rest": 1.4,
+  "hip_tip_rest": 1.4,
+  "chest_tip_rest": 2.1,
+  "head_tip_rest": 1.4,
+  "head_turn_rest": 3.5,
+  "face": -32.0,
+  "hip_turn": 6.0,
+  "hip_tip": 4.5,
+  "sway": 0.026,
+  "bob": 0.03,
+  "lean_side": -3.0,
+  "counter_turn": 5.0,
+  "chest_turn_rest": -9.0,
+  "uneven": 1.6,
+  "elbow_live": 9.0
+ },
+ "jog_back": {
+  "left": {
+   "toe_out": 4.0,
+   "arm_fore": 23.0,
+   "arm_back": 30.0
+  },
+  "right": {
+   "toe_out": 9.0,
+   "width": 0.082,
+   "arm_fore": 17.0,
+   "arm_back": 24.0,
+   "elbow": 78.0,
+   "arm_out": 16.0,
+   "shrug": 1.5,
+   "roll_out": 2.3,
+   "kick_at": 0.43,
+   "arm_at": 1.0
+  },
+  "hip_turn_rest": 1.4,
+  "hip_tip_rest": 1.4,
+  "chest_tip_rest": 2.1,
+  "head_tip_rest": 1.4,
+  "chest_turn_rest": -3.5,
+  "head_turn_rest": 2.1,
+  "bob": 0.058,
+  "sway": 0.016,
+  "hip_turn": 6.0,
+  "hip_tip": 4.5,
+  "counter_turn": 9.0,
+  "lean": 11.0,
+  "uneven": 1.6,
+  "elbow": 72.0,
+  "arm_out": 18.0
+ },
+ "jog_left": {
+  "width": 0.02,
+  "left": {
+   "toe_out": 4.0,
+   "arm_fore": 25.0,
+   "arm_back": 32.0,
+   "ahead": 0.7,
+   "foot_turn": 42.0
+  },
+  "right": {
+   "toe_out": 7.0,
+   "arm_fore": 19.0,
+   "arm_back": 26.0,
+   "elbow": 85.0,
+   "arm_out": 16.0,
+   "shrug": 1.5,
+   "roll_out": 2.8,
+   "kick_at": 0.39,
+   "arm_at": 0.32,
+   "ahead": 0.26,
+   "foot_turn": 34.0
+  },
+  "hip_turn_rest": 1.4,
+  "hip_tip_rest": 1.4,
+  "chest_tip_rest": 2.1,
+  "head_tip_rest": 1.4,
+  "head_turn_rest": -2.8,
+  "arm_at": 0.3,
+  "face": 40.0,
+  "hip_turn": 8.0,
+  "hip_tip": 5.0,
+  "bob": 0.058,
+  "lean_side": 6.0,
+  "counter_turn": 9.0,
+  "chest_turn_rest": 14.0,
+  "uneven": 1.6
+ },
+ "jog_right": {
+  "left": {
+   "toe_out": 3.0,
+   "arm_fore": 26.0,
+   "arm_back": 29.0,
+   "roll_out": 3.2,
+   "kick_at": 0.34,
+   "ahead": 0.24,
+   "foot_turn": -30.0
+  },
+  "right": {
+   "toe_out": 8.0,
+   "arm_fore": 18.0,
+   "arm_back": 27.0,
+   "elbow": 86.0,
+   "arm_out": 17.0,
+   "shrug": 1.5,
+   "arm_at": 0.32,
+   "ahead": 0.72,
+   "foot_turn": -41.0
+  },
+  "hip_turn_rest": 1.4,
+  "hip_tip_rest": 1.4,
+  "chest_tip_rest": 2.1,
+  "head_tip_rest": 1.4,
+  "head_turn_rest": 3.5,
+  "arm_at": 0.3,
+  "face": -35.0,
+  "hip_turn": 8.0,
+  "hip_tip": 5.0,
+  "bob": 0.058,
+  "lean_side": -5.0,
+  "counter_turn": 9.0,
+  "chest_turn_rest": -10.0,
+  "uneven": 1.6
+ },
+ "lean_left": {
+  "hips": 0.4,
+  "chest": 1.7,
+  "head": 1.0,
+  "hips_turn": 2.5,
+  "chest_turn": 3.0
+ },
+ "lean_right": {
+  "hips": 0.6,
+  "chest": 1.3,
+  "head": 0.9,
+  "hips_turn": -3.0,
+  "chest_turn": -5.0
+ },
+ "lean_fwd": {
+  "hips": 0.5,
+  "chest": 1.8,
+  "head": 1.0,
+  "chest_turn": 3.0
+ },
+ "lean_back": {
+  "hips": 0.3,
+  "chest": 1.7,
+  "head": 0.8,
+  "nod": 5.0,
+  "chest_turn": -3.0
+ },
+ "overlap_walk_back": {
+  "chest": [
+   2.5,
+   0.1
+  ],
+  "head": [
+   3.0,
+   0.15
+  ],
+  "upperarm": [
+   1.5,
+   0.15
+  ],
+  "forearm": [
+   2.0,
+   0.15
+  ],
+  "hand": [
+   2.0,
+   0.2
+  ]
+ },
+ "overlap_walk_left": {
+  "chest": [
+   2.5,
+   0.1
+  ],
+  "head": [
+   3.0,
+   0.15
+  ],
+  "upperarm": [
+   1.5,
+   0.15
+  ],
+  "forearm": [
+   2.0,
+   0.15
+  ],
+  "hand": [
+   2.0,
+   0.2
+  ]
+ },
+ "overlap_walk_right": {
+  "chest": [
+   2.5,
+   0.1
+  ],
+  "head": [
+   3.0,
+   0.15
+  ],
+  "upperarm": [
+   1.5,
+   0.15
+  ],
+  "forearm": [
+   2.0,
+   0.15
+  ],
+  "hand": [
+   2.0,
+   0.2
+  ]
+ },
+ "overlap_jog_back": {
+  "chest": [
+   2.0,
+   0.1
+  ],
+  "head": [
+   2.0,
+   0.15
+  ],
+  "upperarm": [
+   1.2,
+   0.15
+  ],
+  "forearm": [
+   1.2,
+   0.1
+  ],
+  "hand": [
+   1.5,
+   0.15
+  ]
+ },
+ "overlap_jog_left": {
+  "chest": [
+   2.0,
+   0.1
+  ],
+  "head": [
+   2.0,
+   0.15
+  ],
+  "upperarm": [
+   1.2,
+   0.15
+  ],
+  "forearm": [
+   1.2,
+   0.1
+  ],
+  "hand": [
+   1.5,
+   0.15
+  ]
+ },
+ "overlap_jog_right": {
+  "chest": [
+   2.0,
+   0.1
+  ],
+  "head": [
+   2.0,
+   0.15
+  ],
+  "upperarm": [
+   1.2,
+   0.15
+  ],
+  "forearm": [
+   1.2,
+   0.1
+  ],
+  "hand": [
+   1.5,
+   0.15
+  ]
+ },
+ "jump_start": {
+  "frames": 7,
+  "push": {
+   "chest": [
+    -10.0,
+    -4.0,
+    2.0
+   ]
+  },
+  "arms": [
+   0.25,
+   10.5
+  ],
+  "arms_lag": 0.75
+ },
+ "jump_start_run": {
+  "frames": 7,
+  "drive": [
+   0.07,
+   0.04
+  ],
+  "trail": [
+   0.06,
+   0.04
+  ],
+  "pump": [
+   4.0,
+   3.0
+  ],
+  "arms": [
+   0.0,
+   10.0
+  ],
+  "arms_lag": 1.0
+ },
+ "jump_rise": {
+  "live": 1.6,
+  "frames": 40,
+  "from": 23.0,
+  "pelvis": [
+   -4.0,
+   6.0,
+   -3.0
+  ],
+  "chest": [
+   -7.0,
+   -8.0,
+   3.0
+  ],
+  "thigh": [
+   -10.0,
+   30.0
+  ],
+  "spread": [
+   7.0,
+   10.0
+  ],
+  "knee": [
+   20.0,
+   58.0
+  ],
+  "arm_swing": [
+   56.0,
+   34.0
+  ],
+  "arm_out": [
+   34.0,
+   48.0
+  ],
+  "elbow": [
+   42.0,
+   48.0
+  ],
+  "shrug": [
+   11.0,
+   6.0
+  ]
+ },
+ "jump_apex": {
+  "live": 1.6,
+  "frames": 40,
+  "from": 23.0,
+  "pelvis": [
+   8.0,
+   7.0,
+   -4.0
+  ],
+  "chest": [
+   12.0,
+   -9.0,
+   4.0
+  ],
+  "thigh": [
+   26.0,
+   62.0
+  ],
+  "spread": [
+   11.0,
+   14.0
+  ],
+  "knee": [
+   78.0,
+   104.0
+  ],
+  "arm_swing": [
+   58.0,
+   30.0
+  ],
+  "arm_out": [
+   42.0,
+   56.0
+  ],
+  "elbow": [
+   44.0,
+   52.0
+  ]
+ },
+ "jump_fall": {
+  "live": 1.6,
+  "frames": 40,
+  "from": 23.0,
+  "ahead": [
+   0.0,
+   0.18
+  ],
+  "wide": [
+   0.01,
+   0.04
+  ],
+  "lift": [
+   0.0,
+   0.07
+  ],
+  "heel": [
+   16.0,
+   28.0
+  ],
+  "toe_out": [
+   9.0,
+   20.0
+  ],
+  "chest": [
+   16.0,
+   -6.0,
+   3.0
+  ],
+  "arm_swing": [
+   52.0,
+   24.0
+  ],
+  "arm_out": [
+   46.0,
+   60.0
+  ],
+  "elbow": [
+   46.0,
+   54.0
+  ]
+ },
+ "land_soft": {
+  "frames": 25,
+  "keep": 4.8,
+  "dip": 0.24,
+  "bottom": 3,
+  "up": 13,
+  "stagger": 0.18,
+  "wide": 0.04,
+  "toe_out": 20.0,
+  "step": [
+   12,
+   19
+  ],
+  "pelvis": [
+   18.0,
+   6.0,
+   -4.0
+  ],
+  "chest": [
+   38.0,
+   -8.0,
+   4.0
+  ],
+  "arm_swing": [
+   26.0,
+   12.0
+  ],
+  "arm_out": [
+   32.0,
+   44.0
+  ],
+  "elbow": [
+   32.0,
+   38.0
+  ],
+  "trunk_late": 2.0,
+  "arms_late": 7.0,
+  "arms_lag": 1.5
+ },
+ "land_hard": {
+  "frames": 42,
+  "control": 22,
+  "hold": 4,
+  "up": 16,
+  "dip": 0.32,
+  "trunk_up": [
+   0.05,
+   0.62
+  ],
+  "stagger": 0.26,
+  "wide": 0.07,
+  "toe_out": 24.0,
+  "step": [
+   15,
+   23
+  ],
+  "chest": [
+   58.0,
+   -9.0,
+   5.0
+  ],
+  "arm_swing": [
+   16.0,
+   26.0
+  ],
+  "arm_out": [
+   38.0,
+   56.0
+  ],
+  "trunk_late": 3.0,
+  "arms_late": 9.0,
+  "arms_lag": 1.5
+ },
+ "land_to_jog": {
+  "keep": 3.8,
+  "sink": 0.07,
+  "fold": 14.0
+ },
+ "overlap_jump_start": {
+  "chest": [
+   2.5,
+   0.1
+  ],
+  "head": [
+   3.5,
+   0.15
+  ]
+ },
+ "overlap_jump_start_run": {
+  "chest": [
+   2.5,
+   0.1
+  ],
+  "head": [
+   3.5,
+   0.15
+  ]
+ },
+ "overlap_land_soft": {
+  "chest": [
+   2.5,
+   0.1
+  ],
+  "head": [
+   3.5,
+   0.15
+  ]
+ },
+ "overlap_land_hard": {
+  "chest": [
+   2.5,
+   0.1
+  ],
+  "head": [
+   3.5,
+   0.15
+  ]
+ },
+ "overlap_land_to_jog": {
+  "chest": [
+   2.5,
+   0.1
+  ],
+  "head": [
+   3.5,
+   0.15
+  ],
+  "upperarm": [
+   2.5,
+   0.1
+  ],
+  "forearm": [
+   2.5,
+   0.1
+  ],
+  "hand": [
+   2.5,
+   0.15
+  ]
+ },
+ "idle_to_walk": {
+  "prep": [
+   12,
+   9
+  ],
+  "swing": 13,
+  "lean": 0.9,
+  "lean_lag": [
+   3.0,
+   0.2
+  ],
+  "dip": 0.025,
+  "arms": [
+   0.15,
+   0.95
+  ],
+  "shift": [
+   0.06,
+   0.02
+  ],
+  "lean_limit": 9.0
+ },
+ "idle_to_jog": {
+  "prep": [
+   7,
+   5
+  ],
+  "swing": 9,
+  "steps": [
+   10,
+   10,
+   10
+  ],
+  "lean": 0.8,
+  "lean_lag": [
+   3.0,
+   0.2
+  ],
+  "dip": 0.04,
+  "arms": [
+   0.02,
+   0.7
+  ]
+ },
+ "idle_to_sprint": {
+  "prep": [
+   4,
+   3
+  ],
+  "swing": 7,
+  "steps": [
+   9,
+   9
+  ],
+  "lean": 0.26,
+  "lean_lag": [
+   2.0,
+   0.1
+  ],
+  "dip": 0.02,
+  "body_turn": 0.58,
+  "body": [
+   0.05,
+   0.9
+  ],
+  "arms": [
+   0.02,
+   0.92
+  ],
+  "lean_limit": 34.0
+ },
+ "walk_stop": {
+  "settle": 14,
+  "lean_lag": [
+   2.5,
+   0.35
+  ],
+  "dip": 0.03
+ },
+ "jog_stop": {
+  "settle": 14,
+  "lean_lag": [
+   2.5,
+   0.35
+  ],
+  "dip": 0.045,
+  "lean_limit": 42.0
+ },
+ "sprint_stop": {
+  "settle": 14,
+  "lean_lag": [
+   2.0,
+   0.35
+  ],
+  "dip": 0.05,
+  "lean_limit": 48.0
+ },
+ "turn_in_place_90": {
+  "prep": [
+   11,
+   9
+  ],
+  "steps": [
+   [
+    "lead",
+    0.5,
+    10,
+    3
+   ],
+   [
+    "trail",
+    1.0,
+    11,
+    3
+   ],
+   [
+    "lead",
+    1.0,
+    9,
+    4
+   ]
+  ],
+  "settle": 12,
+  "head_lead": 4.5,
+  "head_more": 9.0,
+  "chest_lead": 2.5,
+  "yaw_turn": 0.55,
+  "dip": 0.02,
+  "arm_wide": [
+   13.0,
+   14.0
+  ],
+  "shift": 0.7,
+  "apart": 0.12,
+  "arm_clear": [
+   18.0,
+   8.0
+  ]
+ },
+ "turn_in_place_180": {
+  "prep": [
+   10,
+   8
+  ],
+  "steps": [
+   [
+    "lead",
+    0.3,
+    9,
+    3
+   ],
+   [
+    "trail",
+    0.5,
+    10,
+    3
+   ],
+   [
+    "lead",
+    0.8,
+    9,
+    3
+   ],
+   [
+    "trail",
+    1.0,
+    9,
+    3
+   ],
+   [
+    "lead",
+    1.0,
+    8,
+    3
+   ]
+  ],
+  "settle": 12,
+  "head_lead": 4.5,
+  "head_more": 14.0,
+  "chest_lead": 2.5,
+  "yaw_turn": 0.55,
+  "dip": 0.02,
+  "arm_wide": [
+   13.0,
+   14.0
+  ],
+  "shift": 0.7,
+  "apart": 0.12,
+  "arm_clear": [
+   18.0,
+   8.0
+  ]
+ },
+ "jog_turn_90": {
+  "steps": [
+   10,
+   10,
+   10,
+   14,
+   10,
+   10,
+   10,
+   10
+  ],
+  "air": [
+   -4,
+   -2,
+   1,
+   -3,
+   -4,
+   -4,
+   -4
+  ],
+  "carry": 18.0,
+  "turn_after": 15,
+  "lean_lag": [
+   3.0,
+   0.2
+  ],
+  "head_lead": 4.5,
+  "push_heel": -8.0,
+  "toe_most": 58.0
+ },
+ "jog_turn_180": {
+  "steps": [
+   10,
+   10,
+   10,
+   20,
+   10,
+   10,
+   10,
+   10
+  ],
+  "air": [
+   -4,
+   -2,
+   2,
+   -2,
+   -3,
+   -4,
+   -4
+  ],
+  "side_on": 0.38,
+  "carry": 40.0,
+  "turn_after": 20,
+  "lean_lag": [
+   3.0,
+   0.2
+  ],
+  "head_lead": 4.5,
+  "side_lean_limit": 35.0,
+  "plant_out": 0.1
+ },
+ "sprint_turn_180": {
+  "steps": [
+   9,
+   9,
+   10,
+   11,
+   22,
+   11,
+   10,
+   9,
+   9,
+   9
+  ],
+  "air": [
+   -5,
+   -4,
+   -4,
+   -2,
+   -2,
+   -3,
+   -4,
+   -5,
+   -5
+  ],
+  "side_on": 0.38,
+  "carry": 28.0,
+  "turn_after": 22,
+  "lean_lag": [
+   3.0,
+   0.2
+  ],
+  "head_lead": 4.5,
+  "brake_shape": 1.3,
+  "brake_from": 3
+ }
+}

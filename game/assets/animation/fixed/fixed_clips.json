@@ -1,0 +1,709 @@
+{
+ "measured": {
+  "sha256": "3683b25903f270b0967b142e44d6a9bc60d6f630a7c08095f931dd7c26665574",
+  "limit_mm": 5.0,
+  "foot_drift_limit_mm": 1.0,
+  "clear_on": [
+   "form_female",
+   "form_male"
+  ],
+  "not_worse_on": [
+   "quaternius_female",
+   "quaternius_male"
+  ],
+  "measure_sha256": "1797ff617610ae39f922b2c3d2f5d8f0c7c6869b9cbb69bba30d60fd7c1fc4f4",
+  "bodies_sha256": {
+   "mannequin_female": "2ee6cc3fe888d9b144afa8cc4b2ab7bfc5d13a0d5b7548df777f61f64ad65fa6",
+   "mannequin_male": "0a67bc1965336dff6d6e61c997719dcae2824b00b97c130d18acbbca31e7dcc6",
+   "form_female": "8aaf3c4dc9a853a685b3a1575836b6f3b6603f2b20e3a87675cc6b53fbfdeaec",
+   "form_male": "849173d1d1bf583ff7135713da7ddfdebcabc7b709c93476fd4c67d0790cbe3d"
+  }
+ },
+ "clips": {
+  "Jump_Land": {
+   "library": "ual1.glb",
+   "first_frame": 0,
+   "last_frame": 38,
+   "fps": 30,
+   "swings": [
+    {
+     "bone": "upperarm_l",
+     "way": "out",
+     "peak_degrees": 4.0,
+     "frames_swung": [
+      6,
+      19
+     ],
+     "frames_crossing": [
+      12,
+      13
+     ],
+     "degrees": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.07,
+      0.32,
+      0.85,
+      1.62,
+      2.51,
+      3.36,
+      3.93,
+      4.0,
+      3.55,
+      2.74,
+      1.83,
+      1.0,
+      0.4,
+      0.09,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "before": {
+    "form_female": {
+     "deepest_mm": 6.6,
+     "frame": 13,
+     "pair": "calf_l in lowerarm_l"
+    },
+    "form_male": {
+     "deepest_mm": 0.0,
+     "frame": null,
+     "pair": null
+    },
+    "quaternius_female": {
+     "deepest_mm": 3.3,
+     "frame": 38,
+     "pair": "hand_l in thigh_l"
+    },
+    "quaternius_male": {
+     "deepest_mm": 0.0,
+     "frame": null,
+     "pair": null
+    }
+   },
+   "after": {
+    "form_female": {
+     "deepest_mm": 0.0,
+     "frame": null,
+     "pair": null
+    },
+    "form_male": {
+     "deepest_mm": 0.0,
+     "frame": null,
+     "pair": null
+    },
+    "quaternius_female": {
+     "deepest_mm": 3.3,
+     "frame": 38,
+     "pair": "hand_l in thigh_l"
+    },
+    "quaternius_male": {
+     "deepest_mm": 0.0,
+     "frame": null,
+     "pair": null
+    }
+   }
+  },
+  "Slide_Exit": {
+   "library": "ual2.glb",
+   "first_frame": 0,
+   "last_frame": 15,
+   "fps": 30,
+   "swings": [
+    {
+     "bone": "upperarm_r",
+     "way": "out",
+     "peak_degrees": 11.0,
+     "frames_swung": [
+      2,
+      14
+     ],
+     "frames_crossing": [
+      8
+     ],
+     "degrees": [
+      0.0,
+      0.0,
+      0.26,
+      1.18,
+      2.93,
+      5.34,
+      8.01,
+      10.17,
+      11.0,
+      10.17,
+      8.01,
+      5.34,
+      2.93,
+      1.18,
+      0.26,
+      0.0
+     ]
+    }
+   ],
+   "before": {
+    "form_female": {
+     "deepest_mm": 11.1,
+     "frame": 8,
+     "pair": "calf_r in lowerarm_r"
+    },
+    "form_male": {
+     "deepest_mm": 1.0,
+     "frame": 9,
+     "pair": "thigh_l in thigh_r"
+    },
+    "quaternius_female": {
+     "deepest_mm": 0.0,
+     "frame": null,
+     "pair": null
+    },
+    "quaternius_male": {
+     "deepest_mm": 0.0,
+     "frame": null,
+     "pair": null
+    }
+   },
+   "after": {
+    "form_female": {
+     "deepest_mm": 0.0,
+     "frame": null,
+     "pair": null
+    },
+    "form_male": {
+     "deepest_mm": 1.0,
+     "frame": 9,
+     "pair": "thigh_l in thigh_r"
+    },
+    "quaternius_female": {
+     "deepest_mm": 0.0,
+     "frame": null,
+     "pair": null
+    },
+    "quaternius_male": {
+     "deepest_mm": 0.0,
+     "frame": null,
+     "pair": null
+    }
+   }
+  },
+  "NinjaJump_Land": {
+   "library": "ual2.glb",
+   "first_frame": 0,
+   "last_frame": 38,
+   "fps": 30,
+   "swings": [
+    {
+     "bone": "upperarm_l",
+     "way": "out",
+     "peak_degrees": 4.0,
+     "frames_swung": [
+      6,
+      19
+     ],
+     "frames_crossing": [
+      12,
+      13
+     ],
+     "degrees": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.09,
+      0.4,
+      0.98,
+      1.79,
+      2.69,
+      3.5,
+      4.0,
+      4.0,
+      3.5,
+      2.69,
+      1.79,
+      0.98,
+      0.4,
+      0.09,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "before": {
+    "form_female": {
+     "deepest_mm": 12.2,
+     "frame": 13,
+     "pair": "calf_l in lowerarm_l"
+    },
+    "form_male": {
+     "deepest_mm": 0.0,
+     "frame": null,
+     "pair": null
+    },
+    "quaternius_female": {
+     "deepest_mm": 3.3,
+     "frame": 38,
+     "pair": "hand_l in thigh_l"
+    },
+    "quaternius_male": {
+     "deepest_mm": 0.0,
+     "frame": null,
+     "pair": null
+    }
+   },
+   "after": {
+    "form_female": {
+     "deepest_mm": 0.0,
+     "frame": null,
+     "pair": null
+    },
+    "form_male": {
+     "deepest_mm": 0.0,
+     "frame": null,
+     "pair": null
+    },
+    "quaternius_female": {
+     "deepest_mm": 3.3,
+     "frame": 38,
+     "pair": "hand_l in thigh_l"
+    },
+    "quaternius_male": {
+     "deepest_mm": 0.0,
+     "frame": null,
+     "pair": null
+    }
+   }
+  },
+  "Sword_Dash": {
+   "library": "ual2.glb",
+   "first_frame": 0,
+   "last_frame": 47,
+   "fps": 30,
+   "swings": [
+    {
+     "bone": "thigh_l",
+     "way": "swivel",
+     "keeps": "foot_l",
+     "keeps_peak_degrees": 34.0,
+     "peak_degrees": 34.0,
+     "frames_swung": [
+      1,
+      4
+     ],
+     "frames_crossing": [
+      2,
+      3
+     ],
+     "degrees": [
+      0.0,
+      12.3,
+      34.0,
+      31.11,
+      9.4,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "bone": "upperarm_l",
+     "way": "out",
+     "peak_degrees": 3.0,
+     "frames_swung": [
+      1,
+      6
+     ],
+     "frames_crossing": [
+      3,
+      4
+     ],
+     "degrees": [
+      0.0,
+      0.75,
+      2.25,
+      3.0,
+      3.0,
+      2.25,
+      0.75,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "before": {
+    "form_female": {
+     "deepest_mm": 29.4,
+     "frame": 4,
+     "pair": "hand_l in thigh_l"
+    },
+    "form_male": {
+     "deepest_mm": 25.5,
+     "frame": 2,
+     "pair": "thigh_l in thigh_r"
+    },
+    "quaternius_female": {
+     "deepest_mm": 8.0,
+     "frame": 3,
+     "pair": "thigh_l in thigh_r"
+    },
+    "quaternius_male": {
+     "deepest_mm": 23.3,
+     "frame": 4,
+     "pair": "hand_l in thigh_l"
+    }
+   },
+   "after": {
+    "form_female": {
+     "deepest_mm": 0.0,
+     "frame": null,
+     "pair": null
+    },
+    "form_male": {
+     "deepest_mm": 0.0,
+     "frame": null,
+     "pair": null
+    },
+    "quaternius_female": {
+     "deepest_mm": 2.4,
+     "frame": 7,
+     "pair": "chest in lowerarm_l"
+    },
+    "quaternius_male": {
+     "deepest_mm": 0.9,
+     "frame": 3,
+     "pair": "hand_l in thigh_l"
+    }
+   },
+   "foot_drift_mm": {
+    "form_female": 0.48,
+    "form_male": 0.48,
+    "quaternius_female": 0.0,
+    "quaternius_male": 0.0
+   }
+  },
+  "Sword_Heavy_Combo": {
+   "library": "ual2.glb",
+   "first_frame": 0,
+   "last_frame": 130,
+   "fps": 30,
+   "swings": [
+    {
+     "bone": "thigh_r",
+     "way": "swivel",
+     "keeps": "foot_r",
+     "keeps_peak_degrees": 28.0,
+     "peak_degrees": 28.0,
+     "frames_swung": [
+      8,
+      20
+     ],
+     "frames_crossing": [
+      14
+     ],
+     "degrees": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.65,
+      3.0,
+      7.45,
+      13.6,
+      20.4,
+      25.9,
+      28.0,
+      25.9,
+      20.4,
+      13.6,
+      7.45,
+      3.0,
+      0.65,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "before": {
+    "form_female": {
+     "deepest_mm": 16.8,
+     "frame": 14,
+     "pair": "thigh_l in thigh_r"
+    },
+    "form_male": {
+     "deepest_mm": 5.8,
+     "frame": 14,
+     "pair": "thigh_l in thigh_r"
+    },
+    "quaternius_female": {
+     "deepest_mm": 0.0,
+     "frame": null,
+     "pair": null
+    },
+    "quaternius_male": {
+     "deepest_mm": 11.0,
+     "frame": 50,
+     "pair": "lowerarm_l in thigh_l"
+    }
+   },
+   "after": {
+    "form_female": {
+     "deepest_mm": 0.0,
+     "frame": null,
+     "pair": null
+    },
+    "form_male": {
+     "deepest_mm": 0.0,
+     "frame": null,
+     "pair": null
+    },
+    "quaternius_female": {
+     "deepest_mm": 0.0,
+     "frame": null,
+     "pair": null
+    },
+    "quaternius_male": {
+     "deepest_mm": 11.0,
+     "frame": 50,
+     "pair": "lowerarm_l in thigh_l"
+    }
+   },
+   "foot_drift_mm": {
+    "form_female": 0.18,
+    "form_male": 0.18,
+    "quaternius_female": 0.0,
+    "quaternius_male": 0.0
+   }
+  }
+ }
+}

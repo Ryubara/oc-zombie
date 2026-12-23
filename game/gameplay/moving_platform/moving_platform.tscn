@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://gameplay/moving_platform/moving_platform.gd" id="1_platform"]
+[ext_resource type="PackedScene" path="res://gameplay/net/net_entity.tscn" id="n_entity"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_slab"]
+resource_local_to_scene = true
+size = Vector3(4, 1, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_slab"]
+resource_local_to_scene = true
+size = Vector3(4, 1, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ghost"]
+resource_local_to_scene = true
+size = Vector3(4, 1, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ghost"]
+transparency = 1
+albedo_color = Color(0.3, 0.6, 1, 0.3)
+shading_mode = 0
+
+[node name="MovingPlatform" type="AnimatableBody3D"]
+script = ExtResource("1_platform")
+metadata/surface = &"metal"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+mesh = SubResource("BoxMesh_slab")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+unique_name_in_owner = true
+shape = SubResource("BoxShape3D_slab")
+
+[node name="EndPreview" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+material_override = SubResource("StandardMaterial3D_ghost")
+mesh = SubResource("BoxMesh_ghost")
+
+[node name="NetEntity" parent="." instance=ExtResource("n_entity")]
+metadata/net_kind = &"platform"

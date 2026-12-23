@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/blocks/proto_block.gd" id="1_block"]
+
+[node name="ProtoBlock" type="MeshInstance3D"]
+script = ExtResource("1_block")
+
+[node name="Body" type="StaticBody3D" parent="."]
+unique_name_in_owner = true

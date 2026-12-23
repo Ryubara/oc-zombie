@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://gameplay/weapon/two_hand_hold.tscn" id="1_hold"]
+[ext_resource type="PackedScene" path="res://assets/weapons/rifle/rifle.tscn" id="2_rifle"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/rifle_grip_pose.tres" id="3_grip"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/rifle_trigger_pose.tres" id="4_trigger"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/rifle_support_pose.tres" id="5_support"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/rifle_open_pose.tres" id="6_open"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/rifle_magazine_pose.tres" id="7_magazine"]
+[ext_resource type="Script" path="res://gameplay/weapon/hold/hold_fit.gd" id="8_fit"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/rifle_fit_male.tres" id="9_fit_male"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/rifle_trigger_way.tres" id="10_way"]
+[ext_resource type="Script" path="res://gameplay/weapon/hold/charge_pull.gd" id="11_charge"]
+[ext_resource type="Resource" path="res://gameplay/weapon/hold/rifle_charge_pose.tres" id="12_charge_pose"]
+
+[sub_resource type="Resource" id="Resource_charge"]
+script = ExtResource("11_charge")
+
+[node name="RifleHeld" instance=ExtResource("1_hold")]
+grip_pose = ExtResource("3_grip")
+trigger_pose = ExtResource("4_trigger")
+trigger_way = ExtResource("10_way")
+support_pose = ExtResource("5_support")
+open_pose = ExtResource("6_open")
+magazine_pose = ExtResource("7_magazine")
+charge_pose = ExtResource("12_charge_pose")
+reload_return = Vector2(0.94, 0.98)
+magazine = NodePath("Pivot/Rifle/Near/Rifle/Magazine")
+magazine_far = NodePath("Pivot/Rifle/Far/Rifle/Magazine")
+charge = SubResource("Resource_charge")
+bolt = NodePath("Pivot/Rifle/Near/Rifle/Bolt")
+bolt_far = NodePath("Pivot/Rifle/Far/Rifle/Bolt")
+fits = Array[ExtResource("8_fit")]([ExtResource("9_fit_male")])
+
+[node name="Rifle" parent="Pivot" instance=ExtResource("2_rifle")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, -0.095, 0.257)
+
+[node name="RightHandTarget" type="Marker3D" parent="Pivot/Rifle"]
+transform = Transform3D(-0.17365, -0.95663, 0.2339, 0, 0.23751, 0.97138, -0.98481, 0.16868, -0.04124, 0.04696, 0.00837, -0.04782)
+gizmo_extents = 0.05
+
+[node name="LeftHandTarget" type="Marker3D" parent="Pivot/Rifle"]
+transform = Transform3D(0, -0.6, -0.8, 1.0, 0, 0, 0, -0.8, 0.6, -0.204, 0.07955, 0.056)
+gizmo_extents = 0.05
+
+[node name="AimEye" type="Marker3D" parent="Pivot/Rifle"]
+transform = Transform3D(0, -0.019996, 0.9998, 0, 0.9998, 0.019996, -1, 0, 0, 0.085, 0.232, 0)
+gizmo_extents = 0.05
+
+[node name="MagazineHand" type="Marker3D" parent="Pivot/Rifle"]
+transform = Transform3D(0, -1.0, 0, 0, 0, 1.0, -1.0, 0, 0, -0.045, -0.07, 0.02855)
+gizmo_extents = 0.05
+
+[node name="ChargeHand" type="Marker3D" parent="Pivot/Rifle"]
+transform = Transform3D(1.0, 0, 0, 0, 0.42262, 0.90631, 0, -0.90631, 0.42262, 0.00443, 0.12042, 0.18344)
+gizmo_extents = 0.05

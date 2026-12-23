@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HandPoseWay" format=3]
+
+[ext_resource type="Script" path="res://gameplay/weapon/hold/hand_pose.gd" id="1_372f2"]
+[ext_resource type="Script" path="res://gameplay/weapon/hold/hand_pose_way.gd" id="2_w541n"]
+
+[sub_resource type="Resource" id="Resource_372f2"]
+script = ExtResource("1_372f2")
+rotations = Dictionary[StringName, Quaternion]({
+&"index_01_r": Quaternion(0.18896632, -0.70492977, -0.055478215, 0.68138677),
+&"index_02_r": Quaternion(0.034899496, -9.857113e-09, 3.745115e-08, 0.99939084),
+&"index_03_r": Quaternion(0.087155744, -9.338579e-10, -1.0674052e-08, 0.9961947)
+})
+
+[resource]
+script = ExtResource("2_w541n")
+poses = Array[ExtResource("1_372f2")]([SubResource("Resource_372f2")])
