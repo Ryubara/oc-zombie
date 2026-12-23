@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/hud_buy_prompt.gd" id="1_prompt"]
+
+[node name="HudBuyPrompt" type="PanelContainer" node_paths=PackedStringArray("label")]
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_type_variation = &"HudCard"
+script = ExtResource("1_prompt")
+touch_region = "Stay"
+label = NodePath("Label")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"HudCaption"
+text = ""

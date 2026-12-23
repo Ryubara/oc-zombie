@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://addons/gds_game/screen_host/screen_host.gd" id="1_host"]
 [ext_resource type="PackedScene" path="res://ui/menus/pause_menu.tscn" id="2_pause"]
 [ext_resource type="PackedScene" path="res://ui/inventory/inventory_screen.tscn" id="3_inventory"]
+[ext_resource type="Script" path="res://ui/menus/game_over_watch.gd" id="4_watch"]
 
 [node name="ScreenHost" type="Node"]
 script = ExtResource("1_host")
@@ -11,3 +12,6 @@ action_screens = Dictionary[StringName, PackedScene]({
 &"inventory": ExtResource("3_inventory")
 })
 menu_scene = "res://ui/menus/menu_scene.tscn"
+
+[node name="GameOverWatch" type="Node" parent="."]
+script = ExtResource("4_watch")
