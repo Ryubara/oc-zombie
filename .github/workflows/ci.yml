@@ -56,10 +56,12 @@ jobs:
   godot:
     needs: conventions
     runs-on: ubuntu-24.04
-    # The 3D Third Person GdUnit suite (~370 suites) needs ~38-40 min on a 2-core runner: measured 186 suites in
-    # 19.3 min, all passing, when the old 20-minute cap killed it halfway (oc-zombie#1). The kit's own CI gives the
-    # same suite 40 min (`template` job) or 25 min per shard (`template-tests`, kit #1492).
-    timeout-minutes: 45
+    # The 3D Third Person GdUnit suite (~380 suites) needs ~44-46 min on a 2-core runner: measured 186 suites in
+    # 19.3 min, all passing, when the old 20-minute cap killed it halfway (oc-zombie#1); #4 then measured 44m22s
+    # against a 45-minute cap — 38 s to spare — and the audio head was cancelled at 45m18s with tests still
+    # running (oc-zombie#5), so the cap carries room for the suite's growth: 60. The kit's own CI gives the same
+    # suite 40 min (`template` job) or 25 min per shard (`template-tests`, kit #1492).
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
