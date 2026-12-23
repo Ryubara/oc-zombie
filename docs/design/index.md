@@ -60,10 +60,12 @@ the zombie spawn cadence and the game-over screen are built fresh on top. The te
 ([Prototype level](prototype-level.md), with its [map sections](map-sections.md)) is replaced by
 [Cinderfield](cinderfield.md).
 
+## The camera
+
+OC Zombie keeps the template's **third-person Phantom Camera** (Noah's call, 2026-12-23) — not first person, despite
+the genre's convention. The character work and the touch layout build on the template's camera as it ships.
+
 ## Open questions
 
-- **Camera perspective.** The template ships a third-person Phantom Camera; classic round-based zombies is played in
-  first person. Which one OC Zombie uses is not decided yet — it shapes the character work and the touch layout, so
-  it is settled before either is built.
 - The proposals flagged in [Rounds](rounds.md) (the speed ramp) and [Points](economy.md) (the gun roster and prices)
   are confirmed on a phone playtest, not now.
