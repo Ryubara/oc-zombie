@@ -24,6 +24,7 @@ var _object: JavaScriptObject
 var _since := 0.0
 var _jumps := 0
 var _shots := 0
+var _dead := false
 
 
 ## True on a web page opened with `?probe`.
@@ -59,6 +60,7 @@ func _ready() -> void:
 	_object = JavaScriptBridge.create_object("Object")
 	JavaScriptBridge.get_interface("window").gdprobe = _object
 	player.jumped.connect(func() -> void: _jumps += 1)
+	player.died.connect(func() -> void: _dead = true)
 	if player.weapon != null:
 		player.weapon.fired.connect(func(_shot: Projectile) -> void: _shots += 1)
 	set_process(true)
@@ -77,6 +79,10 @@ func _process(delta: float) -> void:
 	_object.z = spot.z
 	_object.speed = player.ground_speed()
 	_object.state = int(player.state)
+	# The run's end: the player died and the game-over screen comes up over the paused run. A
+	# browser test reads this to start the run over through the screen's Restart button, whose
+	# place `UiProbeFields` below writes while the screen is up.
+	_object.dead = _dead
 	_object.jumps = _jumps
 	_object.shots = _shots
 	_object.crouching = player.crouching
