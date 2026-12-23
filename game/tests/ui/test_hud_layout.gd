@@ -57,7 +57,7 @@ func test_the_safe_area_keeps_the_margin_from_the_screen_edge() -> void:
 	)
 
 
-# Gives the real HUD's health and ammo parts a subject that has data.
+# Gives the real HUD's health, ammo, round and points parts subjects that have data.
 func _feed_the_parts() -> HudSubject:
 	var subject := HudSubject.new()
 	add_child(auto_free(subject))
@@ -72,6 +72,13 @@ func _feed_the_parts() -> HudSubject:
 	subject.revived.emit()
 	_player.collect(&"coin", 12)
 	_player.collect(&"gem", 3)
+	var rounds := RoundsSubject.new()
+	add_child(auto_free(rounds))
+	for widget in _hud.widgets():
+		if widget is HudRound or widget is HudPoints:
+			widget.set(&"manager", rounds)
+	rounds.set_round(3)
+	rounds.set_points(250)
 	return subject
 
 
@@ -121,7 +128,7 @@ func test_every_part_is_on_screen_and_clear_of_the_others_at_phone_and_desktop_s
 		await get_tree().process_frame
 		var view := _hud.get_viewport().get_visible_rect()
 		var parts := _visible_parts()
-		assert_int(parts.size()).is_equal(5)
+		assert_int(parts.size()).is_equal(7)
 		for first in parts.size():
 			assert_bool(view.encloses(_canvas_rect(parts[first]))).is_true()
 			for second in range(first + 1, parts.size()):
@@ -232,7 +239,7 @@ func test_no_part_is_under_a_touch_button_or_the_resting_stick_on_a_phone() -> v
 			)
 		var ring := touch.stick_radius
 		blocked.append(Rect2(touch.stick_home() - Vector2.ONE * ring, Vector2.ONE * ring * 2.0))
-		assert_int(_visible_parts().size()).is_equal(5)
+		assert_int(_visible_parts().size()).is_equal(7)
 		for part in _visible_parts():
 			for rect in blocked:
 				assert_bool(_canvas_rect(part).intersects(rect)).is_false()

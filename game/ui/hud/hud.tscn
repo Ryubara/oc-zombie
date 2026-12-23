@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" path="res://ui/hud/hud_weapon_slots.tscn" id="8_weapon_slots"]
 [ext_resource type="PackedScene" path="res://ui/hud/hud_hotbar.tscn" id="9_hotbar"]
 [ext_resource type="PackedScene" path="res://ui/hud/hud_use.tscn" id="10_use"]
+[ext_resource type="PackedScene" path="res://ui/hud/hud_round.tscn" id="11_round"]
+[ext_resource type="PackedScene" path="res://ui/hud/hud_points.tscn" id="12_points"]
 
 [node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("root", "safe_area", "minimap_slot")]
 script = ExtResource("1_hud")
@@ -59,14 +61,25 @@ theme_override_constants/separation = 12
 [node name="ItemCounter" parent="Root/SafeArea/TopLeft" instance=ExtResource("4_counter")]
 layout_mode = 2
 
+[node name="HudPoints" parent="Root/SafeArea/TopLeft" instance=ExtResource("12_points")]
+layout_mode = 2
+
 [node name="TopCenter" type="VBoxContainer" parent="Root/SafeArea"]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
+; While the touch controls show, the pause button (MenuLayer) sits at the top middle and the
+; lean buttons reach in from its right, so the column starts below the pause button and stands
+; left of the lean buttons' edge; both offsets grow with the HUD's scale, the buttons' do not.
+offset_left = -32.0
+offset_top = 96.0
 grow_horizontal = 2
 mouse_filter = 2
 theme_override_constants/separation = 12
+
+[node name="HudRound" parent="Root/SafeArea/TopCenter" instance=ExtResource("11_round")]
+layout_mode = 2
 
 [node name="TopRight" type="VBoxContainer" parent="Root/SafeArea"]
 layout_mode = 1

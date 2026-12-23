@@ -1,8 +1,9 @@
 # The HUD's parts: regions that hold widgets, a widget base that binds to the player's signals, the
 # coin counter and the crosshair in them, health and ammo parts that show only while their data
 # exists (and survive a death, a revive and a model swap), and one theme resource. Health and ammo
-# are fed by a stand-in (`HudSubject`): the real player has neither yet. Where the parts sit, on a
-# phone and with the touch controls, is `test_hud_layout.gd`.
+# are fed by a stand-in (`HudSubject`): the real player has neither yet. The round and points parts
+# are `test_hud_rounds.gd` (split out for gdlint's 20-public-methods limit, the kit's pattern).
+# Where the parts sit, on a phone and with the touch controls, is `test_hud_layout.gd`.
 extends GdUnitTestSuite
 
 const HEALTH := "res://ui/hud/hud_health.tscn"
@@ -50,6 +51,8 @@ func test_the_hud_scene_has_its_regions_and_widgets() -> void:
 		assert_object(_region(region_name)).is_not_null()
 	assert_object(_hud.root.get_node("Center/Crosshair")).is_instanceof(Crosshair)
 	assert_object(_region(&"TopLeft").get_node("ItemCounter")).is_instanceof(ItemCounter)
+	assert_object(_region(&"TopLeft").get_node("HudPoints")).is_instanceof(HudPoints)
+	assert_object(_region(&"TopCenter").get_node("HudRound")).is_instanceof(HudRound)
 	assert_object(_region(&"BottomLeft").get_node("HudHealth")).is_instanceof(HudStat)
 	assert_object(_region(&"BottomRight").get_node("HudAmmo")).is_instanceof(HudStat)
 	assert_object(_region(&"BottomRight").get_node("HudWeaponSlots")).is_instanceof(HudWeaponSlots)
@@ -60,7 +63,7 @@ func test_the_hud_scene_has_its_regions_and_widgets() -> void:
 
 
 func test_every_hud_control_ignores_the_mouse() -> void:
-	assert_int(_hud.widgets().size()).is_equal(7)
+	assert_int(_hud.widgets().size()).is_equal(9)
 	for node in _hud.root.find_children("*", "Control", true, false):
 		assert_int((node as Control).mouse_filter).is_equal(Control.MOUSE_FILTER_IGNORE)
 

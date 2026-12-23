@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/hud_points.gd" id="1_points"]
+
+[node name="HudPoints" type="PanelContainer" node_paths=PackedStringArray("title_label", "value_label")]
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_type_variation = &"HudCard"
+script = ExtResource("1_points")
+touch_region = "TopCenter"
+title_label = NodePath("Column/Title")
+value_label = NodePath("Column/Value")
+
+[node name="Column" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Column"]
+layout_mode = 2
+theme_type_variation = &"HudCaption"
+text = "Points"
+
+[node name="Value" type="Label" parent="Column"]
+layout_mode = 2
+theme_type_variation = &"HudNumber"
+text = "0"
