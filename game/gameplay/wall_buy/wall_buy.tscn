@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://gameplay/wall_buy/wall_buy.gd" id="1_buy"]
+[ext_resource type="Script" path="res://addons/gds_game/interact/interactable.gd" id="2_interactable"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_board"]
+size = Vector3(1.2, 0.8, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_board"]
+resource_local_to_scene = true
+albedo_color = Color(0.55, 0.38, 0.22, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_use"]
+radius = 0.5
+
+[node name="WallBuy" type="Node3D"]
+script = ExtResource("1_buy")
+
+[node name="Board" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_board")
+material_override = SubResource("StandardMaterial3D_board")
+
+[node name="Sign" type="Label3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+pixel_size = 0.004
+modulate = Color(1, 1, 1, 0.95)
+outline_modulate = Color(0.1, 0.1, 0.12, 1)
+text = "Weapon"
+font_size = 64
+outline_size = 24
+
+[node name="Interactable" type="Area3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_interactable")
+prompt = "Buy"
+
+[node name="UseShape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("SphereShape3D_use")
