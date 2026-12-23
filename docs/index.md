@@ -2,6 +2,8 @@
 
 A round-based zombie survival shooter for the browser and phone, made with Godot.
 
+[Play OC Zombie](https://ryubara.github.io/oc-zombie/play/) — in the browser, a phone included.
+
 | Section | What it covers |
 | --- | --- |
 | [Design](design/index.md) | What the game is: the pillars, the loop, the maps and their systems. |
