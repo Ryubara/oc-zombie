@@ -1,0 +1,115 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://gameplay/audio/run_audio.gd" id="1_run_audio"]
+[ext_resource type="AudioStream" path="res://assets/audio/rounds/round_sting_1.ogg" id="sting"]
+[ext_resource type="AudioStream" path="res://assets/audio/zombie/zombie_hurt_1.ogg" id="hurt1"]
+[ext_resource type="AudioStream" path="res://assets/audio/zombie/zombie_hurt_2.ogg" id="hurt2"]
+[ext_resource type="AudioStream" path="res://assets/audio/zombie/zombie_death_1.ogg" id="death1"]
+[ext_resource type="AudioStream" path="res://assets/audio/zombie/zombie_death_2.ogg" id="death2"]
+[ext_resource type="AudioStream" path="res://assets/audio/player/player_hurt_1.ogg" id="phurt1"]
+[ext_resource type="AudioStream" path="res://assets/audio/player/player_hurt_2.ogg" id="phurt2"]
+[ext_resource type="AudioStream" path="res://assets/audio/economy/wallbuy_purchase_1.ogg" id="buy1"]
+[ext_resource type="AudioStream" path="res://assets/audio/economy/wallbuy_purchase_2.ogg" id="buy2"]
+[ext_resource type="AudioStream" path="res://assets/audio/barrier/barrier_repair_1.ogg" id="repair1"]
+[ext_resource type="AudioStream" path="res://assets/audio/barrier/barrier_repair_2.ogg" id="repair2"]
+[ext_resource type="AudioStream" path="res://assets/audio/zombie/zombie_chew_1.ogg" id="chew1"]
+[ext_resource type="AudioStream" path="res://assets/audio/zombie/zombie_chew_2.ogg" id="chew2"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hurt"]
+streams_count = 2
+stream_0/stream = ExtResource("hurt1")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("hurt2")
+stream_1/weight = 1.0
+random_pitch = 1.04
+random_volume_offset_db = 1.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_death"]
+streams_count = 2
+stream_0/stream = ExtResource("death1")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("death2")
+stream_1/weight = 1.0
+random_pitch = 1.04
+random_volume_offset_db = 1.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_phurt"]
+streams_count = 2
+stream_0/stream = ExtResource("phurt1")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("phurt2")
+stream_1/weight = 1.0
+random_pitch = 1.04
+random_volume_offset_db = 1.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_buy"]
+streams_count = 2
+stream_0/stream = ExtResource("buy1")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("buy2")
+stream_1/weight = 1.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_repair"]
+streams_count = 2
+stream_0/stream = ExtResource("repair1")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("repair2")
+stream_1/weight = 1.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_chew"]
+streams_count = 2
+stream_0/stream = ExtResource("chew1")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("chew2")
+stream_1/weight = 1.0
+random_pitch = 1.04
+random_volume_offset_db = 1.0
+
+[node name="RunAudio" type="Node"]
+script = ExtResource("1_run_audio")
+
+[node name="Sting" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+bus = &"SFX"
+volume_db = -18.0
+stream = ExtResource("sting")
+
+[node name="ZombieHurt" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+bus = &"SFX"
+volume_db = -16.0
+max_polyphony = 2
+stream = SubResource("AudioStreamRandomizer_hurt")
+
+[node name="ZombieDeath" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+bus = &"SFX"
+volume_db = -16.0
+max_polyphony = 2
+stream = SubResource("AudioStreamRandomizer_death")
+
+[node name="PlayerHurt" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+bus = &"SFX"
+volume_db = -14.0
+max_polyphony = 2
+stream = SubResource("AudioStreamRandomizer_phurt")
+
+[node name="WallbuyPurchase" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+bus = &"SFX"
+volume_db = -14.0
+stream = SubResource("AudioStreamRandomizer_buy")
+
+[node name="BarrierRepair" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+bus = &"SFX"
+volume_db = -14.0
+stream = SubResource("AudioStreamRandomizer_repair")
+
+[node name="ZombieChew" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+bus = &"SFX"
+volume_db = -14.0
+max_polyphony = 2
+stream = SubResource("AudioStreamRandomizer_chew")

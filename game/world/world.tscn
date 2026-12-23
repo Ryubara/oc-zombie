@@ -18,6 +18,7 @@
 [ext_resource type="Script" path="res://gameplay/rounds/zombie_spawner.gd" id="zombie_spawner"]
 [ext_resource type="Script" path="res://gameplay/rounds/zombie_driver.gd" id="zombie_driver"]
 [ext_resource type="Script" path="res://gameplay/rounds/round_manager.gd" id="round_manager"]
+[ext_resource type="PackedScene" path="res://gameplay/audio/run_audio.tscn" id="run_audio"]
 [ext_resource type="Script" path="res://world/arena_navigation.gd" id="arena_navigation"]
 
 [node name="World" type="Node"]
@@ -64,6 +65,8 @@ respawn_delay = -1.0
 enabled = false
 wake_range = 0.0
 on_server = true
+
+[node name="RunAudio" parent="." instance=ExtResource("run_audio")]
 
 [node name="ZombieDriver" type="Node" parent="."]
 script = ExtResource("zombie_driver")
