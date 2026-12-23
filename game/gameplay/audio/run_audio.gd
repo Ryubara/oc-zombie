@@ -17,10 +17,12 @@ extends Node
 ##
 ## The three later-event sounds — a wall-buy or door purchase, a barrier repair, a zombie chewing
 ## a barrier — have their players here (`WallbuyPurchase`, `BarrierRepair`, `ZombieChew`) and the
-## methods below, and wait on the features that fire them (the wall-buys, the barriers and the
-## chew task): that feature calls `play_purchase(at)`, `play_repair(at)` or `play_chew(at)` after
-## its event succeeds. The fire sounds are the template's own (`weapon.tscn`'s `ShotSound`); this
-## set joins them, it does not replace them.
+## methods below; the economy features fire them: a wall-buy or paid-door purchase confirm calls
+## `play_purchase(at)`, the barrier's board-up calls `play_repair(at)`, the chew task's gnaw calls
+## `play_chew(at)`, each after its event succeeds. The features find the listener in the group
+## below (the way the economy finds the manager), and the listener stays dark outside the run
+## scene however it is called. The fire sounds are the template's own (`weapon.tscn`'s
+## `ShotSound`); this set joins them, it does not replace them.
 ##
 ## Its node sits BEFORE the `ZombieDriver` in `world.tscn` on purpose: the deferred adoptions run
 ## in `_ready` order, so this listener connects `round_started` before the driver kicks off the
@@ -30,6 +32,9 @@ extends Node
 const MANAGER_GROUP := &"rounds"
 ## The group the `ZombieSpawner` joins in its `_ready`.
 const SPAWNER_GROUP := &"zombie_spawner"
+## The group the listener joins in its `_ready`: the economy features (the wall-buys, the paid
+## door, the barrier and the chew task) find it here and call its `play_*` at the spot's place.
+const LISTENER_GROUP := &"run_audio"
 
 var _manager: RoundManager
 var _spawner: AiSpawner
@@ -45,6 +50,7 @@ var _player: Player
 
 
 func _ready() -> void:
+	add_to_group(LISTENER_GROUP)
 	# Deferred: a sibling the scene adds after this one joins its group a beat later.
 	_adopt.call_deferred()
 
@@ -121,6 +127,10 @@ func play_chew(at: Vector3) -> void:
 	_play_at(_chew, at)
 
 
-static func _play_at(player: AudioStreamPlayer3D, at: Vector3) -> void:
+func _play_at(player: AudioStreamPlayer3D, at: Vector3) -> void:
+	# The gate the whole listener keeps, adoption or feature call alike: it acts only in the scene
+	# the tree runs as its current scene, so a test copy of the world stays silent.
+	if not ZombieDriver.is_run_scene(self):
+		return
 	player.global_position = at
 	player.play()

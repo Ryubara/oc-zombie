@@ -5,7 +5,9 @@
 # groan and the rattle on a zombie's hit and death, the grunt on the player's damage — and only
 # in the run scene (a test copy of the world stays silent, the `ZombieDriver.is_run_scene` gate).
 # The three later-event sounds (a purchase, a repair, a chew) have their players and methods
-# here, waiting on the features that fire them.
+# here, and the economy features fire them: the wall-buy and the paid door, the barrier's
+# board-up and the chew task's bite — each case fires one at the run's own spot and pins the
+# sound's place, and a world that is not the run stays silent however it is fired.
 extends GdUnitTestSuite
 
 ## The set's folders and the clips each holds (the staging manifest's inventory).
@@ -67,6 +69,10 @@ func _manager() -> RoundManager:
 
 func _spawner() -> AiSpawner:
 	return _scene.get_node("World/ZombieSpawner") as AiSpawner
+
+
+func _player() -> Player:
+	return _scene.get_node("PlayerRig/Player") as Player
 
 
 func test_the_v1_set_is_in_the_game_one_shot_with_a_licence_entry_and_no_raw_cache() -> void:
@@ -187,6 +193,72 @@ func test_the_later_event_sounds_play_at_their_spot() -> void:
 		var player := _run_audio.get_node(player_name) as AudioStreamPlayer3D
 		assert_bool(player.playing).is_true()
 		assert_vector(player.global_position).is_equal_approx(spots[player_name], Vector3.ONE * 0.5)
+
+
+func test_a_wall_buy_purchase_plays_the_purchase_at_the_spot() -> void:
+	await _stand_up_the_run()
+	var spot := _scene.get_node("World/Level/WallBuys/CarbineSpot") as WallBuy
+	_manager().add_points(1000)
+	(spot.get_node("Interactable") as Interactable).interact(_player())
+	await InputSim.ticks(get_tree(), 2)
+	var buy := _run_audio.get_node("WallbuyPurchase") as AudioStreamPlayer3D
+	assert_bool(buy.playing).is_true()
+	assert_vector(buy.global_position).is_equal_approx(spot.global_position, Vector3.ONE * 0.5)
+
+
+func test_the_paid_door_plays_the_purchase_at_the_door() -> void:
+	await _stand_up_the_run()
+	var door := _scene.get_node("World/Level/Doors/BackDoor") as Door
+	var paid := door.get_node("PaidDoor") as PaidDoor
+	_manager().add_points(1000)
+	(door.get_node("Interactable") as Interactable).interact(_player())
+	await InputSim.ticks(get_tree(), 2)
+	var buy := _run_audio.get_node("WallbuyPurchase") as AudioStreamPlayer3D
+	assert_bool(buy.playing).is_true()
+	assert_vector(buy.global_position).is_equal_approx(paid.global_position, Vector3.ONE * 0.5)
+
+
+func test_a_barrier_board_up_plays_the_repair_at_the_barrier() -> void:
+	await _stand_up_the_run()
+	var barrier := _scene.get_node("World/Level/Room/Barrier") as Barrier
+	# Hurt the front plank from a source that is not the player (the player's own shot would be
+	# healed back), so the board-up has something to board.
+	Health.of(barrier.front_plank()).apply(HitRecord.blow(40.0))
+	(barrier.get_node("Interactable") as Interactable).interact(_player())
+	await InputSim.ticks(get_tree(), 2)
+	var repair := _run_audio.get_node("BarrierRepair") as AudioStreamPlayer3D
+	assert_bool(repair.playing).is_true()
+	assert_vector(repair.global_position).is_equal_approx(
+		barrier.global_position, Vector3.ONE * 0.5
+	)
+
+
+func test_the_chews_bite_plays_the_chew_at_the_barrier() -> void:
+	await _stand_up_the_run()
+	var barrier := _scene.get_node("World/Level/Room/Barrier") as Barrier
+	# The stand-in for the zombie (the chew suite's pattern): the task reads its place and
+	# nothing else.
+	var mouth := Node3D.new()
+	_scene.add_child(mouth)
+	mouth.global_position = barrier.global_position + Vector3(1.5, 0.0, 0.0)
+	var task := AiChewBarrier.new()
+	task.target = barrier
+	task.character = mouth
+	assert_int(task.update(0.25)).is_equal(AiTask.Status.RUNNING)
+	await InputSim.ticks(get_tree(), 2)
+	var chew := _run_audio.get_node("ZombieChew") as AudioStreamPlayer3D
+	assert_bool(chew.playing).is_true()
+	assert_vector(chew.global_position).is_equal_approx(barrier.global_position, Vector3.ONE * 0.5)
+
+
+func test_an_economy_event_in_a_world_that_is_not_the_run_stays_silent() -> void:
+	# The listener keeps its gate however the event is fired: this test never stood the run up as
+	# the current scene, so a purchase made by hand at the world's spot plays nothing.
+	var spot := _scene.get_node("World/Level/WallBuys/CarbineSpot") as WallBuy
+	_manager().add_points(1000)
+	(spot.get_node("Interactable") as Interactable).interact(_player())
+	await InputSim.ticks(get_tree(), 2)
+	assert_bool((_run_audio.get_node("WallbuyPurchase") as AudioStreamPlayer3D).playing).is_false()
 
 
 func test_every_clip_of_the_set_is_named_by_the_listener_scene() -> void:

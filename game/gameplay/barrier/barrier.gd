@@ -6,7 +6,8 @@ extends StaticBody3D
 ## the last plank goes the window is open (`opened`). A character boards it up again at the
 ## `Interactable` ("Board up"): the most recently broken plank comes back at its place, or the
 ## most damaged one is healed whole, and the repair pays the run's points — capped per window,
-## the cap rising with the round.
+## the cap rising with the round — and says the repair's sound at the barrier (the run's audio
+## listener).
 ##
 ## The planks are the scene's `StaticBody3D` children with a `Health` child, in order, the first
 ## the one chewed next (bottom plank first). A player's own shot does not harm a plank (it is
@@ -216,6 +217,7 @@ func _on_board_up(_by: Node3D) -> void:
 		manager.add_points(repair_reward)
 	_update_repair_usable()
 	_report()
+	_sound_the_repair()
 
 
 # Makes the broken plank at the graveyard entry come back, at its place in the stack: the order
@@ -377,3 +379,14 @@ func _manager() -> RoundManager:
 	if not is_inside_tree():
 		return null
 	return get_tree().get_first_node_in_group(&"rounds") as RoundManager
+
+
+# The repair's sound at the barrier: the run's listener, found by its group the way the economy
+# above is. One burst per board-up that boards; null in a test arena, and the listener stays
+# silent outside the run scene, so the sound rides the run alone.
+func _sound_the_repair() -> void:
+	if not is_inside_tree():
+		return
+	var audio := get_tree().get_first_node_in_group(RunAudio.LISTENER_GROUP) as RunAudio
+	if audio != null:
+		audio.play_repair(global_position)
