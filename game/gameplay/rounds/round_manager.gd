@@ -16,8 +16,8 @@ extends Node
 ## are alive, and a due that goes unspawned is spent with the tick.
 ##
 ## Points earn by the design's table (a hit; a kill by where it landed) and spend through
-## `can_afford` and `spend_points`. Save/load is a later PR: the PERSISTENCE HOOK below is
-## where it plugs in.
+## `can_afford` and `spend_points` (a spend the run cannot pay says `spend_rejected`).
+## Save/load is a later PR: the PERSISTENCE HOOK below is where it plugs in.
 
 ## The round number changed (the HUD's number updates here).
 signal round_changed(round: int)
@@ -28,6 +28,9 @@ signal round_started(round: int)
 signal round_ended(round: int)
 ## The points total changed (the HUD's counter updates here).
 signal points_changed(points: int)
+## A spend the run cannot pay was asked for (`cost`): the points stayed, and the refusal's
+## feedback (a buy prompt's flash) shows here. `spend_points` says it; nothing else does.
+signal spend_rejected(cost: int)
 
 ## Where a lethal hit landed, and what it pays (`KILL_REWARDS` in this enum's order).
 enum KillKind { TORSO, LIMB, HEAD, MELEE }
@@ -231,10 +234,12 @@ func can_afford(amount: int) -> bool:
 	return amount >= 0 and points >= amount
 
 
-## Spends `amount` points: true and the points gone when the run can pay; false and nothing
-## changed when it cannot. Spending nothing succeeds and changes nothing.
+## Spends `amount` points: true and the points gone when the run can pay; false, nothing
+## changed and `spend_rejected` said when it cannot. Spending nothing succeeds and changes
+## nothing.
 func spend_points(amount: int) -> bool:
 	if not can_afford(amount):
+		spend_rejected.emit(amount)
 		return false
 	if amount > 0:
 		points -= amount
