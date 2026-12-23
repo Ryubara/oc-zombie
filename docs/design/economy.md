@@ -32,7 +32,7 @@ dying do not pay (no farming a corpse). The exact per-hit split and the barrier 
 Ammo costs half what the gun cost off the wall, so a player who buys a gun is steered to also buy its ammo. Doors are
 one-time per opening. *(Costs are proposals within the classic ranges; confirm the roster below.)*
 
-## The v1 gun roster (proposed)
+## The v1 gun roster
 
 Two wall-buys and the starting pistol keep v1 tight; the prices sit in the classic ranges. The names are **original** —
 invented designators that fit [Cinderfield](cinderfield.md)'s theme, not any game's roster and not real-world arms:
@@ -44,8 +44,9 @@ invented designators that fit [Cinderfield](cinderfield.md)'s theme, not any gam
 | "Sweeper SMG" | wall-buy, back rooms | ~1,500 | automatic, close range |
 
 The template's `weapon/` already ships a pistol and an automatic rifle as `WeaponDef`s, so the roster is mostly new
-`WeaponDef` resources (numbers, magazine, sounds) at proposed prices, plus the wall-buy sites and prompts. Ammo refills
-reuse the weapon's reserve. *(Names and prices are placeholders — rename freely; they are tuning resources, not lore.)*
+`WeaponDef` resources (numbers, magazine, sounds) at the prices above, plus the wall-buy sites and prompts. Ammo
+refills reuse the weapon's reserve. *(Noah confirmed this three-gun roster for v1, 2026-12-23; names and prices stay
+tuning resources, not lore.)*
 
 ## Out of v1
 

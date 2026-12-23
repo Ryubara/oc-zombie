@@ -21,6 +21,9 @@ The body is the prototype-mannequin **male** (the template's enemy body) retextu
 tattered WWII-era silhouette — per the [Cinderfield](cinderfield.md) theme. Original Blender zombie models via the
 kit's pipeline come later; the retextured mannequin is the v1 look so the loop is playable fast.
 
+v1 has **one zombie type** (Noah's call, 2026-12-23): the walker above, whose speed and health scale with the round.
+Dog rounds and other special zombies are later additions, like the mystery box and the perks.
+
 ## Behaviour
 
 A zombie notices the player (its senses), paths to them across the compound (the AI navigation), and swings when in

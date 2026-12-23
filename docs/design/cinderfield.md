@@ -3,7 +3,8 @@
 Cinderfield is the one map of v1: a small ruined compound on the edge of a burnt-out village, studied for its feel
 from classic round-based zombies (a boarded-up building, a night setting, a bell tower on the horizon) but built as an
 original layout with original, GDStudio-made assets. It is the whole of the first game — one map, played until the run
-ends.
+ends. It is built after the bare core loop is playable on the template's prototype level (Noah's call, 2026-12-23),
+not before: the loop is developed and captured on that level first.
 
 ## Theme and mood
 

@@ -42,12 +42,14 @@ In v1 the game is the core loop and nothing else:
 | Game over | Down means the run ends: the game-over screen and restart | (below) |
 
 Deliberately **out of v1** (later, if the loop is fun): the mystery box, power-up drops (Max Ammo, Insta-Kill, Double
-Points, Nuke, Carpenter), perk machines, the weapon-upgrade machine, multiplayer, and more than one map.
+Points, Nuke, Carpenter), perk machines, the weapon-upgrade machine, multiplayer, more than one map, and dog rounds or
+other special zombies — v1 has the one walker type ([Zombies](zombies.md)).
 
 ## Game over and restart
 
-Solo: one down ends the run. A game-over screen shows the round reached and the points earned, and offers a restart
-that rebuilds the run from round one. The screen is a menu the router hosts, sized for the phone and reachable by tap.
+Solo: one down ends the run. A game-over screen shows the round reached and the points earned, offers a restart that
+rebuilds the run from round one, and shows the run's best — the highest round and points reached — saved on the
+device (Noah's call, 2026-12-23). The screen is a menu the router hosts, sized for the phone and reachable by tap.
 
 ## What the template gave us
 
@@ -57,8 +59,9 @@ the pooled effect emitter, the audio buses and first sounds ([Sound](sound.md)),
 settings](menus.md)), the touch-controls layer, the minimap ([The minimap](minimap.md)), the bag and weapons
 ([Inventory](inventory.md)), and the web export. The round manager, the points economy, the barrier chew-and-repair,
 the zombie spawn cadence and the game-over screen are built fresh on top. The template's own prototype level
-([Prototype level](prototype-level.md), with its [map sections](map-sections.md)) is replaced by
-[Cinderfield](cinderfield.md).
+([Prototype level](prototype-level.md), with its [map sections](map-sections.md)) is where the bare core loop lands
+first, so it is playable and captured on a phone before the map is built; [Cinderfield](cinderfield.md) replaces it
+once the loop is (Noah's call, 2026-12-23).
 
 ## The camera
 
