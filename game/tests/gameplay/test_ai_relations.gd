@@ -139,7 +139,7 @@ func test_a_client_rebuilds_the_table_from_the_bytes() -> void:
 	assert_int(sent[0].size()).is_equal(3)
 	client.apply(sent[0])
 	assert_float(client.attitude(&"ally", &"player")).is_equal(-45.0)
-	assert_int(server.encode_all().size()).is_equal(1 + 16)
+	assert_int(server.encode_all().size()).is_equal(1 + 25)
 
 
 # The inspector contract of every part (the kit's `third-person/ai-relations.md#relations` lists

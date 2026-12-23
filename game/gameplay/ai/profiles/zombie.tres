@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AiProfile" format=3]
+
+[ext_resource type="Script" path="res://gameplay/ai/ai_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+display_name = "Zombie"
+walk_speed = 1.4
+run_speed = 3.6
+sight_range = 80.0
+lose_sight_range = 90.0
+half_angle = 180.0
+courage = 1.0
+flee_below_health = 0.0
+aggression = 1.0
+faction = &"zombie"

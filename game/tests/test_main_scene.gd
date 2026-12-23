@@ -68,6 +68,9 @@ func test_the_wires_between_the_instances_reach_across_them() -> void:
 	assert_object(hud.player).is_same(player)
 	assert_object(hud.touch_controls).is_same(scene.get_node("PlayerRig/TouchControls"))
 	for widget in hud.widgets():
+		# The round and points parts bind to the run's RoundManager (group `rounds`), not the player.
+		if widget is HudRound or widget is HudPoints:
+			continue
 		assert_object(widget.bound_to()).is_same(player)
 	var touch: TouchControls = scene.get_node("PlayerRig/TouchControls")
 	var host: ScreenHost = scene.get_node("Screens")

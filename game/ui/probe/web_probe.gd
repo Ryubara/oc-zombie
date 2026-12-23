@@ -1,10 +1,10 @@
 class_name WebProbe
 extends Node
 ## For browser tests of the web build: when the page is opened with `?probe`, a few times a
-## second this writes the player's state, the camera's angles and the touch layer's places to
-## `window.gdprobe`, so a script that drives the page (the canvas is one picture, with nothing
-## to read) can tell what happened. It does nothing off the web or without `?probe`, so a
-## player's page pays for no bridge calls.
+## second this writes the player's state, the round and points, the camera's angles and the
+## touch layer's places to `window.gdprobe`, so a script that drives the page (the canvas is
+## one picture, with nothing to read) can tell what happened. It does nothing off the web or
+## without `?probe`, so a player's page pays for no bridge calls.
 ##
 ## No scene holds a probe: the player rig calls `attach()` when it starts, and the probe is made
 ## only on a page opened with `?probe`.
@@ -83,6 +83,15 @@ func _process(delta: float) -> void:
 	_object.aiming = player.aiming
 	_object.aim_amount = player.aim_amount
 	_object.fire_held = Input.is_action_pressed(&"fire")
+	# The round and points, read from the manager in the `rounds` group; null while the scene
+	# holds none (the manager lands at integration).
+	var rounds: Node = get_tree().get_first_node_in_group(&"rounds")
+	if rounds != null:
+		_object.round = rounds.get(&"round")
+		_object.points = rounds.get(&"points")
+	else:
+		_object.round = null
+		_object.points = null
 	UiProbeFields.write(_object, get_viewport())
 	var pause_button := get_node_or_null("../MenuLayer/PauseButton") as Control
 	if pause_button != null:

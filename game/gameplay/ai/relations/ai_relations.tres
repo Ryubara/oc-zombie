@@ -13,7 +13,8 @@ attitudes = Dictionary[StringName, int]({
 &"ally": 80,
 &"civilian": 20,
 &"enemy": -100,
-&"player": 100
+&"player": 100,
+&"zombie": -100
 })
 
 [sub_resource type="Resource" id="Resource_enemy"]
@@ -24,7 +25,8 @@ attitudes = Dictionary[StringName, int]({
 &"ally": -100,
 &"civilian": -30,
 &"enemy": 100,
-&"player": -100
+&"player": -100,
+&"zombie": -100
 })
 
 [sub_resource type="Resource" id="Resource_ally"]
@@ -35,7 +37,8 @@ attitudes = Dictionary[StringName, int]({
 &"ally": 100,
 &"civilian": 30,
 &"enemy": -100,
-&"player": 80
+&"player": 80,
+&"zombie": -100
 })
 
 [sub_resource type="Resource" id="Resource_civilian"]
@@ -46,7 +49,19 @@ attitudes = Dictionary[StringName, int]({
 &"ally": 30,
 &"civilian": 60,
 &"enemy": -50,
-&"player": 20
+&"player": 20,
+&"zombie": -100
+})
+
+[sub_resource type="Resource" id="Resource_zombie"]
+script = ExtResource("2_faction")
+id = &"zombie"
+color = Color(0.5, 0.62, 0.35, 1)
+attitudes = Dictionary[StringName, int]({
+&"ally": -100,
+&"civilian": -50,
+&"player": -100,
+&"zombie": 100
 })
 
 [sub_resource type="Resource" id="Resource_attack"]
@@ -71,5 +86,5 @@ delta = -10
 
 [resource]
 script = ExtResource("1_relations")
-factions = Array[ExtResource("2_faction")]([SubResource("Resource_player"), SubResource("Resource_enemy"), SubResource("Resource_ally"), SubResource("Resource_civilian")])
+factions = Array[ExtResource("2_faction")]([SubResource("Resource_player"), SubResource("Resource_enemy"), SubResource("Resource_ally"), SubResource("Resource_civilian"), SubResource("Resource_zombie")])
 events = Array[ExtResource("3_event")]([SubResource("Resource_attack"), SubResource("Resource_kill"), SubResource("Resource_help"), SubResource("Resource_trespass")])
