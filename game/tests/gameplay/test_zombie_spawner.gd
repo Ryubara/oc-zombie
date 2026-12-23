@@ -119,11 +119,10 @@ func test_the_zombie_fights_with_its_fists() -> void:
 func test_the_world_spawner_is_placed_for_the_rounds() -> void:
 	_world = (load(WORLD) as PackedScene).instantiate()
 	add_child(_world)
-	# Not about the run: the world's RoundManager leaves the driver's group, so nothing adopts,
-	# starts a round or turns the horde on (the kit's pattern for an active system —
-	# `test_ai_section.gd` opts the AI population out the same way). The placement below is what
-	# this test pins; the rounds' own behaviour is pinned by `test_zombie_driver.gd`.
-	_world.get_node("RoundManager").remove_from_group(&"rounds")
+	# The world's rounds stay out of this test on their own: the driver acts only in the tree's
+	# current scene (the game's change_scene puts the run there), and a test's copy of the world
+	# never is — so the spawner sits as the scene places it. The rounds' own behaviour is pinned
+	# by `test_zombie_driver.gd`, which stands its copy up as the run.
 	await _ticks(2)
 	var spawner := _world.get_node("ZombieSpawner") as AiSpawner
 	assert_object(spawner).is_not_null()

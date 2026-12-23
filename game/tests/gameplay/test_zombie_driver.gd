@@ -17,6 +17,7 @@ var _arena: BehaviourArena
 var _director: AiDirector
 var _spawner: AiSpawner
 var _driver: ZombieDriver
+var _previous_scene: Node
 
 
 ## A RoundManager with the schedule scripted: `advance` says a zombie is due at once after each
@@ -82,9 +83,14 @@ func before_test() -> void:
 	_arena.add_child(_spawner)
 	_driver = ZombieDriver.new()
 	_arena.add_child(_driver)
+	# The driver acts only in the tree's current scene (the game's change_scene puts the run
+	# there); this suite stands its own copy of the world up as the run, and gives it back after.
+	_previous_scene = get_tree().current_scene
+	get_tree().current_scene = self  # the driver's top of the tree: the arena hangs off the suite
 
 
 func after_test() -> void:
+	get_tree().current_scene = _previous_scene
 	AudioDrain.stop_all(_arena)
 	for spawner: AiSpawner in _arena.find_children("*", "AiSpawner", false, false):
 		spawner.pool().clear()

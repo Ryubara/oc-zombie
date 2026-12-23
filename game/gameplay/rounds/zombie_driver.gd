@@ -74,7 +74,32 @@ func _physics_process(delta: float) -> void:
 ## stand-in a test plays) and the spawner. Either missing, the driver waits and looks again. A
 ## manager found sitting at round 0 gets the run's first round started here — nobody else does;
 ## one already past round 0 (a mid-run adoption) keeps its own round.
+## The run's scene check, shared with the arena's navmesh (`world/arena_navigation.gd`): the node
+## acts only in the scene the tree runs as its current scene. The game's menu `change_scene`s the
+## run there (`main.tscn`, or `online_main.tscn` for the online game) and both nodes are inside it;
+## a test that stands a copy of the world up beside the tree (a scene runner, a fixture, the
+## soak's in-process runs) never runs that copy as the current scene, and the run's furniture — the
+## rounds, the arena's cells — stays out of it. This is the kit's pattern for an active system a
+## test is not about (`test_ai_section.gd` opts the AI population out), expressed by the tree
+## instead of by an edit in every test that stands the world up — 375 suites and counting would
+## forget. The top of the tree is the root's child, not the root.
+static func is_run_scene(node: Node) -> bool:
+	var tree := node.get_tree()
+	if tree == null:
+		return false
+	var top: Node = node
+	while top.get_parent() != null and top.get_parent() != tree.root:
+		top = top.get_parent()
+	return top == tree.current_scene
+
+
+func _is_run_scene() -> bool:
+	return ZombieDriver.is_run_scene(self)
+
+
 func _adopt() -> void:
+	if not _is_run_scene():
+		return
 	if _manager == null:
 		var found := get_tree().get_nodes_in_group(MANAGER_GROUP)
 		_manager = found[0] as RoundManager if not found.is_empty() else null
