@@ -13,6 +13,11 @@
 [ext_resource type="Script" path="res://gameplay/ai/relations/ai_factions.gd" id="ai_factions"]
 [ext_resource type="Resource" path="res://gameplay/ai/relations/ai_relations.tres" id="ai_relations"]
 [ext_resource type="Script" path="res://gameplay/ai/senses/ai_noise.gd" id="ai_noise"]
+[ext_resource type="NavigationMesh" path="res://world/prototype/arena_navmesh.tres" id="arena_navmesh"]
+[ext_resource type="PackedScene" path="res://gameplay/ai/characters/zombie.tscn" id="zombie_scene"]
+[ext_resource type="Script" path="res://gameplay/rounds/zombie_spawner.gd" id="zombie_spawner"]
+[ext_resource type="Script" path="res://gameplay/rounds/zombie_driver.gd" id="zombie_driver"]
+[ext_resource type="Script" path="res://gameplay/rounds/round_manager.gd" id="round_manager"]
 
 [node name="World" type="Node"]
 
@@ -26,6 +31,9 @@ volume_db = -20.0
 bus = &"Ambient"
 
 [node name="Level" parent="." instance=ExtResource("1_level")]
+
+[node name="ArenaNavigation" type="NavigationRegion3D" parent="."]
+navigation_mesh = ExtResource("arena_navmesh")
 
 [node name="AISection" parent="." instance=ExtResource("6_ai_section")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -9)
@@ -41,6 +49,22 @@ animation_throttle = NodePath("AnimationThrottle")
 
 [node name="AnimationThrottle" type="Node" parent="AiDirector"]
 script = ExtResource("9_ai_throttle")
+
+[node name="RoundManager" type="Node" parent="."]
+script = ExtResource("round_manager")
+
+[node name="ZombieSpawner" type="Node3D" parent="." node_paths=PackedStringArray("markers")]
+script = ExtResource("zombie_spawner")
+scene = ExtResource("zombie_scene")
+count = 24
+markers = [NodePath("../Level/Spawns/WaveSouthEast"), NodePath("../Level/Spawns/WaveSouthWest")]
+respawn_delay = -1.0
+enabled = false
+wake_range = 0.0
+on_server = true
+
+[node name="ZombieDriver" type="Node" parent="."]
+script = ExtResource("zombie_driver")
 
 [node name="Effects" parent="." instance=ExtResource("5_effects")]
 warm_up_groups = Array[StringName]([&"player"])

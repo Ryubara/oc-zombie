@@ -1,0 +1,180 @@
+[gd_resource type="Resource" script_class="AiBehaviourSet" format=3]
+
+[ext_resource type="Script" path="res://gameplay/ai/tasks/stock/ai_guard.gd" id="1_guard"]
+[ext_resource type="Script" path="res://gameplay/ai/behaviour/ai_reaction_row.gd" id="2_row"]
+[ext_resource type="Script" path="res://gameplay/ai/tasks/stock/ai_attack.gd" id="3_attack"]
+[ext_resource type="Script" path="res://gameplay/ai/tasks/stock/ai_chase.gd" id="4_chase"]
+[ext_resource type="Script" path="res://gameplay/ai/tasks/stock/ai_search.gd" id="5_search"]
+[ext_resource type="Script" path="res://gameplay/ai/behaviour/ai_behaviour_set.gd" id="6_set"]
+[ext_resource type="Script" path="res://gameplay/ai/behaviour/ai_reaction_waiver.gd" id="7_waiver"]
+
+[sub_resource type="Resource" id="Resource_guard"]
+script = ExtResource("1_guard")
+id = &"guard"
+layer = 4
+channels = 5
+hard_timeout = 0.0
+ends_on_condition = true
+
+[sub_resource type="Resource" id="Resource_engage"]
+script = ExtResource("3_attack")
+answers_threat = true
+id = &"engage"
+layer = 1
+channels = 7
+hard_timeout = 0.0
+ends_on_condition = true
+
+[sub_resource type="Resource" id="Resource_chase"]
+script = ExtResource("4_chase")
+answers_threat = true
+id = &"chase"
+layer = 1
+channels = 5
+
+[sub_resource type="Resource" id="Resource_search"]
+script = ExtResource("5_search")
+id = &"search"
+layer = 1
+channels = 5
+
+[sub_resource type="Resource" id="Resource_row_noticed"]
+script = ExtResource("2_row")
+bands = 1
+task = SubResource("Resource_engage")
+enter = 4
+note = "A hostile in view: shamble after it and swing (the horde seeks the player; its senses span the whole circle)."
+
+[sub_resource type="Resource" id="Resource_row_hit"]
+script = ExtResource("2_row")
+event = &"hit"
+bands = 7
+task = SubResource("Resource_engage")
+enter = 4
+note = "A blow that landed: fight whoever gave it (a horde-mate's never lands; the senses deliver only Hostile, Unfriendly and Neutral)."
+
+[sub_resource type="Resource" id="Resource_row_lost_sight"]
+script = ExtResource("2_row")
+event = &"lost_sight"
+bands = 1
+task = SubResource("Resource_chase")
+enter = 4
+note = "The fight lost sight of its target: run after it."
+
+[sub_resource type="Resource" id="Resource_row_lost_trail"]
+script = ExtResource("2_row")
+event = &"lost_trail"
+bands = 1
+task = SubResource("Resource_search")
+enter = 3
+note = "The chase reached the place with nothing there: search around it; the guard resumes after."
+
+[sub_resource type="Resource" id="Resource_waiver_spawned"]
+script = ExtResource("7_waiver")
+event = &"spawned"
+bands = 31
+situations = 31
+reason = "The horde has no patrol route: the default guard holds the spawn place until the zombie sees the player."
+
+[sub_resource type="Resource" id="Resource_waiver_noticed_unfriendly"]
+script = ExtResource("7_waiver")
+bands = 2
+situations = 31
+reason = "An Unfriendly thing (a civilian) is noticed and left: the horde seeks the player, not the watchers."
+
+[sub_resource type="Resource" id="Resource_waiver_noticed_far_bands"]
+script = ExtResource("7_waiver")
+bands = 28
+situations = 31
+reason = "The senses notice only what they care about (care_up_to Unfriendly): a Neutral, Friendly or Allied thing is never noticed."
+
+[sub_resource type="Resource" id="Resource_waiver_suspicious"]
+script = ExtResource("7_waiver")
+event = &"suspicious"
+bands = 31
+situations = 31
+reason = "The horde is not suspicious of anything it does not see as hostile: it leaves what it does not fight."
+
+[sub_resource type="Resource" id="Resource_waiver_heard"]
+script = ExtResource("7_waiver")
+event = &"heard"
+bands = 31
+situations = 31
+reason = "The horde does not investigate noises (v1): it seeks the player in sight, and the round puts it where the player is."
+
+[sub_resource type="Resource" id="Resource_waiver_forgot"]
+script = ExtResource("7_waiver")
+event = &"forgot"
+bands = 31
+situations = 31
+reason = "A memory expired: the horde stands where it stands (the default guard holds the place) until it sees the player again."
+
+[sub_resource type="Resource" id="Resource_waiver_hurt"]
+script = ExtResource("7_waiver")
+event = &"hurt"
+bands = 31
+situations = 31
+reason = "The horde never turns Safe (courage 1, flee_below_health 0): nothing ever turns hurt."
+
+[sub_resource type="Resource" id="Resource_waiver_no_ammo"]
+script = ExtResource("7_waiver")
+event = &"no_ammo"
+bands = 31
+situations = 31
+reason = "Fists never run dry: the horde fights with its fists."
+
+[sub_resource type="Resource" id="Resource_waiver_link"]
+script = ExtResource("7_waiver")
+event = &"link"
+bands = 31
+situations = 31
+reason = "The navigator crosses links itself (auto_traverse_links on): the horde never stops at one."
+
+[sub_resource type="Resource" id="Resource_waiver_order_go"]
+script = ExtResource("7_waiver")
+event = &"order_go"
+bands = 31
+situations = 31
+reason = "The horde takes no orders: no script drives a zombie."
+
+[sub_resource type="Resource" id="Resource_waiver_order_hold"]
+script = ExtResource("7_waiver")
+event = &"order_hold"
+bands = 31
+situations = 31
+reason = "The horde takes no orders: no script drives a zombie."
+
+[sub_resource type="Resource" id="Resource_waiver_order_use"]
+script = ExtResource("7_waiver")
+event = &"order_use"
+bands = 31
+situations = 31
+reason = "The horde takes no orders: no script drives a zombie."
+
+[sub_resource type="Resource" id="Resource_waiver_hit_friends"]
+script = ExtResource("7_waiver")
+event = &"hit"
+bands = 24
+situations = 31
+reason = "A horde-mate's blow never lands (Allied, and the zombie faction does not hurt friends): no fight is ever hit by its own."
+
+[sub_resource type="Resource" id="Resource_waiver_lost_sight_friends"]
+script = ExtResource("7_waiver")
+event = &"lost_sight"
+bands = 30
+situations = 31
+reason = "The horde only fights what is Hostile to it, so no fight ever loses one of the others."
+
+[sub_resource type="Resource" id="Resource_waiver_lost_trail_friends"]
+script = ExtResource("7_waiver")
+event = &"lost_trail"
+bands = 30
+situations = 31
+reason = "The horde only chases what is Hostile to it, so no trail of the others is ever lost."
+
+[resource]
+script = ExtResource("6_set")
+display_name = "Zombie"
+rows = Array[ExtResource("2_row")]([SubResource("Resource_row_noticed"), SubResource("Resource_row_hit"), SubResource("Resource_row_lost_sight"), SubResource("Resource_row_lost_trail")])
+waivers = Array[ExtResource("7_waiver")]([SubResource("Resource_waiver_spawned"), SubResource("Resource_waiver_noticed_unfriendly"), SubResource("Resource_waiver_noticed_far_bands"), SubResource("Resource_waiver_suspicious"), SubResource("Resource_waiver_heard"), SubResource("Resource_waiver_forgot"), SubResource("Resource_waiver_hurt"), SubResource("Resource_waiver_no_ammo"), SubResource("Resource_waiver_link"), SubResource("Resource_waiver_order_go"), SubResource("Resource_waiver_order_hold"), SubResource("Resource_waiver_order_use"), SubResource("Resource_waiver_hit_friends"), SubResource("Resource_waiver_lost_sight_friends"), SubResource("Resource_waiver_lost_trail_friends")])
+default_task = SubResource("Resource_guard")
