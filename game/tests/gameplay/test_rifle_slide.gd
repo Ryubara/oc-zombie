@@ -62,7 +62,7 @@ func test_a_rifle_slide_is_the_pistol_slide() -> void:
 	var problems: Array[String] = []
 	for sprint in SPRINTS:
 		for steer in STEERS:
-			await _hold("Pistol")
+			await _hold("P-1 Sidearm")
 			var pistol := await _slide(sprint, steer)
 			await _hold("Rifle")
 			var rifle := await _slide(sprint, steer)

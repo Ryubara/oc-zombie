@@ -42,7 +42,7 @@ random_pitch = 1.03
 
 [resource]
 script = ExtResource("1_def")
-display_name = "Pistol"
+display_name = "P-1 Sidearm"
 icon = ExtResource("i1_icon")
 kind = 0
 fire_rate = 4.0

@@ -500,7 +500,7 @@ func test_a_switch_never_shows_two_weapons_or_the_rifle_without_the_hands() -> v
 	await InputSim.ticks(get_tree(), 10)
 	_player.loadout.select(0)
 	await InputSim.ticks(get_tree(), 60)
-	assert_str(_player.weapon.definition.display_name).is_equal("Pistol")
+	assert_str(_player.weapon.definition.display_name).is_equal("P-1 Sidearm")
 	_player.loadout.select(rifle_slot)
 	await InputSim.ticks(get_tree(), 60)
 	_skeleton.skeleton_updated.disconnect(_read_live)

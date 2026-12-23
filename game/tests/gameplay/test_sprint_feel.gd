@@ -103,7 +103,7 @@ func test_sprint_leans_more_forward_than_jog_across_all_weapons_and_bodies(
 	await _setup_player(body)
 	_player.loadout.give(load(RIFLE) as WeaponDef, 60)
 	await InputSim.ticks(get_tree(), 40)
-	for weapon: String in ["Unarmed", "Pistol", "Rifle"]:
+	for weapon: String in ["Unarmed", "P-1 Sidearm", "Rifle"]:
 		await _select_weapon(weapon)
 		var jog := await _mean_trunk(false)
 		var sprint := await _mean_trunk(true)

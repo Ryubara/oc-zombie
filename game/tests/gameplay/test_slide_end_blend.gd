@@ -12,7 +12,7 @@ const RIFLE := "res://gameplay/weapon/rifle.tres"
 ## The joints read, in the model's space.
 const JOINTS: Array[StringName] = [&"Head", &"spine_03", &"hand_l", &"hand_r", &"calf_l", &"calf_r"]
 ## The weapons slid with, by their display names (`Fists` is the empty hands).
-const WEAPONS: Array[String] = ["Fists", "Pistol", "Rifle"]
+const WEAPONS: Array[String] = ["Fists", "P-1 Sidearm", "Rifle"]
 ## The most a joint (or the rifle's pivot) may move in one update at 60 a second, in metres: the
 ## blend's own moves reach 0.16 m (the trunk rising out of the slide), the jump was 0.62 to 0.70.
 const STEP := 0.3

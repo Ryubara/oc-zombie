@@ -81,7 +81,7 @@ func test_the_project_has_melee_on_v_a_pad_button_and_a_touch_button() -> void:
 
 func test_v_with_the_pistol_whips_a_character_and_spends_no_round() -> void:
 	var weapon := _player.weapon
-	assert_str(weapon.definition.display_name).is_equal("Pistol")
+	assert_str(weapon.definition.display_name).is_equal("P-1 Sidearm")
 	var category := load(PISTOL_CATEGORY) as WeaponCategory
 	assert_object(weapon.definition.category).is_same(category)
 	var started: Array[int] = []

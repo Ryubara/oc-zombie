@@ -53,9 +53,9 @@ func after_test() -> void:
 func test_moving_switches_keep_arms_and_stride_continuous_on_jog_and_sprint() -> void:
 	var root_id := _animation.tree.tree_root.get_instance_id()
 	var cases: Array = [
-		["jog_rifle_to_pistol", false, KEY_1, "Pistol"],
+		["jog_rifle_to_pistol", false, KEY_1, "P-1 Sidearm"],
 		["jog_pistol_to_rifle", false, KEY_2, "Rifle"],
-		["sprint_rifle_to_pistol", true, KEY_1, "Pistol"],
+		["sprint_rifle_to_pistol", true, KEY_1, "P-1 Sidearm"],
 		["sprint_pistol_to_rifle", true, KEY_2, "Rifle"],
 	]
 	for item: Array in cases:
@@ -128,7 +128,7 @@ func test_switch_between_gun_and_unarmed_preserves_tree_and_stride() -> void:
 	assert_float(float(to_fists.d_fr)).is_less_equal(MAX_FOOT_STEP)
 
 	var back_to_pistol := await _run_switch(false, KEY_H)
-	assert_str(_player.loadout.held_definition().display_name).is_equal("Pistol")
+	assert_str(_player.loadout.held_definition().display_name).is_equal("P-1 Sidearm")
 	assert_int(_animation.tree.tree_root.get_instance_id()).is_equal(root_id)
 	assert_float(float(back_to_pistol.d_fl)).is_less_equal(MAX_FOOT_STEP)
 	assert_float(float(back_to_pistol.d_fr)).is_less_equal(MAX_FOOT_STEP)
