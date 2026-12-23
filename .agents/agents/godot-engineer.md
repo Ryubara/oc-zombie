@@ -13,9 +13,6 @@ tools:
   - schedule
   - search_web
   - send_message
-  - call_mcp_tool
-  - list_resources
-  - read_resource
 ---
 
 # Godot engineer
