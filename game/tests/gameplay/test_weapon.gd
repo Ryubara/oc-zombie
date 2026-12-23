@@ -57,7 +57,7 @@ func test_every_weapon_export_has_its_default_pinned() -> void:
 func test_the_pistol_definition_holds_the_numbers_the_pistol_always_had() -> void:
 	var pistol := load(PISTOL) as WeaponDef
 	var pins := {
-		&"display_name": "Pistol",
+		&"display_name": "P-1 Sidearm",
 		&"icon": load("res://assets/ui/inventory/weapon_pistol.svg"),
 		&"kind": WeaponDef.Kind.PROJECTILE,
 		&"fire_mode": WeaponDef.FireMode.SINGLE,

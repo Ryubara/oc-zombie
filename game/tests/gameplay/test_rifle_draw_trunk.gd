@@ -94,7 +94,7 @@ func test_the_trunk_stays_on_the_chest_turn_as_the_rifle_is_switched_to(
 	await InputSim.ticks(get_tree(), 60)
 	await _tap(KEY_1)
 	await InputSim.ticks(get_tree(), 60)
-	assert_str(_player.weapon.definition.display_name).is_equal("Pistol")
+	assert_str(_player.weapon.definition.display_name).is_equal("P-1 Sidearm")
 	await _move(gait)
 	_start_reading()
 	await _tap(KEY_2)
@@ -150,7 +150,7 @@ func _player_in(body: String) -> void:
 	await InputSim.ticks(get_tree(), 10)
 	_skeleton = _player.model.skeleton()
 	_skeleton.skeleton_updated.connect(_read)
-	assert_str(_player.weapon.definition.display_name).is_equal("Pistol")
+	assert_str(_player.weapon.definition.display_name).is_equal("P-1 Sidearm")
 
 
 # Gets the character into `gait` (standing: still) and holds it long enough for the blends to end.

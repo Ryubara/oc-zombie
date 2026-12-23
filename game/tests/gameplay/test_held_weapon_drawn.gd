@@ -68,7 +68,7 @@ func test_the_rifle_is_drawn_on_the_drawn_hands(
 
 func test_the_pistol_is_drawn_on_the_drawn_hand() -> void:
 	await _player_with("female", false)
-	assert_str(_player.weapon.definition.display_name).is_equal("Pistol")
+	assert_str(_player.weapon.definition.display_name).is_equal("P-1 Sidearm")
 	var seat := _player.model.get_node(^"PistolHeld") as Node3D
 	var mesh := seat.find_children("*", "VisualInstance3D", true, false)[0] as VisualInstance3D
 	_watch([&"hand_r"])

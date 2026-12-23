@@ -96,7 +96,7 @@ func test_the_rifle_run_is_the_same_after_a_switch_and_after_a_shot(
 	# To the pistol and back, running all the while.
 	await _tap(KEY_1)
 	await InputSim.ticks(get_tree(), 60)
-	assert_str(_player.weapon.definition.display_name).is_equal("Pistol")
+	assert_str(_player.weapon.definition.display_name).is_equal("P-1 Sidearm")
 	await _tap(KEY_2)
 	await InputSim.ticks(get_tree(), 60)
 	assert_str(_player.weapon.definition.display_name).is_equal("Rifle")
@@ -168,7 +168,7 @@ func test_the_pistol_run_is_the_same_after_the_rifle_and_after_a_shot(
 	await _burst()
 	await _tap(KEY_1)
 	await InputSim.ticks(get_tree(), 60)
-	assert_str(_player.weapon.definition.display_name).is_equal("Pistol")
+	assert_str(_player.weapon.definition.display_name).is_equal("P-1 Sidearm")
 	_assert_same(await _gait("%s pistol after the rifle" % body), fresh)
 	# A pistol shot, then the rifle at once: the pistol's recoil is not on the rifle.
 	await _burst()
@@ -187,7 +187,7 @@ func test_the_pistol_run_is_the_same_after_the_rifle_and_after_a_shot(
 	await InputSim.ticks(get_tree(), 60)
 	await _tap(KEY_H)
 	await InputSim.ticks(get_tree(), 60)
-	assert_str(_player.weapon.definition.display_name).is_equal("Pistol")
+	assert_str(_player.weapon.definition.display_name).is_equal("P-1 Sidearm")
 	_assert_same(await _gait("%s pistol after unarmed" % body), fresh)
 
 

@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://ui/hud/hud_use.tscn" id="10_use"]
 [ext_resource type="PackedScene" path="res://ui/hud/hud_round.tscn" id="11_round"]
 [ext_resource type="PackedScene" path="res://ui/hud/hud_points.tscn" id="12_points"]
+[ext_resource type="PackedScene" path="res://ui/hud/hud_buy_prompt.tscn" id="13_prompt"]
 
 [node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("root", "safe_area", "minimap_slot")]
 script = ExtResource("1_hud")
@@ -122,6 +123,9 @@ grow_vertical = 0
 mouse_filter = 2
 theme_override_constants/separation = 12
 alignment = 2
+
+[node name="HudBuyPrompt" parent="Root/SafeArea/BottomCenter" instance=ExtResource("13_prompt")]
+layout_mode = 2
 
 [node name="HudUse" parent="Root/SafeArea/BottomCenter" instance=ExtResource("10_use")]
 layout_mode = 2

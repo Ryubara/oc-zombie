@@ -81,13 +81,13 @@ func after_test() -> void:
 
 
 func test_the_pistol_holds_its_carry_on_the_female_body() -> void:
-	await _check_body("female", ["Pistol", "Rifle"])
+	await _check_body("female", ["P-1 Sidearm", "Rifle"])
 
 
 func test_the_pistol_holds_its_carry_on_the_male_body() -> void:
 	_player.model.variant = load(CharacterBodies.MALE) as PackedScene
 	await InputSim.ticks(get_tree(), 30)
-	await _check_body("male", ["Pistol", "Rifle"])
+	await _check_body("male", ["P-1 Sidearm", "Rifle"])
 
 
 func _check_body(body: String, weapons: Array) -> void:
@@ -112,7 +112,7 @@ func _check_body(body: String, weapons: Array) -> void:
 			print("PISTOL CARRY ", line)
 			if OS.get_environment("GDS_CARRY_TRACE") != "":
 				_trace(tag)
-			if weapon != "Pistol":
+			if weapon != "P-1 Sidearm":
 				if carried.x > HAND_STEP or carried.y > RIFLE_TURN:
 					problems.append(line)
 				continue

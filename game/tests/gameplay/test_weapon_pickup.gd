@@ -169,7 +169,7 @@ func test_the_step_state_takes_a_given_weapon_back() -> void:
 	assert_int(_rifle_slot()).is_equal(-1)
 	assert_array(changes).is_equal([2, 1])
 	assert_bool((_player.model.get_node("RifleHeld") as Node3D).visible).is_false()
-	assert_str(_player.weapon.definition.display_name).is_equal("Pistol")
+	assert_str(_player.weapon.definition.display_name).is_equal("P-1 Sidearm")
 
 
 func test_both_hands_reach_the_rifle_and_let_go_when_it_is_put_away() -> void:

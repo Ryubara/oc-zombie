@@ -60,13 +60,13 @@ func after_test() -> void:
 
 
 func test_the_slide_exit_blends_on_the_female_body() -> void:
-	await _check_body("female", ["Pistol", "Rifle"])
+	await _check_body("female", ["P-1 Sidearm", "Rifle"])
 
 
 func test_the_slide_exit_blends_on_the_male_body() -> void:
 	_player.model.variant = load(CharacterBodies.MALE) as PackedScene
 	await InputSim.ticks(get_tree(), 30)
-	await _check_body("male", ["Pistol", "Rifle"])
+	await _check_body("male", ["P-1 Sidearm", "Rifle"])
 
 
 func _check_body(body: String, weapons: Array) -> void:
@@ -75,7 +75,7 @@ func _check_body(body: String, weapons: Array) -> void:
 	var problems: Array[String] = []
 	# The bound is the crouch's hand-off with the pistol, the player's weapon, as #1570's matrix
 	# reads it (the rifle's crouch moves the trunk less, 0.067 m a tick: it holds the upper body).
-	await _hold("Pistol")
+	await _hold("P-1 Sidearm")
 	var bound := await _crouch_bound()
 	print("SLIDE EXIT %s: the crouch's hand-off %.3f m a tick" % [body, bound])
 	for weapon: String in weapons:

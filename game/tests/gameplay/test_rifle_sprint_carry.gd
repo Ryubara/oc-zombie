@@ -55,7 +55,7 @@ func test_the_sprint_carries_the_rifle_clear_of_the_body(
 	_assert_clear(await _sprint("%s after a burst" % body))
 	await _tap(KEY_1)
 	await InputSim.ticks(get_tree(), 60)
-	assert_str(_player.weapon.definition.display_name).is_equal("Pistol")
+	assert_str(_player.weapon.definition.display_name).is_equal("P-1 Sidearm")
 	await _tap(KEY_2)
 	await InputSim.ticks(get_tree(), 60)
 	assert_str(_player.weapon.definition.display_name).is_equal("Rifle")

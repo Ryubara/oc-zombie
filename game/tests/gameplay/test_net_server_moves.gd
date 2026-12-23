@@ -102,7 +102,7 @@ func test_a_jump_at_a_vaultable_wall_vaults_it_on_the_server() -> void:
 func test_the_weapon_presses_switch_and_reload_the_servers_body() -> void:
 	var loadout := _body.loadout
 	var weapon := _body.weapon
-	assert_str(weapon.definition.display_name).is_equal("Pistol")
+	assert_str(weapon.definition.display_name).is_equal("P-1 Sidearm")
 	var full: int = weapon.ammo
 	var idle := func(_frame: int) -> PlayerCommand: return PlayerCommand.new()
 	var press := func(field: StringName) -> Callable:

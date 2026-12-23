@@ -25,6 +25,11 @@
 [ext_resource type="Script" path="res://addons/gds_game/traversal/vaultable.gd" id="vaultable"]
 [ext_resource type="PackedScene" path="res://gameplay/trigger_zone/trigger_zone.tscn" id="zone"]
 [ext_resource type="PackedScene" path="res://gameplay/trigger_zone/trigger_zone_net.tscn" id="zone_net"]
+[ext_resource type="PackedScene" path="res://gameplay/wall_buy/wall_buy.tscn" id="wallbuy"]
+[ext_resource type="PackedScene" path="res://gameplay/barrier/barrier.tscn" id="barrier"]
+[ext_resource type="Script" path="res://gameplay/door/paid_door.gd" id="paiddoor"]
+[ext_resource type="Resource" path="res://gameplay/weapon/ridgeway_carbine.tres" id="carbine"]
+[ext_resource type="Resource" path="res://gameplay/weapon/sweeper_smg.tres" id="smg"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_tynt2"]
 lightmap_size_hint = Vector2i(206, 134)
@@ -1044,6 +1049,24 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAwAAAwD8AAMA/AAAAQAAAwD8AAMA/AAAAwAAAwL8AAMA/AAAAQAAAwL8AAMA/AAAAQAAAwD8AAMC/AAAAwAAAwD8AAMC/AAAAQAAAwL8AAMC/AAAAwAAAwL8AAMC/AAAAQAAAwD8AAMA/AAAAQAAAwD8AAMC/AAAAQAAAwL8AAMA/AAAAQAAAwL8AAMC/AAAAwAAAwD8AAMC/AAAAwAAAwD8AAMA/AAAAwAAAwL8AAMC/AAAAwAAAwL8AAMA/AAAAQAAAwD8AAMA/AAAAwAAAwD8AAMA/AAAAQAAAwD8AAMC/AAAAwAAAwD8AAMC/AAAAwAAAwL8AAMA/AAAAQAAAwL8AAMA/AAAAwAAAwL8AAMC/AAAAQAAAwL8AAMC//3//f////7//f/9/////v/9//3////+//3//f////7//////AAD/v/////8AAP+//////wAA/7//////AAD/v///AID///////8AgP///////wCA////////AID/////AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAD///+/AIAAAP///78AgAAA////vwCAAAD///+/")
 }]
 
+[sub_resource type="BoxMesh" id="BoxMesh_backwall_left"]
+size = Vector3(5, 4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_backwall_left"]
+size = Vector3(5, 4, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_backwall_right"]
+size = Vector3(5, 4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_backwall_right"]
+size = Vector3(5, 4, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_backlintel"]
+size = Vector3(2, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_backlintel"]
+size = Vector3(2, 1, 1)
+
 [node name="PrototypeLevel" type="Node3D" unique_id=224543177]
 
 [node name="Daylight" parent="." unique_id=1218709681 instance=ExtResource("daylight")]
@@ -1235,6 +1258,39 @@ material = ExtResource("5_orange")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.25, 2, -15)
 title = "Workshop"
 size = Vector3(12.5, 4, 10)
+
+[node name="BackWallLeft" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 2, -14)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/BackWallLeft"]
+mesh = SubResource("BoxMesh_backwall_left")
+material_override = ExtResource("3_wall")
+
+[node name="Shape" type="CollisionShape3D" parent="Room/BackWallLeft"]
+shape = SubResource("BoxShape3D_backwall_left")
+
+[node name="BackWallRight" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 2, -14)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/BackWallRight"]
+mesh = SubResource("BoxMesh_backwall_right")
+material_override = ExtResource("3_wall")
+
+[node name="Shape" type="CollisionShape3D" parent="Room/BackWallRight"]
+shape = SubResource("BoxShape3D_backwall_right")
+
+[node name="BackDoorLintel" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 3.5, -14)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/BackDoorLintel"]
+mesh = SubResource("BoxMesh_backlintel")
+material_override = ExtResource("3_wall")
+
+[node name="Shape" type="CollisionShape3D" parent="Room/BackDoorLintel"]
+shape = SubResource("BoxShape3D_backlintel")
+
+[node name="Barrier" parent="Room" instance=ExtResource("barrier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 2, -15.5)
 
 [node name="Cover" type="Node3D" parent="." unique_id=1333788567]
 
@@ -1546,6 +1602,16 @@ panel_material = ExtResource("6_blue")
 style = 2
 close_after = 3.0
 auto_open_range = 3.0
+
+[node name="BackDoor" parent="Doors" instance=ExtResource("door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -14)
+panel_material = ExtResource("6_blue")
+style = 1
+locked = true
+
+[node name="PaidDoor" type="Node3D" parent="Doors/BackDoor"]
+script = ExtResource("paiddoor")
+price = 750
 
 [node name="Triggers" type="Node3D" parent="." unique_id=1163987077]
 
@@ -1883,5 +1949,17 @@ outline_modulate = Color(0.1, 0.1, 0.12, 1)
 text = "Y: ragdoll"
 font_size = 96
 outline_size = 24
+
+[node name="WallBuys" type="Node3D" parent="."]
+
+[node name="CarbineSpot" parent="WallBuys" instance=ExtResource("wallbuy")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -23.85, 1.6, 2)
+weapon = ExtResource("carbine")
+price = 500
+
+[node name="SMGSpot" parent="WallBuys" instance=ExtResource("wallbuy")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 8.2, 1.6, -17)
+weapon = ExtResource("smg")
+price = 1500
 
 [connection signal="activated" from="Triggers/PressurePad" to="Doors/MainDoor" method="open" unbinds=1]

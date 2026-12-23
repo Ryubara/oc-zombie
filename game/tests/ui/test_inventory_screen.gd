@@ -207,7 +207,7 @@ func test_the_weapons_are_the_loadouts_with_the_one_in_the_hands_marked() -> voi
 	)
 	(
 		assert_array(cells.map(func(c: InventoryCell) -> String: return c.tooltip_text))
-		. is_equal(["Pistol", "Test rifle", "Fists"])
+		. is_equal(["P-1 Sidearm", "Test rifle", "Fists"])
 	)
 	assert_bool(cells[0].is_equipped()).is_true()
 	assert_bool(cells[1].is_equipped()).is_false()

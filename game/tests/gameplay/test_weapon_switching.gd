@@ -72,7 +72,7 @@ func _switch_time() -> float:
 
 func test_the_player_starts_with_the_pistol_full_and_the_fists_in_the_loadout() -> void:
 	assert_object(_loadout()).is_not_null()
-	assert_str(_weapon().definition.display_name).is_equal("Pistol")
+	assert_str(_weapon().definition.display_name).is_equal("P-1 Sidearm")
 	assert_int(_loadout().held_slot()).is_equal(0)
 	assert_str(_loadout().unarmed.display_name).is_equal("Fists")
 	assert_int(_weapon().ammo).is_equal(12)
@@ -131,7 +131,7 @@ func test_h_puts_the_pistol_away_for_the_fists_and_brings_it_back_with_its_round
 	await _tap_key(KEY_H)
 	assert_bool(_loadout().is_switching()).is_true()
 	# On the way down the pistol is still in the hand, and it does not fire.
-	assert_str(_weapon().definition.display_name).is_equal("Pistol")
+	assert_str(_weapon().definition.display_name).is_equal("P-1 Sidearm")
 	assert_bool(_weapon().can_fire()).is_false()
 	await _seconds(_switch_time())
 	assert_bool(_loadout().is_switching()).is_false()
@@ -142,11 +142,11 @@ func test_h_puts_the_pistol_away_for_the_fists_and_brings_it_back_with_its_round
 	assert_object(_weapon().ammo).is_null()
 	await _tap_key(KEY_H)
 	await _seconds(_switch_time())
-	assert_str(_weapon().definition.display_name).is_equal("Pistol")
+	assert_str(_weapon().definition.display_name).is_equal("P-1 Sidearm")
 	assert_bool((_player.model.get_node("PistolHeld") as Node3D).visible).is_true()
 	assert_int(_weapon().ammo).is_equal(10)
 	assert_int(_weapon().reserve).is_equal(36)
-	assert_array(changed).is_equal(["Fists", "Pistol"])
+	assert_array(changed).is_equal(["Fists", "P-1 Sidearm"])
 
 
 func test_the_wheel_goes_to_the_next_and_the_previous_weapon() -> void:
