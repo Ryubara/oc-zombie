@@ -7,9 +7,10 @@ extends Node3D
 ## door's own `blocked` said the lock held.
 ##
 ## The door scene's own wiring (`interacted` to `Door.interact`) stays: it runs first and the
-## locked door says `blocked`; this node listens second and pays. Like a wall-buy spot it joins
-## the `buy_spot` group and answers `prompt_text(player)` ("Open — 750 points") while the player
-## stands within `prompt_range` and the door is still unpaid.
+## locked door says `blocked`; this node listens second and pays, and the pay says the purchase's
+## sound at the door (the run's audio listener). Like a wall-buy spot it joins the `buy_spot`
+## group and answers `prompt_text(player)` ("Open — 750 points") while the player stands within
+## `prompt_range` and the door is still unpaid.
 
 ## The group every buy spot joins, for the HUD's prompt to find.
 const SPOT_GROUP := &"buy_spot"
@@ -75,6 +76,7 @@ func _on_interacted(_by: Node3D) -> void:
 	_door.unlock()
 	_door.open()
 	_refresh_prompt()
+	_sound_the_purchase()
 
 
 func _refresh_prompt() -> void:
@@ -87,3 +89,14 @@ func _manager() -> RoundManager:
 	if not is_inside_tree():
 		return null
 	return get_tree().get_first_node_in_group(&"rounds") as RoundManager
+
+
+# The purchase's sound at the door: the run's listener, found by its group the way the economy
+# above is. Null in a test arena, and the listener stays silent outside the run scene, so the
+# sound rides the run alone.
+func _sound_the_purchase() -> void:
+	if not is_inside_tree():
+		return
+	var audio := get_tree().get_first_node_in_group(RunAudio.LISTENER_GROUP) as RunAudio
+	if audio != null:
+		audio.play_purchase(global_position)

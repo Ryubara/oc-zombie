@@ -6,7 +6,13 @@ extends StaticBody3D
 ## the last plank goes the window is open (`opened`). A character boards it up again at the
 ## `Interactable` ("Board up"): the most recently broken plank comes back at its place, or the
 ## most damaged one is healed whole, and the repair pays the run's points — capped per window,
-## the cap rising with the round.
+## the cap rising with the round — and says the repair's sound at the barrier (the run's audio
+## listener).
+##
+## The chews say their gnaw through the same listener: a hit on a plank that is not the player's
+## shot ticks the gnaw's clock — one gnaw per `BITE_SOUND_EVERY` seconds, the first at once — so
+## the clock and the group lookup ride here, for the task that deals the chews is a brain script
+## and may not name the tree's groups.
 ##
 ## The planks are the scene's `StaticBody3D` children with a `Health` child, in order, the first
 ## the one chewed next (bottom plank first). A player's own shot does not harm a plank (it is
@@ -18,6 +24,10 @@ extends StaticBody3D
 
 ## The last plank went: the window is open.
 signal opened
+
+## The seconds between two gnaw sounds: the chew clip is a burst of bites about a second long, so
+## a gnaw per second keeps the chewing on while the zombie is at the plank.
+const BITE_SOUND_EVERY := 1.0
 
 @export_group("Planks")
 ## What each plank's `Health` holds.
@@ -49,6 +59,8 @@ var _graveyard: Array[Dictionary] = []
 var _chewers: Array[AiCharacter] = []
 var _repair_paid := 0
 var _window_left := 0.0
+## The clock down to the next gnaw (0: the next chew's bite sounds it).
+var _bite_clock := 0.0
 # The barrier's place in an online game (its `NetEntity` child), or null.
 var _net: NetEntity
 
@@ -216,6 +228,7 @@ func _on_board_up(_by: Node3D) -> void:
 		manager.add_points(repair_reward)
 	_update_repair_usable()
 	_report()
+	_sound_the_repair()
 
 
 # Makes the broken plank at the graveyard entry come back, at its place in the stack: the order
@@ -310,10 +323,15 @@ func _update_repair_usable() -> void:
 
 
 # A plank's health was hit: a player's own shot does not harm the board-up (it is healed back);
-# a shot that would kill it still breaks it (the death said before the heal could).
+# a shot that would kill it still breaks it (the death said before the heal could). A hit that
+# is not the player's shot — a chew — ticks the gnaw's clock: its bite is the damage over the
+# chew rate, the task's own share of a second.
 func _on_plank_hit(hit: HitRecord, plank: Node3D) -> void:
 	var source := hit.source
-	if source == null or not source.is_in_group(Player.GROUP):
+	if source == null:
+		return
+	if not source.is_in_group(Player.GROUP):
+		_gnaw(hit.damage / chew_rate)
 		return
 	var health := Health.of(plank)
 	if health != null and not health.is_dead():
@@ -377,3 +395,34 @@ func _manager() -> RoundManager:
 	if not is_inside_tree():
 		return null
 	return get_tree().get_first_node_in_group(&"rounds") as RoundManager
+
+
+# The repair's sound at the barrier: the run's listener, found by its group the way the economy
+# above is. One burst per board-up that boards; null in a test arena, and the listener stays
+# silent outside the run scene, so the sound rides the run alone.
+func _sound_the_repair() -> void:
+	if not is_inside_tree():
+		return
+	var audio := get_tree().get_first_node_in_group(RunAudio.LISTENER_GROUP) as RunAudio
+	if audio != null:
+		audio.play_repair(global_position)
+
+
+# One gnaw per bite interval, the first at once: the clock only ticks with the bites, so a chew
+# that stops is silent again, and the listener stays dark outside the run scene (its gate lives
+# in `_play_at`, however the feature calls it).
+func _gnaw(bite: float) -> void:
+	if _bite_clock > 0.0:
+		_bite_clock -= bite
+		return
+	_bite_clock = BITE_SOUND_EVERY
+	_sound_the_chew()
+
+
+# The gnaw at the barrier: the run's listener, found by its group the way the repair's is.
+func _sound_the_chew() -> void:
+	if not is_inside_tree():
+		return
+	var audio := get_tree().get_first_node_in_group(RunAudio.LISTENER_GROUP) as RunAudio
+	if audio != null:
+		audio.play_chew(global_position)

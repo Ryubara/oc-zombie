@@ -7,8 +7,10 @@ extends AiTask
 ## The barrier assigns it (one per nearby zombie; the id merges, so a zombie holds one), and the
 ## scan that assigns it is the guard against a second. It ends succeeded when the barrier is gone
 ## or open, failed blocked when the zombie is no longer adjacent, and it drives no channel: the
-## zombie stands and chews. `ROUTINE` lets a fight (a response) take the zombie off it and give
-## the chews back after; nothing here interrupts a fight.
+## zombie stands and chews. The task says no sound of its own: the chews land on the plank's
+## health, the barrier watches that health and says the gnaw — a brain script names no group.
+## `ROUTINE` lets a fight (a response) take the zombie off it and give the chews back after;
+## nothing here interrupts a fight.
 
 
 func _init() -> void:

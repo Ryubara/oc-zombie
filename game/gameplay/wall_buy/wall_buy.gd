@@ -4,7 +4,8 @@ extends Node3D
 ## shooter's wall buys work. The first use charges `price` and gives the weapon with its
 ## starting reserve; from then on the same spot sells ammunition for the weapon (`ammo_price`,
 ## half the gun's price) for as long as the run lasts. A use the run cannot pay does nothing
-## here: the manager (the `rounds` group) says `spend_rejected`, and the board waits.
+## here: the manager (the `rounds` group) says `spend_rejected`, and the board waits. A use the
+## run pays says the purchase's sound at the spot (the run's audio listener).
 ##
 ## The spot is found the way a door is: an `Interactable` child on the Sensors layer, used by a
 ## character's interactor; it joins the `buy_spot` group and answers `prompt_text(player)` with
@@ -89,12 +90,15 @@ func _on_interacted(by: Node3D) -> void:
 		_bought = true
 		loadout.give(weapon, weapon.start_reserve)
 		purchased.emit()
+		_sound_the_purchase()
 	else:
 		var cost := ammo_price()
 		if not manager.spend_points(cost):
 			return
 		if not loadout.take_ammo(weapon.ammo_item, ammo_amount()):
 			manager.add_points(cost)
+		else:
+			_sound_the_purchase()
 	if _usable != null:
 		_usable.prompt = _offer_text()
 
@@ -104,6 +108,17 @@ func _manager() -> RoundManager:
 	if not is_inside_tree():
 		return null
 	return get_tree().get_first_node_in_group(&"rounds") as RoundManager
+
+
+# The purchase's sound at the spot: the run's listener, found by its group the way the economy
+# above is. Null in a test arena, and the listener stays silent outside the run scene, so the
+# sound rides the run alone.
+func _sound_the_purchase() -> void:
+	if not is_inside_tree():
+		return
+	var audio := get_tree().get_first_node_in_group(RunAudio.LISTENER_GROUP) as RunAudio
+	if audio != null:
+		audio.play_purchase(global_position)
 
 
 # The loadout of what used the spot: a character's own, or a `WeaponLoadout` under it.
