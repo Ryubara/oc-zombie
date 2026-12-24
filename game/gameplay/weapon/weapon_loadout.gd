@@ -193,19 +193,23 @@ func toggle_unarmed() -> void:
 
 
 ## Puts `amount` rounds of ammunition `item_id` in the reserve of every carried weapon that takes
-## it. True when one took it.
+## it. True when at least one reserve took rounds: a weapon at its cap takes none (its room is
+## checked before the rounds go in), and a sale every matching weapon is full for says false —
+## the buyer's refusal path (the wall-buy's refund) keeps the points from moving for nothing.
 func take_ammo(item_id: StringName, amount: int) -> bool:
 	var taken := false
 	for slot in slots.size():
 		var definition := slots[slot] as WeaponDef
 		if definition == null or definition.ammo_item == &"" or definition.ammo_item != item_id:
 			continue
-		taken = true
+		if reserve_room(slot) <= 0:
+			continue
 		if slot == _held and weapon != null:
 			weapon.add_ammo(amount)
 		else:
 			var kept: Array = _kept[slot]
 			kept[1] = mini(kept[1] + amount, maxi(definition.max_reserve, kept[1]))
+		taken = true
 	return taken
 
 
