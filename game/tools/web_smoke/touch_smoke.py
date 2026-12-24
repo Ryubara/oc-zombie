@@ -11,8 +11,15 @@ game's `WebProbe` writes to `window.gdprobe`:
 - a tap on the jump button jumps;
 - the crouch button crouches, the aim button aims, and the fire button shoots for as long as it is
   held (the pistol is an automatic) with the shots stopped when the buttons are lifted;
+- the use, melee and reload buttons press their actions while the fingers are down and let them go on the
+  lift — their effects are invisible at the spawn (a reload at a full magazine, a blow at air, an interact
+  with nothing near), so the smoke reads the actions the buttons press;
 - with two fingers down at once (the stick and a look drag) each does only its own job, and lifting one leaves the
   other working.
+
+The button set is the twin-stick-minimal one Noah approved on 2026-12-23 (seven buttons: jump, use, fire, aim,
+crouch, melee, reload — the child order the probe's `button<N>` places follow); lean L/R, prone and swap are cut
+from the touch layer.
 
 The horde walks in while the checks run, so the run they read can end under them — the probe says so (`dead`), and
 the smoke taps the game-over screen's Restart button (the places of every screen's buttons are the probe's own
@@ -354,6 +361,7 @@ def main() -> int:
             hand.down(8, css("button2_x"), css("button2_y"))
             shot("phone_fire")
             sim_wait(page, 0.5)
+            held = probe(page)
             hand.up(8)
             hand.up(7)
             # Both buttons up: the hold and the aim's trigger are both let go. A short settle so
@@ -361,11 +369,38 @@ def main() -> int:
             sim_wait(page, 0.2)
             released = probe(page)
             check("the fire button shoots", released.get("shots", 0) > before.get("shots", 0), f"shots {before.get('shots')} to {released.get('shots')}")
+            check("the fire button holds while the finger is down and lets go on the lift", held.get("fire_held") is True and released.get("fire_held") is False, f"held fire_held={held.get('fire_held')}, released fire_held={released.get('fire_held')}")
             sim_wait(page, 0.5)
             after = probe(page)
             check("lifting the buttons stops the shots", after.get("shots", 0) == released.get("shots", 0), f"shots {released.get('shots')} to {after.get('shots')}")
             state = wait_for(page, lambda s: s.get("aiming") is False, 4.0)
             check("lifting the aim button lowers the arm", state.get("aiming") is False, f"aiming={state.get('aiming')}")
+
+        def other_buttons() -> None:
+            # 6. The use, melee and reload buttons: a finger on each presses its action while it
+            # is down and lets it go on the lift. The effects are invisible at the spawn (a
+            # reload at a full magazine, a blow at air, an interact with nothing near), so the
+            # smoke reads the actions the buttons press — the same reading the fire check's hold
+            # gets, and the gameplay effects stay pinned by the GdUnit suites.
+            for finger, button, held_field, name in [
+                (10, "button1", "use_held", "use"),
+                (11, "button5", "melee_held", "melee"),
+                (12, "button6", "reload_held", "reload"),
+            ]:
+                hand.down(finger, css(button + "_x"), css(button + "_y"))
+                # The hold is read in the game's own time, the fire check's way: a software
+                # renderer at the phone's 2:1 ratio draws a few frames a second and the probe
+                # answers per frame, so a wall-clock cap can expire between two frames.
+                sim_wait(page, 0.5)
+                held = probe(page)
+                hand.up(finger)
+                sim_wait(page, 0.2)
+                released = probe(page)
+                check(
+                    f"the {name} button presses its action",
+                    held.get(held_field) is True and released.get(held_field) is False,
+                    f"held {held_field}={held.get(held_field)}, released {held_field}={released.get(held_field)}",
+                )
 
         def revive() -> bool:
             """The horde got the player: the game-over screen holds the run. Taps the screen's
@@ -460,12 +495,24 @@ def main() -> int:
             ),
             lambda: ensure_fresh(two_fingers),
         )
+        # The three held verbs first, while the horde is still far and the phone's 2:1 page draws
+        # fast: their hold reads a probe tick per frame, and the late run (horde close, software
+        # renderer at its slowest) once let a frame outlast the hold window.
+        section(
+            (
+                "the use button presses its action",
+                "the melee button presses its action",
+                "the reload button presses its action",
+            ),
+            other_buttons,
+        )
         section(
             (
                 "the crouch button crouches",
                 "lifting the crouch button stands up",
                 "the aim button aims",
                 "the fire button shoots",
+                "the fire button holds while the finger is down and lets go on the lift",
                 "lifting the buttons stops the shots",
                 "lifting the aim button lowers the arm",
             ),

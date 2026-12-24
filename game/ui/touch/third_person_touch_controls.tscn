@@ -1,87 +1,99 @@
 [gd_scene format=3]
 
+; The twin-stick-minimal phone controls (Noah approved 2026-12-23, amendments included): seven
+; buttons — the base's Jump and Use plus Fire, Aim, Crouch, Melee and Reload — in a compact
+; bottom-right cluster under the right thumb; the floating stick's rest ring at the bottom left
+; (12% x 85% of the safe area), under the left thumb; the bottom middle empty between the two
+; thumb rests. Lean L/R, Prone and Swap are cut from the touch set: they stay on keys and pad,
+; and weapon switching taps the HUD's weapon slots (the touch layout stacks them top-left).
+; Geometry is judged at 844x390 (canvas 2337x1080 there; the anchors keep their corners at other
+; phone sizes). Button offsets run from the safe area's bottom-right corner; sizes keep every
+; button >= 150 canvas px, the floor that stays a 44 CSS px fingertip at 568x320.
+
 [ext_resource type="PackedScene" path="res://ui/touch/touch_controls.tscn" id="1_base"]
 [ext_resource type="PackedScene" path="res://ui/touch/touch_button.tscn" id="2_button"]
 
 [node name="ThirdPersonTouchControls" instance=ExtResource("1_base")]
 
+; The stick waits bottom-left, under the left thumb's rest (the base scene's left-middle anchor
+; serves the template's own scenes; the game's set moves it here).
+[node name="TouchStick" parent="SafeArea" index="0"]
+layout_mode = 1
+anchor_left = 0.12
+anchor_top = 0.85
+anchor_right = 0.12
+anchor_bottom = 0.85
+
+; Jump: the left column's top place (a vault/traversal verb, kept — Q1). The whole left column
+; stays clear of the ammo card, which the touch layout stacks top-right under the minimap.
+[node name="Jump" parent="SafeArea/Buttons" index="0"]
+layout_mode = 1
+custom_minimum_size = Vector2(150, 150)
+offset_left = -627.0
+offset_top = -620.0
+offset_right = -477.0
+offset_bottom = -470.0
+
+; Use: the middle column's middle place, above Reload — doors, repair, ammo; the wall-buy popup's
+; Buy button is a place of its own near an offer.
+[node name="Use" parent="SafeArea/Buttons" index="1"]
+layout_mode = 1
+custom_minimum_size = Vector2(150, 150)
+offset_left = -417.0
+offset_top = -405.0
+offset_right = -267.0
+offset_bottom = -255.0
+
+; Fire: the bottom-right corner, the primary verb, hold to fire (fire-feel lane).
 [node name="Fire" parent="SafeArea/Buttons" index="2" instance=ExtResource("2_button")]
 layout_mode = 1
-offset_left = -200.0
-offset_top = -380.0
-offset_right = -30.0
-offset_bottom = -210.0
+offset_left = -207.0
+offset_top = -210.0
+offset_right = -17.0
+offset_bottom = -20.0
 action = &"fire"
 label = "Fire"
 
+; Aim: above Fire, adjacent — the ADS verb (and the aim-auto-fire's, until a merge decision lands).
 [node name="Aim" parent="SafeArea/Buttons" index="3" instance=ExtResource("2_button")]
 layout_mode = 1
-offset_left = -400.0
-offset_top = -430.0
-offset_right = -230.0
-offset_bottom = -260.0
+offset_left = -197.0
+offset_top = -435.0
+offset_right = -27.0
+offset_bottom = -265.0
 action = &"aim"
 label = "Aim"
 
+; Crouch: the left column's bottom place, left of Reload — kept (a slide is a horde verb here).
 [node name="Crouch" parent="SafeArea/Buttons" index="4" instance=ExtResource("2_button")]
 layout_mode = 1
-offset_left = -590.0
-offset_top = -200.0
-offset_right = -420.0
-offset_bottom = -30.0
+custom_minimum_size = Vector2(150, 150)
+offset_left = -627.0
+offset_top = -190.0
+offset_right = -477.0
+offset_bottom = -40.0
 action = &"crouch"
 label = "Crouch"
 
-[node name="Prone" parent="SafeArea/Buttons" index="5" instance=ExtResource("2_button")]
+; Melee: the left column's middle place, the closest of the three to the right thumb's pivot —
+; kept; it also covers the empty-gun case.
+[node name="Melee" parent="SafeArea/Buttons" index="5" instance=ExtResource("2_button")]
 layout_mode = 1
-offset_left = -590.0
-offset_top = -400.0
-offset_right = -420.0
-offset_bottom = -230.0
-action = &"prone"
-label = "Prone"
-
-[node name="Reload" parent="SafeArea/Buttons" index="6" instance=ExtResource("2_button")]
-layout_mode = 1
-offset_left = -780.0
-offset_top = -200.0
-offset_right = -640.0
-offset_bottom = -60.0
-action = &"reload"
-label = "Reload"
-
-[node name="Swap" parent="SafeArea/Buttons" index="7" instance=ExtResource("2_button")]
-layout_mode = 1
-offset_left = -780.0
-offset_top = -380.0
-offset_right = -640.0
-offset_bottom = -240.0
-action = &"next_weapon"
-label = "Swap"
-
-[node name="Melee" parent="SafeArea/Buttons" index="8" instance=ExtResource("2_button")]
-layout_mode = 1
-offset_left = -780.0
-offset_top = -560.0
-offset_right = -640.0
-offset_bottom = -420.0
+custom_minimum_size = Vector2(150, 150)
+offset_left = -627.0
+offset_top = -405.0
+offset_right = -477.0
+offset_bottom = -255.0
 action = &"melee"
 label = "Melee"
 
-[node name="LeanLeft" parent="SafeArea/Buttons" index="9" instance=ExtResource("2_button")]
+; Reload: left of Fire, the tactical top-off between rounds.
+[node name="Reload" parent="SafeArea/Buttons" index="6" instance=ExtResource("2_button")]
 layout_mode = 1
-offset_left = -780.0
-offset_top = -740.0
-offset_right = -640.0
-offset_bottom = -600.0
-action = &"lean_left"
-label = "Lean L"
-
-[node name="LeanRight" parent="SafeArea/Buttons" index="10" instance=ExtResource("2_button")]
-layout_mode = 1
-offset_left = -590.0
-offset_top = -740.0
-offset_right = -450.0
-offset_bottom = -600.0
-action = &"lean_right"
-label = "Lean R"
+custom_minimum_size = Vector2(150, 150)
+offset_left = -417.0
+offset_top = -190.0
+offset_right = -267.0
+offset_bottom = -40.0
+action = &"reload"
+label = "Reload"

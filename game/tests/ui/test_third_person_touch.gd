@@ -1,6 +1,8 @@
-# The character's touch layer: the base's touch controls with five more buttons (fire, aim,
-# crouch, reload and swap) as nodes of their own scene. A finger on each presses its action, and
-# the player crouches, aims and shoots from them.
+# The character's touch layer: the base's touch controls with the twin-stick-minimal set — five
+# buttons more (fire, aim, crouch, melee and reload) as nodes of their own scene, seven in all
+# (Noah approved 2026-12-23: lean L/R, prone and swap are cut from the touch set; they stay on
+# keys and pad, and weapon switching taps the HUD's weapon slots). A finger on each presses its
+# action, and the player crouches, aims and shoots from them.
 extends GdUnitTestSuite
 
 const SCENE := "res://ui/touch/third_person_touch_controls.tscn"
@@ -47,12 +49,12 @@ func _touch_drag(index: int, at: Vector2) -> void:
 	_touch._input(event)
 
 
-func test_the_scene_adds_nine_buttons_to_the_base_and_keeps_its_two() -> void:
+func test_the_scene_holds_the_seven_buttons_of_the_minimal_set() -> void:
 	var packed := load(SCENE) as PackedScene
 	var inherited := auto_free(packed.instantiate()) as TouchControls
 	add_child(inherited)
 	await get_tree().process_frame
-	assert_int(inherited.button_count()).is_equal(11)
+	assert_int(inherited.button_count()).is_equal(7)
 	var actions := {}
 	for button in inherited.buttons_root.get_children():
 		actions[(button as TouchButton).action] = (button as TouchButton).label
@@ -65,16 +67,59 @@ func test_the_scene_adds_nine_buttons_to_the_base_and_keeps_its_two() -> void:
 				&"fire": "Fire",
 				&"aim": "Aim",
 				&"crouch": "Crouch",
-				&"reload": "Reload",
-				&"next_weapon": "Swap",
-				&"prone": "Prone",
 				&"melee": "Melee",
-				&"lean_left": "Lean L",
-				&"lean_right": "Lean R",
+				&"reload": "Reload",
 			}
 		)
 	)
 	assert_array(inherited._get_configuration_warnings()).is_empty()
+
+
+func test_the_cut_verbs_have_no_touch_button() -> void:
+	# Lean L/R, prone and swap stay on keys and pad (weapon switching taps the HUD's slots);
+	# the touch set does not expose them (Noah, 2026-12-23).
+	var packed := load(SCENE) as PackedScene
+	var inherited := auto_free(packed.instantiate()) as TouchControls
+	add_child(inherited)
+	await get_tree().process_frame
+	for cut: StringName in [&"lean_left", &"lean_right", &"prone", &"next_weapon"]:
+		for button in inherited.buttons_root.get_children():
+			(
+				assert_str(String((button as TouchButton).action))
+				. override_failure_message("a %s button is back" % cut)
+				. is_not_equal(String(cut))
+			)
+
+
+func test_the_stick_waits_bottom_left_under_the_left_thumb() -> void:
+	# The approved ring place: 12% x 85% of the safe area — under the left thumb's rest, out of
+	# the top-left stack's way (the documented 568x320 overlap died with the move).
+	var safe := _touch.safe_area.get_global_rect()
+	var home := _touch.stick_home()
+	assert_vector(home).is_equal_approx(
+		safe.position + Vector2(0.12, 0.85) * safe.size, Vector2.ONE * 0.5
+	)
+	var view := _touch.get_viewport().get_visible_rect()
+	assert_float(home.x).is_less(view.size.x * 0.35)
+	assert_float(home.y).is_greater(view.size.y * 0.7)
+
+
+func test_the_buttons_keep_a_fingertip_width_and_their_reach_apart() -> void:
+	# 150 canvas px is the floor that keeps every button a 44 CSS px fingertip at 568x320, and a
+	# miss between two buttons must land on empty space, not the neighbour's action.
+	for index in _touch.button_count():
+		assert_float(_touch.button_size_of(index)).is_greater_equal(150.0)
+	for first in _touch.button_count():
+		for second in range(first + 1, _touch.button_count()):
+			var apart := _touch.button_center(first).distance_to(_touch.button_center(second))
+			var reaches := (
+				_touch.button_size_of(first) * 0.58 + _touch.button_size_of(second) * 0.58
+			)
+			(
+				assert_float(apart)
+				. override_failure_message("buttons %d and %d share reach" % [first, second])
+				. is_greater_equal(reaches)
+			)
 
 
 func test_the_new_buttons_do_not_cover_each_other_or_the_old_ones() -> void:
@@ -103,20 +148,6 @@ func test_a_finger_on_the_crouch_button_crouches_and_lifting_it_stands() -> void
 	_touch_event(5, at, false)
 	await InputSim.ticks(get_tree(), 30)
 	assert_bool(_player.crouching).is_false()
-
-
-func test_a_tap_on_the_prone_button_lies_down_and_another_gets_up() -> void:
-	var at := _touch.button_center(_index("Prone"))
-	_touch_event(6, at, true)
-	await InputSim.ticks(get_tree(), 3)
-	_touch_event(6, at, false)
-	await InputSim.ticks(get_tree(), 50)
-	assert_bool(_player.prone).is_true()
-	_touch_event(6, at, true)
-	await InputSim.ticks(get_tree(), 3)
-	_touch_event(6, at, false)
-	await InputSim.ticks(get_tree(), 80)
-	assert_bool(_player.prone).is_false()
 
 
 func test_a_finger_on_the_aim_button_aims_and_shows_the_crosshair() -> void:
@@ -151,14 +182,34 @@ func test_a_finger_on_the_fire_button_shoots_and_two_fingers_aim_and_fire() -> v
 	assert_array(shots).has_size(2)
 
 
+func test_a_finger_on_the_use_melee_and_reload_buttons_presses_their_actions_and_lifts_them(
+) -> void:
+	# The three kept verbs whose effect a page cannot show at the spawn (a reload at a full
+	# magazine, a blow at air, an interact with nothing near): the press itself is pinned here,
+	# on the scene, without the web smoke's page-load race.
+	for entry in [["Use", &"interact"], ["Melee", &"melee"], ["Reload", &"reload"]]:
+		var action: StringName = entry[1]
+		var at := _touch.button_center(_index(entry[0]))
+		_touch_event(5, at, true)
+		await InputSim.ticks(get_tree(), 20)
+		(
+			assert_bool(Input.is_action_pressed(action))
+			. override_failure_message("%s holds with no finger on it" % action)
+			. is_true()
+		)
+		_touch_event(5, at, false)
+		await InputSim.ticks(get_tree(), 20)
+		assert_bool(Input.is_action_pressed(action)).is_false()
+
+
 func test_a_mismatched_lift_stops_the_drift_and_a_fresh_touch_moves_the_player() -> void:
 	# The playtest incident of 2026-12-24, end to end: the stick finger pushes forward and
 	# sprints, its lift names another finger's index (iOS web exports report unstable touch
 	# indices, godot#95941). The last push must not keep the player running with no finger
 	# down (the phantom drift), and a fresh left-half touch must move the player again.
-	# The spot is the left half below the hotbar's band and above the weapon slots' cells at
-	# the 16:9 test viewport, far from every button: the only free left-half corridor once
-	# the touch layout has placed the HUD's tappable places.
+	# The spot is the left half's free corridor below the top-left stack's band at the 16:9 test
+	# viewport: the weapon slots now stack top-left, so the bottom left belongs to the stick
+	# alone, and the cluster sits far right.
 	var at := Vector2(480.0, 1000.0)
 	_touch_event(0, at, true)
 	await InputSim.ticks(get_tree(), 3)

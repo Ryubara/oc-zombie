@@ -25,7 +25,7 @@ can be replaced alone.
 | `Interactor` | `gameplay/character/interactor.gd` | Finds the nearest usable thing in front: a node of the group `interactable` with an `interact()` method (a `Door` joins when `player_can_use` is on). |
 | `CameraZone` | `gameplay/camera_zone/camera_zone.gd` | Hands the view to another Phantom Camera while the player stands in a `TriggerZone`. |
 | `PhysicsLayers` | `core/physics_layers/physics_layers.gd`, `project.godot` `[layer_names]` | The seven named layers and the masks: the player is on Characters and meets World and Props (two characters walk through each other, for networking), shots meet characters, props, the level and a dead body's bones, the camera's walls are World and Props, pickups and zones mask what they sense. Tune a body's layers in its scene's Collision group; the names show in the inspector. |
-| `TouchControls` | `ui/touch/third_person_touch_controls.tscn` (inherits 3D Blank's `touch_controls.tscn`) | The phone controls: a floating stick, a look drag and buttons that press the game's input actions (Jump and Use from the base; Fire, Aim, Crouch and Prone added here). |
+| `TouchControls` | `ui/touch/third_person_touch_controls.tscn` (inherits 3D Blank's `touch_controls.tscn`) | The phone controls: a floating stick, a look drag and buttons that press the game's input actions (Jump and Use from the base; Fire, Aim, Crouch, Melee and Reload added here — the twin-stick-minimal set, Noah's call of 2026-12-23). |
 | The rifle | `assets/weapons/rifle/` | The assault rifle a `rifle_pickup.tscn` gives, held with both hands by `gameplay/weapon/rifle_held.tscn` (a `TwoHandHold`: the butt in the shoulder, the right hand on the grip, the left under the hand guard, a reload for the left hand): `rifle.glb` and its far level `rifle_far.glb` with the hand sockets (`Grip`, `Support`), `Muzzle`, `Butt` and the `Magazine` and `Bolt` as their own nodes; `rifle.tscn` shows the far level from 10 m. How the hold was chosen is in the folder's README. |
 | The bodies and their clips | `assets/characters/prototype/`, `assets/characters/mannequin/`, `assets/animation/universal/` | GDStudio's prototype bodies in the `form` look (`form_female.glb` for the player, friendlies and puppets, `form_male.glb` for enemies; `CharacterBodies` names them), Quaternius's female and male mannequins (`mannequin_female.glb`, `mannequin_male.glb`) and the Universal Animation Library 1 and 2 (CC0), 86 clips, each with a licence entry. |
 
@@ -47,12 +47,12 @@ layer presses the same actions. Rebind them in Project Settings > Input Map.
 | Walk | X (held) | a gentle push on the stick | a gentle push on the stick |
 | Interact | E | X | the Use button |
 | Crouch | C (held; a toggle in the tuning) | B | the Crouch button |
-| Prone | Z (a toggle; a hold, or a long hold of crouch, in the prone tuning) | d-pad down | the Prone button |
+| Prone | Z (a toggle; a hold, or a long hold of crouch, in the prone tuning) | d-pad down | none |
 | Slide | C at a sprint (Shift held, or any run faster than 5 m/s) | B at a sprint (left bumper) | the Crouch button with the stick at its outer ring |
 | Aim | right mouse button (held) | left trigger | the Aim button |
 | Fire | left mouse button | right trigger | the Fire button (it aims too) |
 | Reload | R | Y | the Reload button (an empty magazine with rounds in reserve also reloads by itself) |
-| Next weapon | mouse wheel down | d-pad right | the Swap button |
+| Next weapon | mouse wheel down | d-pad right | none — tap the weapon slots |
 | Previous weapon | mouse wheel up | d-pad left | none |
 | Empty hands and back | H | d-pad up | none |
 | Melee (with any weapon; the empty hands' fire is the same blow) | V | left stick click | the Melee button |
@@ -256,11 +256,14 @@ field of view is overwritten: tune `PlayerCamera`. Anything else about it (noise
 inspector, and the addon's docs are at <https://phantom-camera.dev>.
 
 The touch layer is a scene you arrange in the 2D editor (`ui/touch/third_person_touch_controls.tscn`, which inherits 3D
-Blank's `touch_controls.tscn` and adds the Fire, Aim, Crouch and Prone buttons): drag the `TouchStick` to move where the
-stick waits, drag or resize the buttons under `SafeArea/Buttons` (instance `touch_button.tscn` for a new one and set its
-action and word), resize the `MoveZone` and `LookZone` panels that decide which finger does what. Its numbers are on
-`TouchControls` in `ui/player_rig/player_rig.tscn`: when it shows, the stick's radius, dead zone and sprint ring, the
-look sensitivity and smoothing, the opacity and the margin from the screen edge.
+Blank's `touch_controls.tscn` and adds the Fire, Aim, Crouch, Melee and Reload buttons): drag the `TouchStick` to move
+where the stick waits (the game's set waits bottom-left, under the left thumb's rest), drag or resize the buttons under
+`SafeArea/Buttons` (instance `touch_button.tscn` for a new one and set its action and word), resize the `MoveZone` and
+`LookZone` panels that decide which finger does what. The set is minimal by design (Noah, 2026-12-23): lean L/R, prone
+and swap have no touch button — they stay on keys and pad, and weapon switching taps the HUD's weapon slots, which the
+touch layout stacks top-left. Its numbers are on `TouchControls` in `ui/player_rig/player_rig.tscn`: when it shows, the
+stick's radius, dead zone and sprint ring, the look sensitivity and smoothing, the opacity and the margin
+from the screen edge.
 
 ## Dying and the ragdoll {#ragdoll}
 

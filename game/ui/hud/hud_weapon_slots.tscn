@@ -7,7 +7,7 @@ size_flags_horizontal = 8
 mouse_filter = 2
 theme_type_variation = &"HudBare"
 script = ExtResource("1_slots")
-touch_region = "BottomLeft"
+touch_region = "TopLeft"
 row = NodePath("Row")
 
 [node name="Row" type="HBoxContainer" parent="."]

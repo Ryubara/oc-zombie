@@ -89,6 +89,12 @@ func _process(delta: float) -> void:
 	_object.aiming = player.aiming
 	_object.aim_amount = player.aim_amount
 	_object.fire_held = Input.is_action_pressed(&"fire")
+	# The touch set's other verbs whose effect a page cannot see at the spawn (a reload at a full
+	# magazine, a blow at air, an interact with nothing near): the smoke reads the actions the
+	# buttons press while the fingers are down, the way `fire_held` reads the hold.
+	_object.use_held = Input.is_action_pressed(&"interact")
+	_object.reload_held = Input.is_action_pressed(&"reload")
+	_object.melee_held = Input.is_action_pressed(&"melee")
 	# The round and points, read from the manager in the `rounds` group; null while the scene
 	# holds none (the manager lands at integration).
 	var rounds: Node = get_tree().get_first_node_in_group(&"rounds")
