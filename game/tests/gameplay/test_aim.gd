@@ -135,7 +135,8 @@ func test_aiming_walks_slower_and_sprint_is_ignored() -> void:
 
 func test_the_fire_button_aims_and_shoots_one_shot_a_press() -> void:
 	# Its own copy, single shot: the pistol is an automatic now, and this test is the
-	# press-per-shot of a single-shot weapon (the Ridgeway Carbine's mode).
+	# press-per-shot of a single-shot weapon (no roster gun is single-shot anymore: the
+	# Ridgeway Carbine is automatic too, Noah's decision, 2026-12-23).
 	var def := _weapon().definition.duplicate()
 	def.fire_mode = WeaponDef.FireMode.SINGLE
 	_weapon().definition = def

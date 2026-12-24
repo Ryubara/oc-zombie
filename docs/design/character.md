@@ -197,7 +197,8 @@ for it — the muzzle flash, the shot sound and the impact where the ray hits ar
 rate, both on the character's step (`CharacterTriggers`): the fire button held with an automatic weapon in the hands,
 and the aim held on a body hostile to the character — aiming down sights on a zombie fires the weapon in the hands at
 its own rate with no press of the fire button, and letting the aim go stops the shots at once. A single-shot weapon
-(the Ridgeway Carbine) keeps its press: aiming on a zombie fires nothing without one. Every weapon has a melee blow
+keeps its press: aiming on a zombie fires nothing without one (no roster gun is single-shot anymore — the Ridgeway
+Carbine is automatic too, Noah's decision, 2026-12-23). Every weapon has a melee blow
 (V) whose clips and numbers are its category's (`gameplay/weapon/categories/`: the fists' jab, cross and hook 1.1 m
 for 15, the pistol's whip, backhand and jab 1.2 m for 25), and the fists (`fists.tres`) throw it on the fire button
 too, with no ammunition and without zooming the view (`fire_zooms` off). Each definition's Aim and zoom group says
