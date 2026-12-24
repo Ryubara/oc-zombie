@@ -7,10 +7,11 @@ extends HudWidget
 ## purchase's sound ride the spot alone; the popup reads the spot's new offer next frame (the
 ## ammunition's words once the weapon is bought).
 ##
-## Two presses reach the button, one purchase each: a finger on a touch screen (the button is a
-## place of the HUD — `touch_zones()` gives the `Hud` and through it the touch layer the
-## button's box and the `buy` action, which this part reads while it shows, the way a weapon
-## slot's tap reads its key) and a mouse click on a desktop (the button's own `pressed`). The
+## One press reaches the button, one purchase: a finger on a touch screen (the button is a place
+## of the HUD — `touch_zones()` gives the `Hud` and through it the touch layer the button's box
+## and the `buy` action, which this part reads while it shows, the way a weapon slot's tap reads
+## its key). The button takes no mouse and no focus: the kit's HUD rule is that no control under
+## the HUD takes the mouse, so the desktop buys with the `Use` verb's own path, which stays. The
 ## text prompt (`HudBuyPrompt`) keeps its place beside this card: it answers every buy spot,
 ## including the paid door, this card answers the wall-buys.
 ##
@@ -38,8 +39,6 @@ var _buy_was_down := false
 func _ready() -> void:
 	super()
 	set_process(true)
-	if buy_button != null:
-		buy_button.pressed.connect(_on_buy_pressed)
 
 
 func _process(_delta: float) -> void:
@@ -120,10 +119,3 @@ func _read_buy_press() -> void:
 func _buy() -> void:
 	if _spot != null and is_instance_valid(_spot) and is_instance_valid(_bound):
 		_spot.purchase(_bound as Node3D)
-
-
-# The desktop's press: a mouse click on the button asks for the same purchase the action
-# carries from a finger (a touch screen's finger never clicks: the layer turns the mouse
-# emulation off, so the two paths cannot fire for one tap).
-func _on_buy_pressed() -> void:
-	_buy()

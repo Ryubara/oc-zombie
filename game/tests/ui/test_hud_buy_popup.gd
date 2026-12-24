@@ -1,9 +1,9 @@
 # The wall-buy popup: the pressable card near a wall-buy. It shows the nearest wall-buy's offer
-# while the player stands close and is gone when they walk away; a press of the `buy` action (the
-# touch layer's place for the button) or a click on the button buys through the spot's own
-# `purchase` — the points gone, the weapon given, the offer becoming the ammunition's — and a
-# press the run cannot pay buys nothing. The `Use` button's path keeps working beside it, and the
-# paid door is passed over (Noah scoped the popup to the wall-buys).
+# while the player stands close and is gone when they walk away; a press of the `buy` action — the
+# touch layer's place for the button, which itself takes no mouse and no focus — buys through the
+# spot's own `purchase`: the points gone, the weapon given, the offer becoming the ammunition's —
+# and a press the run cannot pay buys nothing. The `Use` button's path keeps working beside it (the
+# desktop's buy), and the paid door is passed over (Noah scoped the popup to the wall-buys).
 extends GdUnitTestSuite
 
 const SPOT := "res://gameplay/wall_buy/wall_buy.tscn"
@@ -97,14 +97,18 @@ func test_a_hold_of_the_buy_action_buys_once() -> void:
 	assert_int(_player.loadout.slot_of(load(CARBINE) as WeaponDef)).is_greater_equal(0)
 
 
-func test_a_click_on_the_button_buys() -> void:
+func test_the_button_takes_no_mouse_and_no_focus() -> void:
 	_add_spot(CARBINE, 500, Vector3(0.0, 1.0, 0.0))
 	await _stand_close()
-	_manager.add_points(1000)
-	# The desktop's press: the button's own click, the way a mouse delivers it.
+	# The kit's HUD rule: no control under the HUD takes the mouse, and the card's button takes
+	# no focus either — the desktop buys with the Use verb's path
+	# (test_the_use_button_still_buys_with_the_popup_up), the finger with the action's.
+	assert_int(_widget.buy_button.mouse_filter).is_equal(Control.MOUSE_FILTER_IGNORE)
+	assert_int(_widget.buy_button.focus_mode).is_equal(Control.FOCUS_NONE)
+	# A stray press signal buys nothing: the finger's path is the action, and only it.
 	_widget.buy_button.pressed.emit()
-	assert_int(_manager.points).is_equal(500)
-	assert_int(_player.loadout.slot_of(load(CARBINE) as WeaponDef)).is_greater_equal(0)
+	assert_int(_manager.points).is_equal(0)
+	assert_int(_player.loadout.slot_of(load(CARBINE) as WeaponDef)).is_equal(-1)
 
 
 func test_a_press_the_run_cannot_pay_buys_nothing() -> void:
@@ -124,8 +128,9 @@ func test_the_popup_then_offers_the_ammo() -> void:
 	_add_spot(CARBINE, 500, Vector3(0.0, 1.0, 0.0))
 	await _stand_close()
 	_manager.add_points(1000)
-	_widget.buy_button.pressed.emit()
+	Input.action_press(&"buy")
 	await InputSim.ticks(get_tree(), 2)
+	Input.action_release(&"buy")
 	assert_str(_widget.name_label.text).is_equal("Ridgeway Carbine ammo")
 	assert_str(_widget.price_label.text).is_equal("250")
 

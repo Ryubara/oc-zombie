@@ -63,7 +63,7 @@ func test_the_hud_scene_has_its_regions_and_widgets() -> void:
 
 
 func test_every_hud_control_ignores_the_mouse() -> void:
-	assert_int(_hud.widgets().size()).is_equal(10)
+	assert_int(_hud.widgets().size()).is_equal(11)
 	for node in _hud.root.find_children("*", "Control", true, false):
 		assert_int((node as Control).mouse_filter).is_equal(Control.MOUSE_FILTER_IGNORE)
 
