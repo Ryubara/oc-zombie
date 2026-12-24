@@ -71,10 +71,9 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-; While the touch controls show, the pause button (MenuLayer) sits at the top middle and the
-; lean buttons reach in from its right, so the column starts below the pause button and stands
-; left of the lean buttons' edge; both offsets grow with the HUD's scale, the buttons' do not.
-offset_left = -32.0
+; While the touch controls show, the pause button (MenuLayer) sits at the top middle, so the
+; column starts below it; the offset grows with the HUD's scale, the buttons' do not. (The lean
+; buttons this column used to stand left of are cut from the touch set, so it centres again.)
 offset_top = 96.0
 grow_horizontal = 2
 mouse_filter = 2

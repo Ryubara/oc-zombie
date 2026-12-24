@@ -263,7 +263,7 @@ func test_every_export_of_the_rows_and_the_place_has_its_default_pinned() -> voi
 			&"first_key_number": 1,
 			&"cell_scene": cell_scene,
 			&"place_count": 2,
-			&"touch_region": "BottomLeft",
+			&"touch_region": "TopLeft",
 		},
 		_hotbar:
 		{

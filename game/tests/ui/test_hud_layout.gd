@@ -7,11 +7,13 @@ extends GdUnitTestSuite
 ## (844x390, the decision) and the narrower phones below it. The canvas holds at 1920 wide
 ## (or grows past it on the wider pages) and the HUD scales up as the page shrinks, so the
 ## parts grow toward the touch controls, which stay at fixed canvas pixels. The sweep stops
-## at 640x360 (the narrowest common Android landscape): at 568x320 (an iPhone 5/SE1-era
-## page) the top-left stack's hotbar dips 31 px into the stick's resting ring and the
-## weapon-slots row grazes its bottom by 1.3 px — the 300 px ring cannot fit the 267 px
-## gap between them, and every alternative region collides with a button; the fix (a shorter
-## ItemCounter stack or a smaller stick ring) is a playtest decision, noted in the PR report.
+## at 640x360 (the narrowest common Android landscape). The 568x320 page (an iPhone 5/SE1-era
+## one) stays documented-not-forced. The controls rework of 2026-12-24 moved the stick's
+## resting ring to the bottom left (12% x 85%) and the weapon slots into the top-left stack,
+## so the old overlap (the hotbar dipping 31 px into a left-middle ring) is gone: with the
+## full stack up (coins collected) it ends 3 px above the ring at 640x360 and 740x360, 29 px
+## at 667x375 and 55 px at 844x390. At 568x320 the full stack still reaches the ring — the
+## same documented-not-forced disposition the page has always had.
 const PHONE_SIZES: Array[Vector2i] = [
 	Vector2i(844, 390), Vector2i(740, 360), Vector2i(667, 375), Vector2i(640, 360)
 ]
@@ -165,16 +167,16 @@ func test_every_part_is_on_screen_and_clear_of_the_others_at_phone_and_desktop_s
 
 
 # Every place of the weapon slots and the hotbar is at least a fingertip (44 CSS pixels) on a phone
-# with the touch layer up, the slots go under the stick's resting ring and the hotbar under the
-# health card (the bottom middle is too narrow between the thumbs on a 16:9 phone), and the places
-# stand in one row each, in order.
+# with the touch layer up, the slots join the top-left stack under the hotbar and the hotbar sits
+# under the health card (the bottom corners are the thumbs' and the bottom middle is too narrow
+# between them on a 16:9 phone), and the places stand in one row each, in order.
 func test_the_places_are_a_fingertip_on_a_phone_and_leave_the_thumbs_corner() -> void:
 	var touch: TouchControls = _scene.get_node("PlayerRig/TouchControls")
 	var slots: HudWeaponSlots = _region(&"BottomRight").get_node("HudWeaponSlots")
 	var hotbar: HudHotbar = _region(&"BottomCenter").get_node("HudHotbar")
 	touch.show_mode = TouchControls.ShowMode.ALWAYS
 	touch._set_shown(true)
-	assert_object(slots.get_parent()).is_same(_region(&"BottomLeft"))
+	assert_object(slots.get_parent()).is_same(_region(&"TopLeft"))
 	assert_object(hotbar.get_parent()).is_same(_region(&"TopLeft"))
 	for window in PHONE_SIZES:
 		get_tree().root.size = window
@@ -273,9 +275,10 @@ func test_no_part_is_under_a_touch_button_or_the_resting_stick_on_a_phone() -> v
 # standing by the run's own carbine board: teleporting near the world's AI section wakes its
 # spawners, and a spawner parks the bodies it prewarms out of the tree — an orphan node to every
 # test watching the level while it stands (zombie_spawner.gd's own note on the load-time hold).
-# The popup reads the spot's offer the same either way. (The narrower phones below 844x390 graze
-# the Reload button's corner — the controls rework moves the card to the Use position; the PR
-# report carries the numbers.)
+# The popup reads the spot's offer the same either way. (The controls rework of 2026-12-24 moved
+# the button cluster right: the card now clears every button box at every swept size — 66 px to
+# Crouch at 640x360, 74 px at 667x375, 290 px at the judged 844x390 — where the old cluster
+# grazed Reload's corner; 41 px at the unswept 568x320.)
 func test_the_buy_popup_is_clear_of_the_thumbs_and_the_parts_at_the_judged_sizes() -> void:
 	var touch: TouchControls = _scene.get_node("PlayerRig/TouchControls")
 	_feed_the_parts()
