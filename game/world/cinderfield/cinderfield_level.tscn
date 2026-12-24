@@ -14,6 +14,17 @@
 [ext_resource type="PackedScene" path="res://gameplay/spawn_point/spawn_point.tscn" id="spawn"]
 [ext_resource type="Resource" path="res://gameplay/weapon/ridgeway_carbine.tres" id="carbine"]
 [ext_resource type="Resource" path="res://gameplay/weapon/sweeper_smg.tres" id="smg"]
+[ext_resource type="Material" path="res://assets/materials/cinderfield/bulb_warm.tres" id="m_bulb_warm"]
+[ext_resource type="Material" path="res://assets/materials/cinderfield/bulb_cool.tres" id="m_bulb_cool"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_glow"]
+radius = 1.0
+height = 2.0
+radial_segments = 10
+rings = 6
+
+[sub_resource type="BoxMesh" id="BoxMesh_cord"]
+size = Vector3(1, 1, 1)
 
 [node name="Cinderfield" type="Node3D"]
 
@@ -25,41 +36,109 @@ environment = ExtResource("night_env")
 [node name="Moon" type="DirectionalLight3D" parent="Night"]
 rotation_degrees = Vector3(-65, 135, 0)
 light_color = Color(0.65, 0.72, 1, 1)
-light_energy = 0.3
+light_energy = 0.45
 shadow_enabled = true
 shadow_blur = 1.2
 directional_shadow_mode = 0
 directional_shadow_max_distance = 70.0
 
 [node name="LampHall" type="OmniLight3D" parent="Night"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, -9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, -9)
 light_color = Color(1, 0.72, 0.42, 1)
-light_energy = 1.1
-omni_range = 18.0
+light_energy = 1.45
+omni_range = 15.0
 
 [node name="LampStart" type="OmniLight3D" parent="Night"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 3)
 light_color = Color(1, 0.72, 0.42, 1)
-light_energy = 0.8
+light_energy = 1.0
 omni_range = 11.0
 
 [node name="LampBack" type="OmniLight3D" parent="Night"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2.8, -13.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3.4, -13.5)
 light_color = Color(1, 0.72, 0.42, 1)
-light_energy = 0.7
-omni_range = 10.0
+light_energy = 0.6
+omni_range = 8.0
 
 [node name="LampGate" type="OmniLight3D" parent="Night"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -18)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, -18)
 light_color = Color(0.7, 0.8, 1, 1)
-light_energy = 0.5
+light_energy = 0.55
 omni_range = 12.0
+
+[node name="LampTower" type="OmniLight3D" parent="Night"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 3, -26)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 0.8
+omni_range = 14.0
+
+[node name="Fixtures" type="Node3D" parent="Night"]
+
+[node name="CordHall" type="MeshInstance3D" parent="Night/Fixtures"]
+transform = Transform3D(0.05, 0, 0, 0, 1.2, 0, 0, 0, 0.05, 0, 4.4, -9)
+mesh = SubResource("BoxMesh_cord")
+material_override = ExtResource("m_dark")
+
+[node name="BulbHall" type="MeshInstance3D" parent="Night/Fixtures"]
+transform = Transform3D(0.12, 0, 0, 0, 0.12, 0, 0, 0, 0.12, 0, 3.8, -9)
+mesh = SubResource("SphereMesh_glow")
+material_override = ExtResource("m_bulb_warm")
+
+[node name="CordStart" type="MeshInstance3D" parent="Night/Fixtures"]
+transform = Transform3D(0.05, 0, 0, 0, 1.6, 0, 0, 0, 0.05, 0, 4.2, 3)
+mesh = SubResource("BoxMesh_cord")
+material_override = ExtResource("m_dark")
+
+[node name="BulbStart" type="MeshInstance3D" parent="Night/Fixtures"]
+transform = Transform3D(0.12, 0, 0, 0, 0.12, 0, 0, 0, 0.12, 0, 3.4, 3)
+mesh = SubResource("SphereMesh_glow")
+material_override = ExtResource("m_bulb_warm")
+
+[node name="CordBack" type="MeshInstance3D" parent="Night/Fixtures"]
+transform = Transform3D(0.05, 0, 0, 0, 1.6, 0, 0, 0, 0.05, 10, 4.2, -13.5)
+mesh = SubResource("BoxMesh_cord")
+material_override = ExtResource("m_dark")
+
+[node name="BulbBack" type="MeshInstance3D" parent="Night/Fixtures"]
+transform = Transform3D(0.12, 0, 0, 0, 0.12, 0, 0, 0, 0.12, 10, 3.4, -13.5)
+mesh = SubResource("SphereMesh_glow")
+material_override = ExtResource("m_bulb_warm")
+
+[node name="CordGate" type="MeshInstance3D" parent="Night/Fixtures"]
+transform = Transform3D(0.05, 0, 0, 0, 1.6, 0, 0, 0, 0.05, 0, 4.2, -18)
+mesh = SubResource("BoxMesh_cord")
+material_override = ExtResource("m_dark")
+
+[node name="BulbGate" type="MeshInstance3D" parent="Night/Fixtures"]
+transform = Transform3D(0.12, 0, 0, 0, 0.12, 0, 0, 0, 0.12, 0, 3.4, -18)
+mesh = SubResource("SphereMesh_glow")
+material_override = ExtResource("m_bulb_cool")
 
 [node name="Boundary" type="Node3D" parent="."]
 
-[node name="Floor" parent="Boundary" instance=ExtResource("blk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -13)
-size = Vector3(28, 1, 42)
+[node name="FloorYard" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -26.375)
+size = Vector3(28, 1, 15.25)
+material = ExtResource("m_floor")
+
+[node name="FloorHallWest" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.875, -0.5, -9.5)
+size = Vector3(20.25, 1, 18.5)
+material = ExtResource("m_floor")
+
+[node name="FloorBackRooms" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.125, -0.5, -13.75)
+size = Vector3(7.75, 1, 10)
+material = ExtResource("m_floor")
+
+[node name="FloorHallEast" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.125, -0.5, -4.5)
+size = Vector3(7.75, 1, 8.5)
+material = ExtResource("m_floor")
+
+[node name="FloorStart" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 3.875)
+size = Vector3(28, 1, 8.25)
 material = ExtResource("m_floor")
 
 [node name="WallNorth" parent="Boundary" instance=ExtResource("blk")]
@@ -202,12 +281,32 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.625, 2.5, -8.75)
 size = Vector3(2.25, 5, 0.5)
 material = ExtResource("m_wall")
 
+[node name="Roof" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, -5.5)
+size = Vector3(29, 0.4, 27)
+material = ExtResource("m_wall")
+
 [node name="Landmarks" type="Node3D" parent="."]
 
 [node name="BellTower" parent="Landmarks" instance=ExtResource("blk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 6, -30)
 size = Vector3(4, 12, 4)
+material = ExtResource("m_wall")
+
+[node name="TowerCap" parent="Landmarks" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 12.15, -30)
+size = Vector3(4.6, 0.3, 4.6)
 material = ExtResource("m_dark")
+
+[node name="TowerSpire" parent="Landmarks" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 13.1, -30)
+size = Vector3(0.35, 1.6, 0.35)
+material = ExtResource("m_dark")
+
+[node name="Beacon" type="MeshInstance3D" parent="Landmarks"]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 10.5, 14.05, -30)
+mesh = SubResource("SphereMesh_glow")
+material_override = ExtResource("m_bulb_warm")
 
 [node name="Rubble" type="Node3D" parent="."]
 
@@ -250,6 +349,59 @@ material = ExtResource("m_orange")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0.45, -19.75)
 size = Vector3(2, 0.9, 1)
 material = ExtResource("m_orange")
+
+[node name="RubbleH2" parent="Rubble" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.35, -17)
+size = Vector3(1.6, 0.7, 1.2)
+material = ExtResource("m_orange")
+
+[node name="RubbleY1" parent="Rubble" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.4, -22)
+size = Vector3(2, 0.8, 1.5)
+material = ExtResource("m_orange")
+
+[node name="RubbleY2" parent="Rubble" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.3, -31)
+size = Vector3(1.8, 0.6, 1.4)
+material = ExtResource("m_orange")
+
+[node name="CrateStart" parent="Rubble" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.5, 5)
+size = Vector3(1, 1, 1)
+material = ExtResource("m_orange")
+
+[node name="SandbagC" parent="Rubble" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.4, -17.8)
+size = Vector3(2.4, 0.8, 0.9)
+material = ExtResource("m_orange")
+
+[node name="SandbagD" parent="Rubble" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.4, -19.9)
+size = Vector3(1.8, 0.8, 0.9)
+material = ExtResource("m_orange")
+
+[node name="Dressing" type="Node3D" parent="."]
+
+[node name="BeamHallW" parent="Dressing" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0.1, -4.5)
+size = Vector3(2.2, 0.2, 0.2)
+material = ExtResource("m_dark")
+
+[node name="BeamHallE" parent="Dressing" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0.1, -4)
+size = Vector3(0.2, 0.2, 2.6)
+material = ExtResource("m_dark")
+
+[node name="BeamYard" parent="Dressing" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0.1, -27.5)
+size = Vector3(2.4, 0.2, 0.2)
+material = ExtResource("m_dark")
+
+[node name="WellYard" parent="Dressing" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.45, -22)
+size = Vector3(1.6, 0.9, 1.6)
+kind = 1
+material = ExtResource("m_wall")
 
 [node name="Doors" type="Node3D" parent="."]
 

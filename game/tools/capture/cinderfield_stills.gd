@@ -1,9 +1,10 @@
-## Cinderfield's blockout at the phone's size: five views of the new map — the spawn's own view
+## Cinderfield's blockout at the phone's size: six views of the new map — the spawn's own view
 ## down the hall, the boarded west windows, the yard under the bell tower, the paid door, the
-## breach — each held a few frames for the still. The round's alive cap sits at 0 (the driver's
-## spawn gate; `start_round` never resets it), so no zombie ever walks and the views are the map
-## alone. The run's furniture is the wiring's: the scene stands as the
-## tree's current scene, so the spawns, the night and the arena's cells are Cinderfield's.
+## breach, and the beacon from across the yard — each held a few frames for the still. The
+## round's alive cap sits at 0 (the driver's spawn gate; `start_round` never resets it), so no
+## zombie ever walks and the views are the map alone. The run's furniture is the wiring's: the
+## scene stands as the tree's current scene, so the spawns, the night and the arena's cells are
+## Cinderfield's.
 ##
 ## The rig's camera keeps the spawn's look state — `teleport` cuts its position but not its
 ## orientation, and the look state only moves with input — so the views are filmed by a free
@@ -12,7 +13,7 @@
 ##
 ## Record it with Movie Maker through the kit:
 ## `gds capture frames --project game --scene res://tools/capture/cinderfield_stills.tscn`
-## with `--seconds 8`.
+## with `--seconds 9` (six views: the settle plus six holds).
 ## It lives in tools/, which the export leaves out, and nothing in the game refers to it.
 extends Node
 
@@ -33,6 +34,9 @@ const VIEWS: Array[Array] = [
 	[Vector3(0.0, 0.0, -23.5), 2.13],
 	[Vector3(4.0, 0.0, -13.5), PI / 2.0],
 	[Vector3(-6.0, 0.0, -22.5), -0.82],
+	# The yard's south-west corner, ~25 m from the tower: far enough that the beacon on the
+	# spire sits inside the frame (a level view from the yard's middle cuts the tower at ~7 m).
+	[Vector3(-12.0, 0.0, -20.0), 1.99],
 ]
 
 var _frame := 0
