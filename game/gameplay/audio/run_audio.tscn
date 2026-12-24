@@ -14,6 +14,8 @@
 [ext_resource type="AudioStream" path="res://assets/audio/player/player_death_2.ogg" id="pdeath2"]
 [ext_resource type="AudioStream" path="res://assets/audio/economy/wallbuy_purchase_1.ogg" id="buy1"]
 [ext_resource type="AudioStream" path="res://assets/audio/economy/wallbuy_purchase_2.ogg" id="buy2"]
+[ext_resource type="AudioStream" path="res://assets/audio/economy/points_tick_1.ogg" id="tick1"]
+[ext_resource type="AudioStream" path="res://assets/audio/economy/points_tick_2.ogg" id="tick2"]
 [ext_resource type="AudioStream" path="res://assets/audio/barrier/barrier_repair_1.ogg" id="repair1"]
 [ext_resource type="AudioStream" path="res://assets/audio/barrier/barrier_repair_2.ogg" id="repair2"]
 [ext_resource type="AudioStream" path="res://assets/audio/zombie/zombie_chew_1.ogg" id="chew1"]
@@ -71,6 +73,15 @@ stream_0/weight = 1.0
 stream_1/stream = ExtResource("buy2")
 stream_1/weight = 1.0
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tick"]
+streams_count = 2
+stream_0/stream = ExtResource("tick1")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("tick2")
+stream_1/weight = 1.0
+random_pitch = 1.04
+random_volume_offset_db = 1.0
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_repair"]
 streams_count = 2
 stream_0/stream = ExtResource("repair1")
@@ -95,6 +106,15 @@ unique_name_in_owner = true
 bus = &"SFX"
 volume_db = -18.0
 stream = ExtResource("sting")
+
+[node name="PointsTick" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+bus = &"SFX"
+; The earn tick: the run's most frequent sound (every hit and kill pays), so it sits under the
+; feedback family at the fill plan's -20 dB. Non-positional like the sting — the payment window
+; carries no place, and the HUD's popups say where the fight was.
+volume_db = -20.0
+stream = SubResource("AudioStreamRandomizer_tick")
 
 [node name="ZombieSpawn" type="AudioStreamPlayer3D" parent="."]
 unique_name_in_owner = true
