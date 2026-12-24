@@ -1,6 +1,7 @@
 # The wall-buy spot's economy through its `Interactable`: the first use costs the price and
 # gives the weapon with full ammo (its full magazine and its full reserve), the spot then sells
-# ammunition for half the gun's price, a spend the run cannot pay does nothing (the manager says
+# ammunition for half the gun's price — a sale the reserve cannot take says no and moves no
+# points (the buyer's refund path), a spend the run cannot pay does nothing (the manager says
 # `spend_rejected`), and the prompt shows the offer's words only while the player stands close.
 # One case walks the whole buy through the player's own interactor.
 extends GdUnitTestSuite
@@ -107,14 +108,35 @@ func test_the_spot_then_sells_ammo_for_half() -> void:
 	_manager.add_points(1000)
 	_spot.get_node("Interactable").interact(_player)
 	var slot := _player.loadout.slot_of(load(CARBINE) as WeaponDef)
-	_player.loadout.select(slot)
-	await InputSim.ticks(get_tree(), 2)
+	# The switch brings the gun out (holster + draw), and the fighting spends its reserve down:
+	# the gun arrives full (the full-ammo contract), and a sale at a full reserve is refused (the
+	# case below pins it) — the sale tops a spent reserve.
+	await _seconds(0.9)
+	_player.weapon.set_ammo(_player.weapon.ammo, 60)
 	_spot.get_node("Interactable").interact(_player)
 	assert_int(_manager.points).is_equal(250)
 	var ammo: Array = _player.loadout.ammo_of(slot)
-	# The gun arrives with its reserve full (the full-ammo contract), so the sale tops against
-	# the cap; the price pin is this case's point.
+	# The sale gives the weapon's `start_reserve` rounds (the spot's `ammo_rounds` is 0): 60 of
+	# the 120 the spent reserve had room for.
+	assert_int(ammo[1]).is_equal(120)
+
+
+func test_an_ammo_sale_at_a_full_reserve_says_no_and_moves_no_points() -> void:
+	# #21's full-reserve grant made this reachable in normal play: the gun arrives with its
+	# reserve full, and the spot keeps selling ammunition. A sale with zero rounds fitting says
+	# no — `WeaponLoadout.take_ammo` returns false — and the buyer's refund path (the spot's own
+	# `purchase`) says it: the run's points do not move, and no round is spent for nothing.
+	_manager.add_points(1000)
+	_spot.get_node("Interactable").interact(_player)
+	var slot := _player.loadout.slot_of(load(CARBINE) as WeaponDef)
+	await _seconds(0.9)  # The gun is in the hands; its reserve is still full.
+	var ammo: Array = _player.loadout.ammo_of(slot)
 	assert_int(ammo[1]).is_equal(180)
+	var was_points := _manager.points  # The gun's price is spent; the sale comes next.
+	_spot.get_node("Interactable").interact(_player)
+	assert_int(_manager.points).is_equal(was_points)  # The sale said no: no points moved.
+	ammo = _player.loadout.ammo_of(slot)
+	assert_int(ammo[1]).is_equal(180)  # And the reserve is untouched.
 
 
 func test_an_ammo_sale_the_run_cannot_pay_leaves_the_stock_alone() -> void:
