@@ -409,10 +409,12 @@ func _move(delta: float) -> void:
 
 
 ## True when a shot may leave on the tick `command` is stepped: the fire button was just pressed
-## or is still buffered (or held, with an automatic weapon, or a burst is under way) and the weapon
-## is ready, or the melee
+## or is still buffered (or held, with an automatic weapon, or a burst is under way, or the aim
+## holds the trigger on a hostile), and the weapon is ready, or the melee
 ## button was pressed and a blow can start (it is aimed the same way). A controller asks it to
-## know whether the command needs the crosshair's ray (`PlayerCommand.has_shot`).
+## know whether the command needs the crosshair's ray (`PlayerCommand.has_shot`). The aim's own
+## trigger reads the last step's state (`CharacterTriggers.held_by_aim()`), so its yes can be a
+## tick behind the command asked about; the shot block it writes is the crosshair's either way.
 func shot_wanted(command: PlayerCommand) -> bool:
 	if weapon == null or state == State.DEAD:
 		return false
@@ -423,7 +425,13 @@ func shot_wanted(command: PlayerCommand) -> bool:
 	var held := weapon.definition
 	if held != null and not held.fire_allowed(command.aim):
 		return false
-	return _fire_buffer > 0.0 or fire_press(command) or _trigger_held(command) or weapon.bursting
+	return (
+		_fire_buffer > 0.0
+		or fire_press(command)
+		or CharacterTriggers.held_by_fire(self, command)
+		or CharacterTriggers.held_by_aim(self)
+		or weapon.bursting
+	)
 
 
 ## True when `command` is a new press of the fire button: its press flag, or the button down when
@@ -434,17 +442,6 @@ func fire_press(command: PlayerCommand) -> bool:
 	if command.fire_pressed:
 		return not _fire_echo
 	return command.fire and not _fire_was
-
-
-## True when `command` holds the trigger of an automatic weapon: each tick it is held pulls once
-## more (spaced by the fire rate), with no buffer, so letting go stops the shots at once.
-func _trigger_held(command: PlayerCommand) -> bool:
-	return (
-		weapon != null
-		and weapon.definition != null
-		and weapon.definition.fire_mode == WeaponDef.FireMode.AUTOMATIC
-		and command.fire
-	)
 
 
 ## The ray the character aims along, from the command of its last step: where it starts and its
@@ -906,7 +903,8 @@ func _use_input(delta: float) -> void:
 
 
 # The weapon presses (switch, reload), then the trigger: a press of the fire button waits a moment
-# for the arm to come up, then shoots (or clicks on an empty magazine).
+# for the arm to come up, then shoots (or clicks on an empty magazine); the aim holds the trigger
+# of an automatic weapon on a hostile too, with no press (Noah's directive, 2026-12-23).
 func _use_weapon(delta: float) -> void:
 	_fire_buffer = maxf(_fire_buffer - delta, 0.0)
 	if loadout != null:
@@ -921,7 +919,7 @@ func _use_weapon(delta: float) -> void:
 	if last_command.reload_pressed:
 		weapon.reload()
 	var pressed := fire_press(last_command)
-	var held := _trigger_held(last_command)
+	var held := CharacterTriggers.held_by_fire(self, last_command)
 	# The melee button throws the weapon's blow, as the fire button of a melee weapon (the empty
 	# hands) does, at once: a blow waits for no aim (gdstudio #1254).
 	var blow := last_command.melee_pressed
@@ -942,7 +940,9 @@ func _use_weapon(delta: float) -> void:
 		_fire_buffer = tuning.fire_buffer_time
 	_release_burst(last_command)
 	var burst := weapon.bursting
-	var wanted := _fire_buffer > 0.0 or held or burst
+	# The aim's own trigger on a hostile (Noah's directive, 2026-12-23) pulls the same way, its
+	# gates the trigger's own, so the press's zeroes above leave it alone.
+	var wanted := _fire_buffer > 0.0 or held or burst or CharacterTriggers.held_by_aim(self)
 	if wanted and aiming and aim_amount >= tuning.shot_aim_amount and _within_reach():
 		# A burst's later shots are not the press: a press made during it stays buffered.
 		if weapon.pull(_aim_origin(), _aim_direction()) != Weapon.Pull.BUSY and not burst:

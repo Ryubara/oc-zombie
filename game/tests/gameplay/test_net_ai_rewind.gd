@@ -32,6 +32,7 @@ const LEAD_SHARE := 0.7
 const MAX_MEAN_GAP := 0.1
 const MAX_WORST_GAP := 0.2
 const PISTOL := "res://gameplay/weapon/pistol.tres"
+const PROJECTILE := "res://gameplay/projectile/projectile.tscn"
 
 var _rig: OnlineRig
 var _ada: NetClient
@@ -44,7 +45,11 @@ var _hitscan := false
 
 
 func after_test() -> void:
-	(load(PISTOL) as WeaponDef).hitscan = false
+	# The pistol's own numbers (Noah's directive, 2026-12-23): a hitscan automatic, no scene.
+	var pistol := load(PISTOL) as WeaponDef
+	pistol.hitscan = false
+	pistol.kind = WeaponDef.Kind.HITSCAN
+	pistol.projectile_scene = null
 	_hitscan = false
 	_rig = null
 	_ada = null
@@ -170,7 +175,13 @@ func _server_chest(runner: AiCharacter) -> Vector3:
 # Ada facing the lane, and sends a guard running across it; returns the guard once both screens
 # draw it mid-lane.
 func _run_guard(rewind_seconds := 0.6) -> AiCharacter:
-	(load(PISTOL) as WeaponDef).hitscan = _hitscan
+	# The pistol is a hitscan automatic (Noah's directive, 2026-12-23): a case that wants the
+	# round makes it a projectile one, with the scene its file no longer holds. `after_test`
+	# puts the file back.
+	var pistol := load(PISTOL) as WeaponDef
+	pistol.hitscan = _hitscan
+	pistol.kind = WeaponDef.Kind.HITSCAN if _hitscan else WeaponDef.Kind.PROJECTILE
+	pistol.projectile_scene = null if _hitscan else load(PROJECTILE)
 	_rig = auto_free(OnlineRig.new(false))
 	_rig.delay = DELAY
 	_rig.prepare_server = func(server: NetServer) -> void: server.ai_rewind_seconds = rewind_seconds

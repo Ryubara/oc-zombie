@@ -70,7 +70,9 @@ func test_aim_then_fire_then_letting_go_of_both_is_normal_on_the_next_frame() ->
 	await InputSim.ticks(get_tree(), 20)
 	_fire(true)
 	await InputSim.ticks(get_tree(), 20)
-	assert_array(shots).has_size(1)
+	# The pistol is an automatic now: the hold fires more than one shot; what this test pins
+	# is the letting go, not the count.
+	assert_array(shots).is_not_empty()
 	assert_bool(_player.aiming).is_true()
 	assert_float(_player._target_speed(1.0)).is_less(_tuning.run_speed)
 	await _release_all()
@@ -82,7 +84,9 @@ func test_fire_alone_hip_fire_is_normal_on_the_next_frame() -> void:
 	var shots := _shots()
 	_fire(true)
 	await InputSim.ticks(get_tree(), 30)
-	assert_array(shots).has_size(1)
+	# The pistol is an automatic now: the hold fires more than one shot; what this test pins
+	# is the letting go, not the count.
+	assert_array(shots).is_not_empty()
 	assert_bool(_player.aiming).is_true()
 	assert_bool(_player.aim_held).is_false()
 	await _release_all()

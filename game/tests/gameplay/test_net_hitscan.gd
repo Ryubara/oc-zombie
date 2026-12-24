@@ -7,6 +7,7 @@
 extends GdUnitTestSuite
 
 const PISTOL := "res://gameplay/weapon/pistol.tres"
+const PROJECTILE := "res://gameplay/projectile/projectile.tscn"
 ## Where Ada aims: the floor this far ahead, so the shot is a HIT.
 const AIM_AHEAD := 3.0
 ## Ticks of aim held before the press (the arm comes up in `aim_pose_time`).
@@ -16,7 +17,11 @@ var _rig: NetServerRig
 
 
 func after_test() -> void:
-	(load(PISTOL) as WeaponDef).hitscan = false
+	# The pistol's own numbers (Noah's directive, 2026-12-23): a hitscan automatic, no scene.
+	var pistol := load(PISTOL) as WeaponDef
+	pistol.hitscan = false
+	pistol.kind = WeaponDef.Kind.HITSCAN
+	pistol.projectile_scene = null
 	_rig = null
 
 
@@ -48,7 +53,12 @@ func test_a_projectile_shot_costs_the_same_two_events_on_the_wire() -> void:
 # carried: the event bytes and kinds, the TICKs of the SHOT and the HIT, and the projectiles the
 # server's world held after the press.
 func _one_shot(hitscan: bool) -> Dictionary:
-	(load(PISTOL) as WeaponDef).hitscan = hitscan
+	# The pistol is a hitscan automatic (Noah's directive, 2026-12-23): the projectile case makes
+	# it one again, with the scene its file no longer holds. `after_test` puts the file back.
+	var pistol := load(PISTOL) as WeaponDef
+	pistol.hitscan = hitscan
+	pistol.kind = WeaponDef.Kind.HITSCAN if hitscan else WeaponDef.Kind.PROJECTILE
+	pistol.projectile_scene = null if hitscan else load(PROJECTILE)
 	_rig = auto_free(NetServerRig.new())
 	add_child(_rig)
 	assert_bool(_rig.start()).is_true()

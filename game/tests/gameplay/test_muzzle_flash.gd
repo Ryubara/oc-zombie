@@ -4,6 +4,7 @@
 extends GdUnitTestSuite
 
 const WEAPON := "res://gameplay/weapon/weapon.tscn"
+const PROJECTILE := "res://gameplay/projectile/projectile.tscn"
 
 var _world: Node3D
 var _emitter: EffectEmitter
@@ -23,6 +24,11 @@ func before_test() -> void:
 	_weapon = load(WEAPON).instantiate() as Weapon
 	_world.add_child(_weapon)
 	_weapon.muzzle = _muzzle
+	# Its own copy, a projectile one: the pistol is a hitscan automatic with no projectile scene
+	# (Noah's directive, 2026-12-23), and this suite reads the projectile `fire()` hands back.
+	_weapon.definition = _weapon.definition.duplicate()
+	_weapon.definition.kind = WeaponDef.Kind.PROJECTILE
+	_weapon.definition.projectile_scene = load(PROJECTILE)
 	await get_tree().physics_frame
 
 

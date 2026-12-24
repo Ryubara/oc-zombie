@@ -110,7 +110,9 @@ func test_fire_needs_aim_shoots_only_with_the_aim_button_held() -> void:
 	assert_int(_player.weapon.ammo).is_equal(full)
 	InputSim.mouse_button(MOUSE_BUTTON_LEFT, false)
 	await _hold_aim()
-	await _hold_fire(20)
+	# Held under one shot interval (15 ticks at 4 a second): the automatic pistol (Noah's
+	# directive, 2026-12-23) fires its one shot and the hold is no second one yet.
+	await _hold_fire(10)
 	assert_bool(_player.fire_held).is_true()
 	assert_int(_player.weapon.ammo).is_equal(full - 1)
 

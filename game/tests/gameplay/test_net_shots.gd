@@ -1,8 +1,9 @@
 # Shots, hits and deaths online (gdstudio #906): a game server and two predicting clients, each in a
 # world of its own and joined over a real socket on 127.0.0.1 (`OnlineRig`). The clients fire with
 # their commands, as a player does, never with a call beside the step. Ada shoots a target: on
-# Bo's screen her puppet fires (a cosmetic projectile, the flash, the sound), the impact plays and
-# the target falls, and no client applies a hit itself. Ada shoots Bo three times: his health
+# Bo's screen her puppet fires (a cosmetic hitscan shot — the flash, the sound; the pistol is one
+# since Noah's directive, 2026-12-23), the impact plays and the target falls, and no client
+# applies a hit itself. Ada shoots Bo three times: his health
 # falls on both screens as the server's does, he dies into a ragdoll on both, and gets up where
 # the server says. At 200 ms each way the server's rule decides: a shot at where a running Bo is
 # drawn misses, and the same shot at a Bo who stands hits.
@@ -87,8 +88,9 @@ func test_a_shot_at_a_target_is_seen_on_the_other_screen() -> void:
 	assert_bool(await _rig.until(fell, 180)).is_true()
 	assert_bool(target_on_server.is_down()).is_true()
 	assert_int(fired.size()).is_equal(1)
-	assert_object(fired[0]).is_not_null()
-	assert_bool(fired[0].authoritative).is_false()
+	# A hitscan shot (Noah's directive, 2026-12-23): no projectile left, the shot is the flash,
+	# the sound and the server's HIT.
+	assert_object(fired[0]).is_null()
 	assert_int(sounds[0]).is_equal(1)
 	assert_int(flashes[0]).is_greater_equal(1)
 	assert_array(impacts).contains([target_on_bo])
