@@ -90,7 +90,10 @@ radio sting, about 2,600 credits**, and no music track in v1.
   Sweeper SMG's shot set and its reload mechanics (the template's pistol and rifle sets cover the starting gun and the
   carbine); the horde — groans, an attack swipe, a death rattle, the one zombie type's whole voice
   ([Zombies](zombies.md)); barrier work — a plank hammered back on, a plank breaking; and the round-start radio
-  sting, ~10 s of filtered radio burst. No points-earned tick: the HUD's number is the feedback.
+  sting, ~10 s of filtered radio burst. No points-earned tick in the v1 plan — the HUD's number was the feedback; the
+  tick landed later: `RunAudio` hears the payment window's earn (a `points_changed` delta up — a spend is silent) and
+  says it at -20 dB, an `AudioStreamRandomizer` pair of the two takes, at most one tick per `TICK_MIN_INTERVAL`
+  (0.15 s), so a burst's many earns say one while the HUD's points popups still show every delta.
 - **Budget**: Noah's ~2,600-credit scope is the batch plan's ceiling; the clips above estimate nearer 600-900, so the
   rest of the 8,000 stays unspent for playtest fixes and a Cinderfield ambience variant. Credits are read from
   `GET /v1/user/subscription` before and after each batch (the recipe's plan, generate, encode and check steps).

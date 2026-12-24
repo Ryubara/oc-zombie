@@ -9,6 +9,9 @@
 # here, and the economy features fire them: the wall-buy and the paid door, the barrier's
 # board-up and its gnaw for a chew — each case fires one at the run's own spot and pins the
 # sound's place, and a world that is not the run stays silent however it is fired.
+# The points tick rides the manager's `points_changed`: an earn (the delta up) says the tick at
+# the listener's own pace — the direction gate keeps a spend silent, and the burst cap
+# (`RunAudio.TICK_MIN_INTERVAL`) holds a flush's many earns to one tick, the cases pinned below.
 extends GdUnitTestSuite
 
 ## The set's folders and the clips each holds (the staging manifest's inventory).
@@ -16,12 +19,13 @@ const FOLDERS := {
 	"zombie": 8,
 	"player": 4,
 	"rounds": 1,
-	"economy": 2,
+	"economy": 4,
 	"barrier": 2,
 }
 ## Every player's shipped level (dB) — the mix the listening clip was recorded at.
 const LEVELS := {
 	"Sting": -18.0,
+	"PointsTick": -20.0,
 	"ZombieSpawn": -16.0,
 	"ZombieHurt": -16.0,
 	"ZombieDeath": -16.0,
@@ -138,6 +142,7 @@ func test_every_v1_player_is_on_the_sfx_bus_at_its_shipped_volume() -> void:
 	var sting: AudioStreamPlayer = _run_audio.get_node("Sting")
 	assert_str(sting.stream.resource_path).is_equal("res://assets/audio/rounds/round_sting_1.ogg")
 	for player_name: String in [
+		"PointsTick",
 		"ZombieSpawn",
 		"ZombieHurt",
 		"ZombieDeath",
@@ -147,7 +152,16 @@ func test_every_v1_player_is_on_the_sfx_bus_at_its_shipped_volume() -> void:
 		"BarrierRepair",
 		"ZombieChew"
 	]:
-		var stream: AudioStream = (_run_audio.get_node(player_name) as AudioStreamPlayer3D).stream
+		# The tick is a 2D player like the sting (the payment window has no place), the rest
+		# are 3D — the two player classes are siblings in Godot 4, so each is read as its own.
+		var node: Node = _run_audio.get_node(player_name)
+		var stream: AudioStream
+		if node is AudioStreamPlayer:
+			stream = (node as AudioStreamPlayer).stream
+		elif node is AudioStreamPlayer3D:
+			stream = (node as AudioStreamPlayer3D).stream
+		else:
+			stream = null
 		var randomizer := stream as AudioStreamRandomizer
 		assert_object(randomizer).is_not_null()
 		assert_int(randomizer.streams_count).is_equal(2)
@@ -161,6 +175,44 @@ func test_the_round_started_signal_plays_the_sting() -> void:
 	# The next round's start plays it again: the cue is one signature sound per round.
 	_manager().start_round(2)
 	assert_bool((_run_audio.get_node("Sting") as AudioStreamPlayer).playing).is_true()
+
+
+func test_an_earn_says_the_tick_and_a_spend_is_silent() -> void:
+	await _stand_up_the_run()
+	var said: Array[int] = []
+	_run_audio.tick_played.connect(func(gain: int) -> void: said.append(gain))
+	# The payment window's earn says the tick, with the points it paid: the round's first kill
+	# pays its torso reward ...
+	_manager().report_zombie_killed()
+	assert_array(said).is_equal([RoundManager.TORSO_REWARD])
+	assert_bool((_run_audio.get_node("PointsTick") as AudioStreamPlayer).playing).is_true()
+	# ... a hit's report pays the hit reward too, once the interval has passed (ten frames at
+	# the pinned 60 physics ticks a second clear `TICK_MIN_INTERVAL`) ...
+	await InputSim.ticks(get_tree(), 10)
+	_manager().report_zombie_hit()
+	assert_array(said).is_equal([RoundManager.TORSO_REWARD, RoundManager.HIT_REWARD])
+	# ... and a spend is silent: the direction gate reads the delta down and says nothing.
+	_manager().spend_points(RoundManager.TORSO_REWARD + RoundManager.HIT_REWARD)
+	assert_array(said).is_equal([RoundManager.TORSO_REWARD, RoundManager.HIT_REWARD])
+
+
+func test_the_tick_holds_its_minimum_interval_under_a_burst() -> void:
+	await _stand_up_the_run()
+	# The decision pinned: one tick per 0.15 s at most, whatever the burst (the constant's
+	# comment carries the reasoning).
+	assert_float(RunAudio.TICK_MIN_INTERVAL).is_equal(0.15)
+	var said: Array[int] = []
+	_run_audio.tick_played.connect(func(gain: int) -> void: said.append(gain))
+	# The burst's shape — the driver's deferred flush pays a frame's hits at once: ten earns in
+	# the same frame say one tick, the first; the rest pay silently under the interval.
+	for _i in 10:
+		_manager().report_zombie_hit()
+	assert_array(said).is_equal([RoundManager.HIT_REWARD])
+	assert_bool((_run_audio.get_node("PointsTick") as AudioStreamPlayer).playing).is_true()
+	# The interval's passes: the next earn says the tick again.
+	await InputSim.ticks(get_tree(), 10)
+	_manager().report_zombie_hit()
+	assert_array(said).is_equal([RoundManager.HIT_REWARD, RoundManager.HIT_REWARD])
 
 
 func test_a_zombie_spawn_says_its_groan_at_the_zombie() -> void:
@@ -354,6 +406,10 @@ func test_an_economy_event_in_a_world_that_is_not_the_run_stays_silent() -> void
 	assert_int(task.update(0.25)).is_equal(AiTask.Status.RUNNING)
 	await InputSim.ticks(get_tree(), 2)
 	assert_bool((_run_audio.get_node("ZombieChew") as AudioStreamPlayer3D).playing).is_false()
+	# An earn rides the same gate: the manager pays by hand and the listener never adopted (the
+	# adoption keeps the run scene), so the tick stays dark however the points move.
+	_manager().add_points(10)
+	assert_bool((_run_audio.get_node("PointsTick") as AudioStreamPlayer).playing).is_false()
 
 
 func test_every_clip_of_the_set_is_named_by_the_listener_scene() -> void:
