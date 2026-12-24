@@ -105,6 +105,18 @@ func _process(delta: float) -> void:
 		_object.pause_x = middle.x
 		_object.pause_y = middle.y
 		_object.pause_shown = pause_button.is_visible_in_tree()
+	# Where the wall-buy popup's Buy button is while the popup shows, in canvas pixels: the popup
+	# is a HUD part, not a screen's button, so `UiProbeFields` above does not carry it, and a
+	# browser test that taps the button reads these (a finger far from a wall-buy finds
+	# `buy_shown` false and the places stale).
+	var popup: HudBuyPopup = get_viewport().find_child("HudBuyPopup", true, false)
+	if popup != null and popup.is_visible_in_tree() and popup.buy_button != null:
+		var buy_middle := popup.buy_button.get_global_transform() * (popup.buy_button.size * 0.5)
+		_object.buy_x = buy_middle.x
+		_object.buy_y = buy_middle.y
+		_object.buy_shown = true
+	else:
+		_object.buy_shown = false
 	_object.on_floor = player.is_on_floor()
 	if camera_rig != null:
 		_object.yaw = camera_rig.yaw
