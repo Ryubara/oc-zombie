@@ -21,6 +21,15 @@ extends CanvasLayer
 ## `relative` of a drag, which is wrong with two fingers down in a browser). The view turns a
 ## share of what was dragged every drawn frame, not once per finger sample.
 ##
+## A finger's index is not trusted alone: an iOS web export reports an unstable touch index
+## per event (godot#95941), so a lift can name a finger that never went down. The layer
+## counts the touches it sees. A lift frees the stick when it happens where the stick finger
+## was, or when every press is matched by a release; a move-zone touch-down takes the stick
+## over when no older press is unmatched, letting go of the stale push first, so one missed
+## lift neither kills the stick nor keeps the character drifting. A drag with an unknown
+## index is the stick finger's when it is in the move zone, near the stick. A press that is
+## still unmatched keeps its finger's jobs, so two fingers never swap.
+##
 ## Other parts of the screen can be places a finger presses an action on (a HUD's weapon slots):
 ## `add_zone_source(node)` with a node whose `touch_zones()` gives `{rect, action}` boxes in canvas
 ## pixels. A finger that lands in one presses its action while it stays down, before any button,
@@ -133,6 +142,12 @@ var _pending_look := Vector2.ZERO
 var _pressed: Dictionary[StringName, float] = {}
 var _zone_sources: Array[Object] = []
 var _zone_fingers: Dictionary[int, StringName] = {}
+## Every touch the layer has seen: a press and its lift, whatever job the finger took. The
+## counts are never reset (not even by `_release_all`): a press counted before a suspend
+## keeps its bookkeeping, or a late lift would look like it freed a finger the layer never
+## saw, and the stick could be taken from a finger that is genuinely held.
+var _touch_presses := 0
+var _touch_releases := 0
 
 
 func _ready() -> void:
@@ -170,9 +185,11 @@ func _input(event: InputEvent) -> void:
 			_set_shown(true)
 		if _shown:
 			if touch.pressed:
+				_touch_presses += 1
 				_finger_down(touch.index, touch.position)
 			else:
-				_finger_up(touch.index)
+				_touch_releases += 1
+				_finger_up(touch.index, touch.position)
 	elif event is InputEventScreenDrag and _shown:
 		var drag := event as InputEventScreenDrag
 		_finger_moved(drag.index, drag.position)
@@ -340,11 +357,8 @@ func _finger_down(index: int, at: Vector2) -> void:
 			_look_fingers[index] = at
 		return
 	if _in_zone(move_zone, at, true):
-		if _stick_finger < 0:
-			_stick_finger = index
-			_stick_origin = at
-			_stick_at = at
-			_apply_stick()
+		if _stick_finger < 0 or not _stick_finger_may_be_alive():
+			_take_over_stick(index, at)
 	elif _in_zone(look_zone, at, false):
 		_look_fingers[index] = at
 
@@ -363,24 +377,73 @@ func _finger_moved(index: int, at: Vector2) -> void:
 	if index == _stick_finger:
 		_stick_at = at
 		_apply_stick()
+	elif _stick_finger >= 0 and _drag_belongs_to_stick(at):
+		_stick_at = at
+		_apply_stick()
 	if _look_fingers.has(index):
 		_pending_look += (at - _look_fingers[index]) * look_sensitivity
 		_look_fingers[index] = at
 
 
-func _finger_up(index: int) -> void:
+func _finger_up(index: int, lift_at: Vector2) -> void:
 	if _zone_fingers.has(index):
 		_press(_zone_fingers[index], 0.0)
 		_zone_fingers.erase(index)
-	if index == _stick_finger:
-		_stick_finger = -1
-		_apply_stick()
+	if index == _stick_finger or (_stick_finger >= 0 and _stick_is_gone(lift_at)):
+		_clear_stick()
 	if _button_fingers.has(index):
 		var button := _buttons()[_button_fingers[index]]
 		button.held = false
 		_press(button.action, 0.0)
 		_button_fingers.erase(index)
 	_look_fingers.erase(index)
+
+
+# Takes the stick for the finger that just landed in the move zone. A recorded stick finger
+# that is gone lets the stick go first: the actions its last push pressed are released, so a
+# stale stick never keeps the character drifting.
+func _take_over_stick(index: int, at: Vector2) -> void:
+	if _stick_finger >= 0:
+		_clear_stick()
+	_stick_finger = index
+	_stick_origin = at
+	_stick_at = at
+	_apply_stick()
+
+
+# Lets the stick go and releases everything its push pressed.
+func _clear_stick() -> void:
+	_stick_finger = -1
+	_apply_stick()
+
+
+# True while a finger older than the one landing now could still be down. Every touch the
+# layer sees is counted and the press landing now is already counted, so presses minus
+# releases above one means an earlier finger never lifted: the recorded stick finger may be
+# that finger, and the stick is not taken. An iOS web export reports an unstable index per
+# event (godot#95941), so a lift can name a finger that never went down; the counts still
+# match it, and the next move-zone touch takes the stick.
+func _stick_finger_may_be_alive() -> bool:
+	return _touch_presses - _touch_releases > 1
+
+
+# True when the recorded stick finger is gone although the lift named another index: the
+# lift happened where the stick finger was, or every press the layer has seen is matched by
+# a release, so no finger is down at all.
+func _stick_is_gone(lift_at: Vector2) -> bool:
+	if lift_at.distance_to(_stick_at) <= stick_radius:
+		return true
+	return _touch_presses - _touch_releases <= 0
+
+
+# True when a drag whose index is not the recorded stick finger's is still the stick
+# finger's: an iOS web export can report an index that changes per event (godot#95941), so
+# the drag is matched by where it is: inside the move zone and near the stick's last
+# position. A drag anywhere else (the look zone, a button) is never the stick's.
+func _drag_belongs_to_stick(at: Vector2) -> bool:
+	if not _in_zone(move_zone, at, true):
+		return false
+	return at.distance_to(_stick_at) <= stick_radius
 
 
 func _button_at(at: Vector2) -> int:
