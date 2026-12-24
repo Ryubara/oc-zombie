@@ -1,11 +1,12 @@
 class_name WallBuy
 extends Node3D
 ## A wall-buy spot: a board on a wall where the run's points buy a weapon, the way a horde
-## shooter's wall buys work. The first use charges `price` and gives the weapon with its
-## starting reserve; from then on the same spot sells ammunition for the weapon (`ammo_price`,
-## half the gun's price) for as long as the run lasts. A use the run cannot pay does nothing
-## here: the manager (the `rounds` group) says `spend_rejected`, and the board waits. A use the
-## run pays says the purchase's sound at the spot (the run's audio listener).
+## shooter's wall buys work. The first use charges `price` and gives the weapon with full ammo
+## (its full magazine and its full reserve, `max_reserve`); from then on the same spot sells
+## ammunition for the weapon (`ammo_price`, half the gun's price) for as long as the run lasts.
+## A use the run cannot pay does nothing here: the manager (the `rounds` group) says
+## `spend_rejected`, and the board waits. A use the run pays says the purchase's sound at the
+## spot (the run's audio listener).
 ##
 ## The spot is found the way a door is: an `Interactable` child on the Sensors layer, used by a
 ## character's interactor; it joins the `buy_spot` group and answers `prompt_text(player)` with
@@ -88,7 +89,9 @@ func _on_interacted(by: Node3D) -> void:
 		if not manager.spend_points(price):
 			return
 		_bought = true
-		loadout.give(weapon, weapon.start_reserve)
+		# Full ammo, Noah's contract (~02:00 2026-12-24): the magazine comes full with the gun,
+		# and the reserve fills to `max_reserve`, not to the `start_reserve`.
+		loadout.give(weapon, weapon.max_reserve)
 		purchased.emit()
 		_sound_the_purchase()
 	else:
