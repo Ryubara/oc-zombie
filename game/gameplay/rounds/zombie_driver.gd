@@ -38,6 +38,13 @@ extends Node
 ## killing blow pays the kill alone and a living zombie's hit pays one frame late. The pool's
 ## bodies are reused across rounds: `died` erases the mark, so a stale one never pays twice.
 ##
+## The kill pays where its lethal hit landed (`RoundManager.KillKind`): the driver remembers
+## each zombie's last hit record — `Health.damaged` says the record before the death it may
+## cause — and the death reads it back, its `killed` flag the witness that the remembered hit
+## was the killer's. A shot on the head pays the headshot, an arm or a leg the limb, a blow
+## with no zone (`Character.hit()`, the game's melee shape) the melee; the body and a death
+## without a lethal recorded hit pay the torso.
+##
 ## With no manager or no spawner in the groups the driver is a no-op: it looks again each tick
 ## (the lead instantiates the `RoundManager` in `world.tscn` at integration — `main.tscn` is
 ## pinned to its four instances by `test_main_scene.gd`, and the `World` subtree is ready before
@@ -47,6 +54,18 @@ extends Node
 const MANAGER_GROUP := &"rounds"
 ## The group the `ZombieSpawner` joins in its `_ready`.
 const SPAWNER_GROUP := &"zombie_spawner"
+## The limb zones of the dressed body (`character_dressed.tscn`): the arms and the legs. A
+## lethal hit on one pays the limb value; a zone the mapping does not name pays the torso.
+const LIMB_ZONES: Array[StringName] = [
+	&"arm_l",
+	&"forearm_l",
+	&"arm_r",
+	&"forearm_r",
+	&"thigh_l",
+	&"shin_l",
+	&"thigh_r",
+	&"shin_r",
+]
 
 var _manager: RoundManager
 var _spawner: AiSpawner
@@ -56,6 +75,10 @@ var _danced := false
 # flush runs (the class doc).
 var _pending_hits := {}
 var _flush_queued := false
+# The record of each zombie's last hit, by character: the kill's kind is where its lethal hit
+# landed, and `Health.damaged` says the record before the death it may cause (the class doc).
+# The death erases it, as it erases the pending mark: a reused body never pays a stale kind.
+var _last_hits := {}
 # The scene's base speeds by body instance id: the speed scaling's bases (the class doc) — a
 # reused body rescales from its base, never compounding on the round before.
 var _speed_bases := {}
@@ -181,22 +204,28 @@ func _scale_speed_to_round(character: AiCharacter) -> void:
 	tuning.run_speed = base[&"tuning_run"] * share
 
 
-## The reports: a zombie that dies pays its kill; a hit pays only if the zombie lived through it
-## — `took_hit` is said before the `Health` applies, so the hit waits as pending and the death of
-## a lethal blow (synchronous within the same `take_hit`) erases the mark before the deferred
-## flush pays (the class doc). The pool reuses the bodies: the marks die with them.
+## The reports: a zombie that dies pays its kill — its kind, where the lethal hit landed; a hit
+## pays only if the zombie lived through it — `took_hit` is said before the `Health` applies, so
+## the hit waits as pending and the death of a lethal blow (synchronous within the same
+## `take_hit`) erases the mark before the deferred flush pays (the class doc). The pool reuses
+## the bodies: the marks die with them.
 func _wire(character: AiCharacter) -> void:
 	if not character.died.is_connected(_on_zombie_died.bind(character)):
 		character.died.connect(_on_zombie_died.bind(character))
 	if not character.took_hit.is_connected(_on_zombie_took_hit.bind(character)):
 		character.took_hit.connect(_on_zombie_took_hit.bind(character))
+	var health := Health.of(character)
+	if health != null and not health.damaged.is_connected(_on_zombie_damaged.bind(character)):
+		health.damaged.connect(_on_zombie_damaged.bind(character))
 
 
 func _on_zombie_died(character: AiCharacter) -> void:
-	# The death erases the zombie's pending hit: a killing blow (or any death) pays the kill,
-	# and the flush finds nothing for a body that will not answer it.
+	# The death erases the zombie's pending hit and its remembered record: a killing blow (or any
+	# death) pays the kill, and the flush finds nothing for a body that will not answer it.
 	_pending_hits.erase(character)
-	_manager.report_zombie_killed()
+	var record: HitRecord = _last_hits.get(character)
+	_last_hits.erase(character)
+	_manager.report_zombie_killed(_kill_kind(record))
 
 
 func _on_zombie_took_hit(_amount: float, _source: Node3D, character: AiCharacter) -> void:
@@ -204,6 +233,30 @@ func _on_zombie_took_hit(_amount: float, _source: Node3D, character: AiCharacter
 	if not _flush_queued:
 		_flush_queued = true
 		_flush_pending_hits.call_deferred()
+
+
+## The record of a hit that took health off: it waits for the death it may cause — the record
+## says where the blow landed, and the kill's kind reads it when `died` says so.
+func _on_zombie_damaged(_amount: float, hit: HitRecord, character: AiCharacter) -> void:
+	_last_hits[character] = hit
+
+
+## The kind a kill of `record` pays as: the record of the zombie's last hit, or null when a
+## death had no hit behind it. The remembered hit's `killed` flag is the witness that it was the
+## lethal one — a death without one pays the manager's default. A shot on the head pays the
+## headshot; an arm or a leg the limb; a blow with no zone (its knockback: it stops and throws —
+## the game's melee shape, `Character.hit()`) the melee; the body and a whole-body shot the
+## torso.
+static func _kill_kind(record: HitRecord) -> RoundManager.KillKind:
+	if record == null or not record.killed:
+		return RoundManager.KillKind.TORSO
+	if record.zone == &"head":
+		return RoundManager.KillKind.HEAD
+	if record.zone == &"":
+		return RoundManager.KillKind.MELEE if record.knockback else RoundManager.KillKind.TORSO
+	return (
+		RoundManager.KillKind.LIMB if LIMB_ZONES.has(record.zone) else RoundManager.KillKind.TORSO
+	)
 
 
 # The deferred flush: the hits of the zombies that lived through them pay now, one frame late.
