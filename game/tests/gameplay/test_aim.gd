@@ -1,11 +1,13 @@
 # Aiming and shooting, through simulated input in the real physics world: the aim button (or the
 # left trigger) raises the arm, turns the body to the camera and shows the crosshair; the fire
-# button (or the right trigger) shoots a projectile toward the crosshair that pushes a cube and
-# knocks a target down.
+# button (or the right trigger) shoots toward the crosshair — the pistol's shot is one instant ray
+# that pushes a cube and knocks a target down, and the projectile's own mechanics ride on the
+# weapon's copy `_as_projectile()` makes one.
 extends GdUnitTestSuite
 
 const PROP := "res://gameplay/physics_prop/physics_prop.tscn"
 const TARGET := "res://gameplay/target/target.tscn"
+const PROJECTILE := "res://gameplay/projectile/projectile.tscn"
 
 var _arena: PlayArena
 var _player: Player
@@ -45,6 +47,15 @@ func _weapon() -> Weapon:
 func _fire_at_the_crosshair() -> Projectile:
 	var ray := CameraAim.crosshair_ray(_camera)
 	return _weapon().fire(ray[0], ray[1])
+
+
+# The pistol is a hitscan automatic (Noah's directive, 2026-12-23) and its file holds no
+# projectile scene; a test that fires a projectile makes the weapon's own copy one.
+func _as_projectile() -> void:
+	var def := _weapon().definition.duplicate()
+	def.kind = WeaponDef.Kind.PROJECTILE
+	def.projectile_scene = load(PROJECTILE)
+	_weapon().definition = def
 
 
 func _hold_aim() -> void:
@@ -122,7 +133,12 @@ func test_aiming_walks_slower_and_sprint_is_ignored() -> void:
 	assert_bool(_player.is_sprinting()).is_false()
 
 
-func test_the_fire_button_aims_and_shoots_one_projectile_a_press() -> void:
+func test_the_fire_button_aims_and_shoots_one_shot_a_press() -> void:
+	# Its own copy, single shot: the pistol is an automatic now, and this test is the
+	# press-per-shot of a single-shot weapon (the Ridgeway Carbine's mode).
+	var def := _weapon().definition.duplicate()
+	def.fire_mode = WeaponDef.FireMode.SINGLE
+	_weapon().definition = def
 	var shots: Array[Projectile] = []
 	_weapon().fired.connect(func(shot: Projectile) -> void: shots.append(shot))
 	InputSim.pad_axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)
@@ -152,8 +168,9 @@ func test_holding_fire_shoots_over_and_over_when_the_weapon_is_automatic() -> vo
 
 
 func test_the_fire_rate_spaces_the_shots() -> void:
-	# Its own copy: the pistol's definition is shared by every weapon that holds it.
-	_weapon().definition = _weapon().definition.duplicate()
+	# Its own copy, a projectile: the rate is read from what `fire()` returns, and the pistol's
+	# hitscan shot returns none.
+	_as_projectile()
 	_weapon().definition.fire_rate = 2.0
 	assert_object(_weapon().fire()).is_not_null()
 	assert_object(_weapon().fire()).is_null()
@@ -164,6 +181,7 @@ func test_the_fire_rate_spaces_the_shots() -> void:
 
 
 func test_a_shot_leaves_the_muzzle_and_flies_to_the_point_under_the_crosshair() -> void:
+	_as_projectile()
 	var board := auto_free(load(TARGET).instantiate()) as Target
 	board.position = Vector3(0.0, 0.0, -12.0)
 	board.size = 1.0
@@ -204,8 +222,8 @@ func test_a_shot_moves_a_cube_it_hits() -> void:
 	_arena.add_child(cube)
 	_camera.position = Vector3(0.0, 0.5, 3.0)
 	await InputSim.ticks(get_tree(), 4)
-	var shot := _fire_at_the_crosshair()
-	assert_object(shot).is_not_null()
+	# The hitscan shot's ray pushes what it meets, as the projectile's did.
+	_fire_at_the_crosshair()
 	# The push shows for a moment (the cube's friction stops it soon): read the fastest tick.
 	var fastest := 0.0
 	for _tick in 40:
@@ -233,6 +251,7 @@ func test_a_target_stands_up_again_after_its_reset_time() -> void:
 
 
 func test_a_projectile_never_hits_the_one_who_fired_it() -> void:
+	_as_projectile()
 	var shot := _fire_at_the_crosshair()
 	await InputSim.ticks(get_tree(), 10)
 	assert_bool(is_instance_valid(shot) and not shot.is_queued_for_deletion()).is_true()

@@ -9,7 +9,8 @@ game's `WebProbe` writes to `window.gdprobe`:
   and moves nothing else;
 - the stick moves the character along the camera's heading and turns nothing;
 - a tap on the jump button jumps;
-- the crouch button crouches, the aim button aims and the fire button shoots;
+- the crouch button crouches, the aim button aims, and the fire button shoots for as long as it is
+  held (the pistol is an automatic) with the shots stopped when the buttons are lifted;
 - with two fingers down at once (the stick and a look drag) each does only its own job, and lifting one leaves the
   other working.
 
@@ -344,13 +345,25 @@ def main() -> int:
             check("the aim button aims", state.get("aiming") is True, f"aiming={state.get('aiming')}")
             sim_wait(page, 1.0)
             shot("phone_aim")
+            # The pistol is an automatic (Noah's directive, 2026-12-23): holding the fire button
+            # fires its rate for as long as it is held — the picture and the wait are seconds of
+            # game time, so the climb is read as "the shots went up", not as one shot per press
+            # (the rate itself is pinned by the gameplay suites). The aim's own trigger feeds the
+            # same gate, so the climb stays the weapon's rate however the horde walks.
             before = probe(page)
             hand.down(8, css("button2_x"), css("button2_y"))
-            state = wait_for(page, lambda s: s.get("shots", 0) > before.get("shots", 0), 3.0)
             shot("phone_fire")
-            check("the fire button shoots", state.get("shots", 0) == before.get("shots", 0) + 1, f"shots {before.get('shots')} to {state.get('shots')}")
+            sim_wait(page, 0.5)
             hand.up(8)
             hand.up(7)
+            # Both buttons up: the hold and the aim's trigger are both let go. A short settle so
+            # the releases reach the game before the reading, then a wait that must add nothing.
+            sim_wait(page, 0.2)
+            released = probe(page)
+            check("the fire button shoots", released.get("shots", 0) > before.get("shots", 0), f"shots {before.get('shots')} to {released.get('shots')}")
+            sim_wait(page, 0.5)
+            after = probe(page)
+            check("lifting the buttons stops the shots", after.get("shots", 0) == released.get("shots", 0), f"shots {released.get('shots')} to {after.get('shots')}")
             state = wait_for(page, lambda s: s.get("aiming") is False, 4.0)
             check("lifting the aim button lowers the arm", state.get("aiming") is False, f"aiming={state.get('aiming')}")
 
@@ -453,6 +466,7 @@ def main() -> int:
                 "lifting the crouch button stands up",
                 "the aim button aims",
                 "the fire button shoots",
+                "lifting the buttons stops the shots",
                 "lifting the aim button lowers the arm",
             ),
             buttons,

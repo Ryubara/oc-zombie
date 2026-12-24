@@ -5,6 +5,7 @@
 extends GdUnitTestSuite
 
 const WEAPON := "res://gameplay/weapon/weapon.tscn"
+const PROJECTILE := "res://gameplay/projectile/projectile.tscn"
 
 var _arena: PlayArena
 var _player: Player
@@ -18,6 +19,10 @@ func before_test() -> void:
 	add_child(_arena)
 	_player = _arena.add_player(Vector3.ZERO)
 	CommandDriver.take(_player)
+	# The pistol is a hitscan automatic (Noah's directive, 2026-12-23) and `fire()` gives no
+	# projectile to read; this suite reads the shot's start and way, so the weapon's copy is one.
+	_weapon().definition = _weapon().definition.duplicate()
+	_as_projectile(_weapon().definition)
 	_players = [_player]
 	_camera = Camera3D.new()
 	_camera.position = Vector3(0.0, 1.3, 3.0)
@@ -38,9 +43,18 @@ func _ready_to_fire() -> void:
 	_weapon().make_ready()
 
 
+# The pistol is a hitscan automatic (Noah's directive, 2026-12-23) and `fire()` gives no
+# projectile; a suite that reads the shot off the projectile makes the definition's copy one.
+func _as_projectile(def: WeaponDef) -> void:
+	def.kind = WeaponDef.Kind.PROJECTILE
+	def.projectile_scene = load(PROJECTILE)
+
+
 # A weapon of its own in the arena, with no muzzle.
 func _bare_weapon() -> Weapon:
 	var weapon := load(WEAPON).instantiate() as Weapon
+	weapon.definition = weapon.definition.duplicate()
+	_as_projectile(weapon.definition)
 	weapon.position = Vector3(5.0, 1.0, 5.0)
 	_arena.add_child(weapon)
 	return weapon

@@ -234,8 +234,9 @@ static func _after_move(body: Character, wish: Vector3) -> void:
 
 # `Character._use_weapon()` with no switch and no reload asked for and the body up: the fire buffer
 # counts, a press fills it, and the shot leaves once the aim is up; the trigger held on an automatic
-# weapon pulls on the ticks it is held (`Character._trigger_held`), and a burst under way pulls
-# until it ends.
+# weapon pulls on the ticks it is held (`CharacterTriggers.held_by_fire()`), the aim's own trigger
+# on a hostile pulls the same way (`CharacterTriggers.held_by_aim()`, its gates the trigger's own
+# and the body up and allowed to fire on this tick), and a burst under way pulls until it ends.
 static func _trigger(body: Character, delta: float) -> void:
 	body._fire_buffer = maxf(body._fire_buffer - delta, 0.0)
 	var weapon := body.weapon
@@ -247,7 +248,12 @@ static func _trigger(body: Character, delta: float) -> void:
 		body._fire_buffer = body.tuning.fire_buffer_time
 	body._release_burst(command)
 	var burst := weapon.bursting
-	var wanted := body._fire_buffer > 0.0 or body._trigger_held(command) or burst
+	var wanted := (
+		body._fire_buffer > 0.0
+		or CharacterTriggers.held_by_fire(body, command)
+		or burst
+		or CharacterTriggers.held_by_aim(body)
+	)
 	if wanted and body.aiming and body.aim_amount >= body.tuning.shot_aim_amount:
 		if weapon.pull(body._aim_origin(), body._aim_direction()) != Weapon.Pull.BUSY and not burst:
 			body._fire_buffer = 0.0

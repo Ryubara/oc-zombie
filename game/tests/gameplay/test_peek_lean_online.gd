@@ -53,11 +53,13 @@ func test_the_client_lean_and_its_shots_match_the_server(
 	var server_body := _rig.server_body(_client)
 	var client_shots: Array[Vector3] = []
 	var server_shots: Array[Vector3] = []
+	# A hitscan shot gives no projectile (Noah's directive, 2026-12-23); the weapon keeps where
+	# the shot left, set on the tick it leaves and before `fired`, as on both sides.
 	_client.player.weapon.fired.connect(
-		func(shot: Projectile) -> void: client_shots.append(_start_of(shot))
+		func(_shot: Projectile) -> void: client_shots.append(_client.player.weapon.last_origin)
 	)
 	server_body.weapon.fired.connect(
-		func(shot: Projectile) -> void: server_shots.append(_start_of(shot))
+		func(_shot: Projectile) -> void: server_shots.append(server_body.weapon.last_origin)
 	)
 	# The lean and the eye's place on the body after each command, by the command's number, on
 	# both sides: the client steps a command at once, the server a tick or two later.
@@ -123,10 +125,6 @@ func _note(into: Dictionary[int, Vector4], body: Character) -> void:
 
 func _eye(body: Character) -> Vector3:
 	return (body.get_node("CameraTarget") as Node3D).global_position
-
-
-func _start_of(shot: Projectile) -> Vector3:
-	return shot.global_position if shot != null else Vector3.INF
 
 
 # Lean to `_side`, aim from `AIM_FROM`, fire on `FIRE_TICKS` along -Z from the leaning eye, stand

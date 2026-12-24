@@ -57,9 +57,11 @@ func _character_in_a_world(path: String, index: int) -> Node3D:
 	return body
 
 
-func _on_fired(shot: Node3D, index: int) -> void:
-	var flies: Vector3 = shot.get(&"velocity")
-	_shots[index].append([shot.global_position, flies.normalized()])
+func _on_fired(_shot: Node3D, index: int) -> void:
+	# The pistol is a hitscan automatic (Noah's directive, 2026-12-23): no projectile to read;
+	# the weapon keeps where the shot left and the way it flies.
+	var weapon: Node = _bodies[index].get(&"weapon")
+	_shots[index].append([weapon.get(&"last_origin"), weapon.get(&"last_heading")])
 
 
 func _compare() -> void:

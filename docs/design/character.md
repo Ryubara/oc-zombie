@@ -186,18 +186,23 @@ the steepest slope and the floor snap are applied again whenever the resource ch
 A `PhysicsProp` has a `push_speed` of its own: the cubes of the map are 60 kg, grippy (friction 0.5) and pushed at 1.2
 m/s, so the character (15 percent faster than the cube, to stay against it) walks slowly into them and the push clip
 plays for as long as it keeps going (0 leaves a prop to the character's push strength, as the spheres are). The pistol's
-definition (`gameplay/weapon/pistol.tres`) holds the shot's numbers: fire rate (4 a second), semi or full automatic,
+definition (`gameplay/weapon/pistol.tres`) holds the shot's numbers: fire rate (4 a second), full automatic,
 spread (none on a first shot from rest; `spread`, `first_shot_spread`, `spread_build_shots` and
 `spread_recovery_time` say how it grows over shots in a row and falls back), damage (34 before the hit zone's
 multiplier), aim range, the push it gives a body (40 N·s), the magazine (12),
 the reserve (36, at most 96, filled by a `Pickup` of `pistol_ammo`), the reload (1.6 s, by itself when the magazine is
-empty), the switch (0.2 s down, 0.25 s up), the projectile's speed (45 m/s), size, colour, gravity (0, so it flies
-straight at the crosshair), lifetime and bounces, the clips and the sounds (five shots at a small random pitch, two
-empty clicks, the reload's three steps, the draw). Every weapon has a melee blow (V) whose clips and numbers are its
-category's (`gameplay/weapon/categories/`: the fists' jab, cross and hook 1.1 m for 15, the pistol's whip, backhand and
-jab 1.2 m for 25), and the fists (`fists.tres`) throw it on the fire button too, with no ammunition and without zooming
-the view (`fire_zooms` off). Each definition's Aim and zoom group says what aim and fire do with it: `can_aim`,
-`fire_needs_aim`, `fire_zooms`, `show_crosshair`, and with `override_zoom` its own aim and fire field of view, distance
+empty), the switch (0.2 s down, 0.25 s up), the clips and the sounds (five shots at a small random pitch, two
+empty clicks, the reload's three steps, the draw). The shot is one instant ray (`kind` is `HITSCAN`): nothing is made
+for it — the muzzle flash, the shot sound and the impact where the ray hits are all there is. Two triggers pull at the
+rate, both on the character's step (`CharacterTriggers`): the fire button held with an automatic weapon in the hands,
+and the aim held on a body hostile to the character — aiming down sights on a zombie fires the weapon in the hands at
+its own rate with no press of the fire button, and letting the aim go stops the shots at once. A single-shot weapon
+(the Ridgeway Carbine) keeps its press: aiming on a zombie fires nothing without one. Every weapon has a melee blow
+(V) whose clips and numbers are its category's (`gameplay/weapon/categories/`: the fists' jab, cross and hook 1.1 m
+for 15, the pistol's whip, backhand and jab 1.2 m for 25), and the fists (`fists.tres`) throw it on the fire button
+too, with no ammunition and without zooming the view (`fire_zooms` off). Each definition's Aim and zoom group says
+what aim and fire do with it: `can_aim`, `fire_needs_aim`, `fire_zooms`, `show_crosshair`, and with `override_zoom`
+its own aim and fire field of view, distance
 and `zoom_offset` in place of the camera's; all apply while the game runs. The `Weapon` node keeps the rest:
 `no_muzzle_offset` (where a shot starts when the weapon has no `muzzle`, as on a character with no model: beside its
 `shooter`, this far off the aim ray), `projectile_cap` (24 in flight) and `self_ticking` (on: the weapon counts its own

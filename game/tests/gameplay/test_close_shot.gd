@@ -92,7 +92,7 @@ func _aim_at(point: Vector3) -> void:
 
 
 # Holds aim with the crosshair on `point` (a function of the target's posed zones, read each
-# round) and fires once: what the projectile met first and the zone of the hit, if any.
+# round) and fires once: what the shot met first and the zone of the hit, if any.
 func _shoot_at(body: Character, point: Callable) -> Dictionary:
 	InputSim.pad_axis(JOY_AXIS_TRIGGER_LEFT, 1.0)
 	for _i in 40:
@@ -105,15 +105,14 @@ func _shoot_at(body: Character, point: Callable) -> Dictionary:
 	var records: Array[HitRecord] = []
 	body.hit_received.connect(func(record: HitRecord) -> void: records.append(record))
 	var rays: Array[PackedVector3Array] = []
-	_player.weapon.fired.connect(
-		func(shot: Projectile) -> void:
-			rays.append(_player.aim_ray())
-			shot.impacted.connect(
-				func(collider: Node, at: Vector3, _normal: Vector3) -> void:
-					if met.is_empty():
-						met["collider"] = collider
-						met["point"] = at
-			)
+	_player.weapon.fired.connect(func(_shot: Projectile) -> void: rays.append(_player.aim_ray()))
+	# The pistol is a hitscan automatic (Noah's directive, 2026-12-23): the shot says what its
+	# ray met as it leaves — there is no projectile to listen to.
+	_player.weapon.hit_scanned.connect(
+		func(hit: Dictionary) -> void:
+			if met.is_empty():
+				met["collider"] = hit["collider"]
+				met["point"] = hit["position"]
 	)
 	InputSim.mouse_button(MOUSE_BUTTON_LEFT, true)
 	for _i in 30:

@@ -115,6 +115,11 @@ func test_a_shot_block_in_the_command_is_the_ray_and_wins_over_the_view() -> voi
 	add_child(_arena)
 	var player := _arena.add_player(Vector3.ZERO)
 	CommandDriver.take(player)
+	# Its own copy, single shot: the pistol is an automatic now (Noah's directive, 2026-12-23),
+	# and this test holds the aim and the fire together — the aim's own trigger would shoot the
+	# board the view looks at, and the test is about the command's shot block.
+	player.weapon.definition = player.weapon.definition.duplicate()
+	player.weapon.definition.fire_mode = WeaponDef.FireMode.SINGLE
 	_players = [player]
 	var viewed := _board(_arena, Vector3.ZERO, Vector3.FORWARD, 10.0)
 	var blocked := _board(_arena, Vector3(4.0, 0.0, 0.0), Vector3.FORWARD, 10.0)

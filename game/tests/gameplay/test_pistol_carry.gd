@@ -228,7 +228,10 @@ func test_a_shot_without_aiming_keeps_the_arm_up_for_the_hold_and_never_pops() -
 	_animation.shot_hold_time = 0.3
 	var aim_time := _player.tuning.aim_pose_time
 	assert_float(_animation.pistol_weights().y).is_equal(0.0)
-	assert_object(_player.weapon.fire()).is_not_null()
+	_player.weapon.fire()
+	# The pistol is a hitscan automatic (Noah's directive, 2026-12-23): `fire()` gives no
+	# projectile; the shot left when the cooldown started.
+	assert_float(_player.weapon._cooldown).is_greater(0.0)
 	var seconds := 0.0  # game time: the sum of the frames' deltas, never the wall clock
 	var last := 0.0
 	var worst := 0.0
@@ -258,7 +261,10 @@ func test_a_shot_without_aiming_keeps_the_arm_up_for_the_hold_and_never_pops() -
 
 func test_without_a_shot_hold_a_shot_leaves_the_arm_down() -> void:
 	_animation.shot_hold_time = 0.0
-	assert_object(_player.weapon.fire()).is_not_null()
+	_player.weapon.fire()
+	# The pistol is a hitscan automatic (Noah's directive, 2026-12-23): `fire()` gives no
+	# projectile; the shot left when the cooldown started.
+	assert_float(_player.weapon._cooldown).is_greater(0.0)
 	for _frame in 20:
 		await get_tree().process_frame
 		assert_float(_animation.pistol_weights().y).is_equal(0.0)

@@ -216,21 +216,24 @@ func test_a_shot_fired_mid_swap_goes_to_the_crosshair_and_the_kept_point() -> vo
 	assert_bool(_rig.aim_anchored()).is_true()
 	# A real shot, fired by the body from its own command mid-swap, hits the board there.
 	var hits: Array[Vector3] = []
-	var on_hit := func(_collider: Node, at: Vector3, _normal: Vector3) -> void: hits.append(at)
 	# The ray the body fired along: the shot block of the command its input made from the camera.
 	var rays: Array[PackedVector3Array] = []
 	var mid_swap: Array[bool] = []
+	var fired_once: Array[bool] = [false]
 	_player.weapon.fired.connect(
-		func(shot: Projectile) -> void:
-			shot.impacted.connect(on_hit)
+		func(_shot: Projectile) -> void:
 			rays.append(_player.aim_ray())
 			mid_swap.append(_rig.aim_anchored())
+			fired_once[0] = true
 	)
+	# The pistol is a hitscan automatic (Noah's directive, 2026-12-23): no projectile to listen
+	# to; the shot says where its ray met as it leaves.
+	_player.weapon.hit_scanned.connect(func(hit: Dictionary) -> void: hits.append(hit["position"]))
 	InputSim.mouse_button(MOUSE_BUTTON_LEFT, true)
 	var fired_at := -1
 	for index in 40:
 		await _frame()
-		if fired_at < 0 and _player.weapon.live_projectiles().size() > 0:
+		if fired_at < 0 and fired_once[0]:
 			fired_at = index
 		if not hits.is_empty():
 			break

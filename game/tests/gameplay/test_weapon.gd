@@ -36,6 +36,13 @@ func _shoot() -> Projectile:
 	return _weapon.fire()
 
 
+# The pistol is a hitscan automatic (Noah's directive, 2026-12-23) and its file holds no
+# projectile scene; a suite that fires a projectile makes the weapon's own copy one.
+func _as_projectile() -> void:
+	_weapon.definition.kind = WeaponDef.Kind.PROJECTILE
+	_weapon.definition.projectile_scene = load(PROJECTILE)
+
+
 func test_every_weapon_export_has_its_default_pinned() -> void:
 	var pins := {
 		&"definition": _weapon.definition,
@@ -59,8 +66,8 @@ func test_the_pistol_definition_holds_the_numbers_the_pistol_always_had() -> voi
 	var pins := {
 		&"display_name": "P-1 Sidearm",
 		&"icon": load("res://assets/ui/inventory/weapon_pistol.svg"),
-		&"kind": WeaponDef.Kind.PROJECTILE,
-		&"fire_mode": WeaponDef.FireMode.SINGLE,
+		&"kind": WeaponDef.Kind.HITSCAN,
+		&"fire_mode": WeaponDef.FireMode.AUTOMATIC,
 		&"fire_rate": 4.0,
 		&"burst_size": 3,
 		&"burst_rate": 15.0,
@@ -97,7 +104,7 @@ func test_the_pistol_definition_holds_the_numbers_the_pistol_always_had() -> voi
 		&"auto_reload": true,
 		&"holster_time": 0.2,
 		&"draw_time": 0.25,
-		&"projectile_scene": pistol.projectile_scene,
+		&"projectile_scene": null,
 		&"projectile_speed": 45.0,
 		&"projectile_size": 0.14,
 		&"projectile_tint": Color(1.0, 0.85, 0.35),
@@ -148,7 +155,8 @@ func test_the_pistol_definition_holds_the_numbers_the_pistol_always_had() -> voi
 	}
 	assert_array(ExportPins.differences(pistol, pins)).is_empty()
 	assert_array(ExportPins.wrong_values(pistol, pins)).is_empty()
-	assert_str(pistol.projectile_scene.resource_path).is_equal(PROJECTILE)
+	# A hitscan automatic (Noah's directive, 2026-12-23): the shot is a ray, no projectile scene.
+	assert_object(pistol.projectile_scene).is_null()
 	assert_int(pistol.reload_sounds.size()).is_equal(3)
 	assert_object(pistol.empty_sound).is_not_null()
 
@@ -192,6 +200,7 @@ func test_the_scenes_hold_their_parts_and_the_weapon_warns_only_about_a_missing_
 
 
 func test_the_projectile_speed_size_gravity_and_lifetime_come_from_the_weapon() -> void:
+	_as_projectile()
 	_weapon.definition.projectile_speed = 20.0
 	_weapon.definition.projectile_size = 0.3
 	_weapon.definition.projectile_gravity = 9.0
@@ -222,6 +231,7 @@ func test_the_fire_rate_is_how_many_shots_a_second() -> void:
 
 
 func test_the_spread_turns_a_shot_off_the_aim_in_a_seeded_order() -> void:
+	_as_projectile()
 	_weapon.definition.spread = 5.0
 	# Every shot on the most spread, the first one too (a first shot has none by default).
 	_weapon.definition.first_shot_spread = 5.0
@@ -242,12 +252,14 @@ func test_the_spread_turns_a_shot_off_the_aim_in_a_seeded_order() -> void:
 
 
 func test_without_a_camera_the_shot_goes_out_of_the_muzzle() -> void:
+	_as_projectile()
 	var shot := _shoot()
 	var out := -_muzzle.global_basis.z
 	assert_float(shot.velocity.normalized().dot(out)).is_greater(0.999)
 
 
 func test_the_impulse_pushes_a_body_it_hits_and_bounces_turn_the_shot_off_a_wall() -> void:
+	_as_projectile()
 	var wall := StaticBody3D.new()
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()

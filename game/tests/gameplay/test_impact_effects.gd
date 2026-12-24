@@ -5,6 +5,7 @@ extends GdUnitTestSuite
 
 const WEAPON := "res://gameplay/weapon/weapon.tscn"
 const TARGET := "res://gameplay/target/target.tscn"
+const PROJECTILE := "res://gameplay/projectile/projectile.tscn"
 
 var _arena: PlayArena
 var _impacts: Impacts
@@ -166,14 +167,17 @@ func test_a_weapon_with_impacts_off_makes_shots_that_leave_nothing() -> void:
 	var weapon := auto_free(load(WEAPON).instantiate()) as Weapon
 	_arena.add_child(weapon)
 	weapon.muzzle = muzzle
+	# Its own copy, a projectile one: the pistol is a hitscan automatic with no projectile scene
+	# (Noah's directive, 2026-12-23), and this suite reads the projectile `fire()` hands back.
+	weapon.definition = weapon.definition.duplicate()
+	weapon.definition.kind = WeaponDef.Kind.PROJECTILE
+	weapon.definition.projectile_scene = load(PROJECTILE)
 	await get_tree().physics_frame
 	var shot := weapon.fire()
 	assert_bool(shot.impact_effects).is_true()
 	await ImpactShots.land(get_tree(), shot)
 	assert_int(_impacts.mark_count()).is_equal(1)
 	_impacts.clear_marks()
-	# Its own copy: the pistol's definition is shared by every weapon that holds it.
-	weapon.definition = weapon.definition.duplicate()
 	weapon.definition.impacts = false
 	weapon.make_ready()
 	shot = weapon.fire()
