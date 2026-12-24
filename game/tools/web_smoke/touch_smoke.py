@@ -19,6 +19,14 @@ fields, `btn_restart_x`/`_y`) and runs the section again on the restarted run, s
 still alive. The checks and their order are the smoke's; the restart is recovery, not a new flow, and a clean run
 never restarts.
 
+The movement sections read a *fresh* run: Cinderfield's markers stand inside the compound, so the horde closes on
+the player in seconds, and a player it has reached is body-blocked — a stick check on an old run would read a
+stopped player and fail for a reason that is not the touch layer's. A movement section on a run older than the
+grace therefore stands the player still until the horde ends it, takes the Restart, and reads the fresh run's
+first seconds (the same recovery the death already gets, done before the horde arrives). For the same reason the
+two-finger section's backwards drag is short: backwards from a fresh spawn is the start room's back wall a few
+metres off, and a long drag spends that clearance before the reading after the lift.
+
     uv run --project <kit>/python gds quiet -- \\
         uv run --with playwright==1.64.1 python tools/web_smoke/touch_smoke.py build/web build/smoke
 
@@ -60,6 +68,9 @@ JUMP_WATCH_TICKS = 90  # ticks after the jump to see it rise (the apex is about 
 RESTART_SHOW_S = 15.0  # wall seconds to see the game-over screen's Restart button after the death
 RESTART_WAIT_S = 60.0  # wall seconds for the restarted run's probe to say the player is live again
 RESTARTS_PER_SECTION = 3  # runs of one section: a fresh run gives the player the horde's whole walk back (~50 s of game), so one restart should suffice
+FRESH_GRACE_S = 8.0  # seconds into a run the horde is still walking in from the markers; a
+# movement section on an older run reads a player the horde has reached (body-blocked or chewed)
+DEATH_WAIT_S = 90.0  # wall seconds for an idle player in the hall to end under the horde
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -184,6 +195,19 @@ def main() -> int:
 
     started = time.time()
 
+    # The ticks of the live run's latest probe: a run's age is read against them. None before
+    # the first live probe, and refreshed whenever a run is confirmed live (a restart).
+    run_started: int | None = None
+
+    def note_run() -> None:
+        nonlocal run_started
+        run_started = probe(page).get("ticks")
+
+    def run_age_s() -> float:
+        if run_started is None:
+            return 0.0
+        return (probe(page).get("ticks", 0) - run_started) / PHYSICS_FPS
+
     def shot(name: str) -> None:
         """A picture of the page; `--no-shots` keeps only the one a failure leaves, since each costs seconds on CI."""
         if args.shots:
@@ -215,6 +239,7 @@ def main() -> int:
         time.sleep(3.0)
         state = probe(page)
         scale = state["canvas_h"] / PAGE_H
+        note_run()
         css = lambda key: state[key] / scale  # noqa: E731 - a canvas pixel in CSS pixels
         check("shown at once on a touch screen", state["touch_shown"] is True, f"touch_shown={state['touch_shown']}")
         shot("phone_idle")
@@ -284,8 +309,11 @@ def main() -> int:
             before = probe(page)
             hand.down(4, stick_x, stick_y)
             hand.down(5, 600, 200)
-            # Backwards, the way the character came from: it is not at a wall.
-            hand.drag({4: (stick_x, stick_y + 40), 5: (600 + 90, 200)}, steps=10)
+            # Backwards, the way the character came from — and only a short way: the drag walks
+            # the character a few metres, and the run this section reads is a fresh one at the
+            # spawn, where backwards is the start room's back wall about six metres off. A long
+            # drag spends that clearance and the reading after the lift walks into the wall.
+            hand.drag({4: (stick_x, stick_y + 30), 5: (600 + 90, 200)}, steps=10)
             sim_wait(page, 0.4)
             shot("phone_two_fingers")
             both = probe(page)
@@ -365,7 +393,23 @@ def main() -> int:
             # The restarted run's own places, read back so the checks that follow tap where this run puts them.
             state = probe(page)
             scale = state["canvas_h"] / PAGE_H
+            note_run()
             return True
+
+        def ensure_fresh(body: Callable[[], None]) -> None:
+            """Runs `body` on a run the horde has not reached yet. The movement checks read a
+            player who can walk, and Cinderfield's markers stand inside the compound: the horde
+            closes in seconds and a player it has reached is body-blocked (or chewed), so a
+            movement section on an old run reads a stopped player. On an old run this stands the
+            player still until the horde ends it, takes the game-over screen's Restart, and runs
+            `body` on the fresh run's first seconds — the run the section would read anyway when
+            it dies under it; the difference is that the fresh run's readings are the ones kept.
+            A player the horde does not end in `DEATH_WAIT_S` runs the body as before."""
+            if run_age_s() > FRESH_GRACE_S:
+                wait_for(page, lambda s: s.get("dead"), DEATH_WAIT_S)
+                if probe(page).get("dead"):
+                    revive()
+            body()
 
         def section(names: tuple[str, ...], body: Callable[[], None]) -> None:
             """One section of checks, on a run that is still going. The horde can get the player
@@ -392,7 +436,7 @@ def main() -> int:
                 "the stick turns nothing",
                 "the stick stops when the thumb lifts",
             ),
-            stick,
+            lambda: ensure_fresh(stick),
         )
         section(("the jump button jumps",), jump)
         section(
@@ -401,7 +445,7 @@ def main() -> int:
                 "two fingers: the stick finger still moves the character",
                 "two fingers: lifting the look finger keeps the character moving and the view still",
             ),
-            two_fingers,
+            lambda: ensure_fresh(two_fingers),
         )
         section(
             (

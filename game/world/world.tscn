@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://gameplay/effects/effect_emitter.tscn" id="5_effects"]
 [ext_resource type="PackedScene" path="res://world/prototype/ai_section/ai_section.tscn" id="6_ai_section"]
 [ext_resource type="PackedScene" path="res://world/prototype/pathing_section/pathing_section.tscn" id="7_pathing_section"]
+[ext_resource type="PackedScene" path="res://world/cinderfield/cinderfield_level.tscn" id="cinderfield"]
+[ext_resource type="Script" path="res://world/run_wiring.gd" id="run_wiring"]
 [ext_resource type="Script" path="res://gameplay/ai/ai_director.gd" id="8_ai_director"]
 [ext_resource type="PackedScene" path="res://gameplay/effects/tracer_pool.tscn" id="tracer_pool"]
 [ext_resource type="Script" path="res://gameplay/ai/ai_animation_throttle.gd" id="9_ai_throttle"]
@@ -44,6 +46,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -9)
 [node name="PathingSection" parent="." instance=ExtResource("7_pathing_section")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, -6)
 
+[node name="Cinderfield" parent="." instance=ExtResource("cinderfield")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -300)
+
+[node name="RunWiring" type="Node" parent="."]
+script = ExtResource("run_wiring")
+
 [node name="Impacts" parent="." instance=ExtResource("4_impacts")]
 
 [node name="AiDirector" type="Node" parent="." node_paths=PackedStringArray("animation_throttle")]
@@ -60,7 +68,7 @@ script = ExtResource("round_manager")
 script = ExtResource("zombie_spawner")
 scene = ExtResource("zombie_scene")
 count = 24
-markers = [NodePath("../Level/Spawns/WaveSouthEast"), NodePath("../Level/Spawns/WaveSouthWest")]
+markers = [NodePath("../Cinderfield/Spawns/WaveHallWestA"), NodePath("../Cinderfield/Spawns/WaveHallWestB"), NodePath("../Cinderfield/Spawns/WaveYardNorth"), NodePath("../Cinderfield/Spawns/WaveYardWest")]
 respawn_delay = -1.0
 enabled = false
 wake_range = 0.0

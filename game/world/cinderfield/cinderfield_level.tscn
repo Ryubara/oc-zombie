@@ -1,0 +1,316 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/prototype/prototype_floor.tres" id="m_floor"]
+[ext_resource type="Material" path="res://assets/materials/prototype/prototype_wall.tres" id="m_wall"]
+[ext_resource type="Material" path="res://assets/materials/prototype/prototype_orange.tres" id="m_orange"]
+[ext_resource type="Material" path="res://assets/materials/prototype/prototype_dark.tres" id="m_dark"]
+[ext_resource type="Material" path="res://assets/materials/prototype/prototype_blue.tres" id="m_blue"]
+[ext_resource type="Environment" path="res://world/cinderfield/night_environment.tres" id="night_env"]
+[ext_resource type="PackedScene" path="res://world/blocks/proto_block.tscn" id="blk"]
+[ext_resource type="PackedScene" path="res://gameplay/barrier/barrier.tscn" id="barrier"]
+[ext_resource type="PackedScene" path="res://gameplay/door/door.tscn" id="door"]
+[ext_resource type="Script" path="res://gameplay/door/paid_door.gd" id="paiddoor"]
+[ext_resource type="PackedScene" path="res://gameplay/wall_buy/wall_buy.tscn" id="wallbuy"]
+[ext_resource type="PackedScene" path="res://gameplay/spawn_point/spawn_point.tscn" id="spawn"]
+[ext_resource type="Resource" path="res://gameplay/weapon/ridgeway_carbine.tres" id="carbine"]
+[ext_resource type="Resource" path="res://gameplay/weapon/sweeper_smg.tres" id="smg"]
+
+[node name="Cinderfield" type="Node3D"]
+
+[node name="Night" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Night"]
+environment = ExtResource("night_env")
+
+[node name="Moon" type="DirectionalLight3D" parent="Night"]
+rotation_degrees = Vector3(-65, 135, 0)
+light_color = Color(0.65, 0.72, 1, 1)
+light_energy = 0.3
+shadow_enabled = true
+shadow_blur = 1.2
+directional_shadow_mode = 0
+directional_shadow_max_distance = 70.0
+
+[node name="LampHall" type="OmniLight3D" parent="Night"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, -9)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 1.1
+omni_range = 18.0
+
+[node name="LampStart" type="OmniLight3D" parent="Night"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 3)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 0.8
+omni_range = 11.0
+
+[node name="LampBack" type="OmniLight3D" parent="Night"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2.8, -13.5)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 0.7
+omni_range = 10.0
+
+[node name="LampGate" type="OmniLight3D" parent="Night"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -18)
+light_color = Color(0.7, 0.8, 1, 1)
+light_energy = 0.5
+omni_range = 12.0
+
+[node name="Boundary" type="Node3D" parent="."]
+
+[node name="Floor" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -13)
+size = Vector3(28, 1, 42)
+material = ExtResource("m_floor")
+
+[node name="WallNorth" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -33.75)
+size = Vector3(28, 5, 0.5)
+material = ExtResource("m_wall")
+
+[node name="WallSouth" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 7.75)
+size = Vector3(28, 5, 0.5)
+material = ExtResource("m_wall")
+
+[node name="WallWestNorth" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.75, 2.5, -25.25)
+size = Vector3(0.5, 5, 17.5)
+material = ExtResource("m_wall")
+
+[node name="WallWestHeadA" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.75, 3.95, -15)
+size = Vector3(0.5, 2.1, 3)
+material = ExtResource("m_wall")
+
+[node name="WallWestMid" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.75, 2.5, -12)
+size = Vector3(0.5, 5, 3)
+material = ExtResource("m_wall")
+
+[node name="WallWestHeadB" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.75, 3.95, -9)
+size = Vector3(0.5, 2.1, 3)
+material = ExtResource("m_wall")
+
+[node name="WallWestSouth" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.75, 2.5, 0.25)
+size = Vector3(0.5, 5, 15.5)
+material = ExtResource("m_wall")
+
+[node name="WallEastNorth" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.75, 2.5, -26.5)
+size = Vector3(0.5, 5, 15)
+material = ExtResource("m_wall")
+
+[node name="WallEastMid" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.75, 2.5, -14)
+size = Vector3(0.5, 5, 10)
+material = ExtResource("m_wall")
+
+[node name="WallEastS1" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.75, 2.5, -7.75)
+size = Vector3(0.5, 5, 2.5)
+material = ExtResource("m_wall")
+
+[node name="WallEastHeadC" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.75, 3.95, -5)
+size = Vector3(0.5, 2.1, 3)
+material = ExtResource("m_wall")
+
+[node name="WallEastS2" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.75, 2.5, 2.25)
+size = Vector3(0.5, 5, 11.5)
+material = ExtResource("m_wall")
+
+[node name="WallHallSouthW" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2.5, -0.25)
+size = Vector3(11, 5, 0.5)
+material = ExtResource("m_wall")
+
+[node name="WallHallSouthLintel" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -0.25)
+size = Vector3(5, 2, 0.5)
+material = ExtResource("m_wall")
+
+[node name="WallHallSouthE" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2.5, -0.25)
+size = Vector3(11, 5, 0.5)
+material = ExtResource("m_wall")
+
+[node name="WallStartWest" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 2.5, 3.5)
+size = Vector3(0.5, 5, 8)
+material = ExtResource("m_wall")
+
+[node name="WallStartEast" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 2.5, 3.5)
+size = Vector3(0.5, 5, 8)
+material = ExtResource("m_wall")
+
+[node name="WallHallNorthW1" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 2.5, -18.75)
+size = Vector3(2, 5, 0.5)
+material = ExtResource("m_wall")
+
+[node name="WallHallNorthBreachLintel" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 4, -18.75)
+size = Vector3(3, 2, 0.5)
+material = ExtResource("m_wall")
+
+[node name="WallHallNorthMid" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.5, -18.75)
+size = Vector3(7, 5, 0.5)
+material = ExtResource("m_wall")
+
+[node name="WallHallNorthGateLintel" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -18.75)
+size = Vector3(3, 2, 0.5)
+material = ExtResource("m_wall")
+
+[node name="WallHallNorthE" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 2.5, -18.75)
+size = Vector3(12, 5, 0.5)
+material = ExtResource("m_wall")
+
+[node name="WallBackWestN" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 2.5, -16.75)
+size = Vector3(0.5, 5, 4)
+material = ExtResource("m_wall")
+
+[node name="WallBackWestLintel" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 4, -13.5)
+size = Vector3(0.5, 2, 2.5)
+material = ExtResource("m_wall")
+
+[node name="WallBackWestS" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 2.5, -10.5)
+size = Vector3(0.5, 5, 3.5)
+material = ExtResource("m_wall")
+
+[node name="WallBackSouthW" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.375, 2.5, -8.75)
+size = Vector3(2.25, 5, 0.5)
+material = ExtResource("m_wall")
+
+[node name="WallBackSouthHead" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3.95, -8.75)
+size = Vector3(3, 2.1, 0.5)
+material = ExtResource("m_wall")
+
+[node name="WallBackSouthE" parent="Boundary" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.625, 2.5, -8.75)
+size = Vector3(2.25, 5, 0.5)
+material = ExtResource("m_wall")
+
+[node name="Landmarks" type="Node3D" parent="."]
+
+[node name="BellTower" parent="Landmarks" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 6, -30)
+size = Vector3(4, 12, 4)
+material = ExtResource("m_dark")
+
+[node name="Rubble" type="Node3D" parent="."]
+
+[node name="RubbleW1" parent="Rubble" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.4, 3)
+size = Vector3(2, 0.8, 2)
+material = ExtResource("m_orange")
+
+[node name="RubbleW2" parent="Rubble" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.6, 5.5)
+size = Vector3(1.5, 1.2, 1.5)
+material = ExtResource("m_orange")
+
+[node name="RubbleW3" parent="Rubble" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0.3, 5.8)
+size = Vector3(2.5, 0.6, 1.5)
+material = ExtResource("m_orange")
+
+[node name="RubbleE1" parent="Rubble" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.5, 3)
+size = Vector3(2, 1, 2)
+material = ExtResource("m_orange")
+
+[node name="RubbleE2" parent="Rubble" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0.35, 5.5)
+size = Vector3(1.5, 0.7, 2.5)
+material = ExtResource("m_orange")
+
+[node name="RubbleH1" parent="Rubble" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.45, -2.5)
+size = Vector3(2, 0.9, 1.2)
+material = ExtResource("m_orange")
+
+[node name="SandbagA" parent="Rubble" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0.45, -19.75)
+size = Vector3(2, 0.9, 1)
+material = ExtResource("m_orange")
+
+[node name="SandbagB" parent="Rubble" instance=ExtResource("blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0.45, -19.75)
+size = Vector3(2, 0.9, 1)
+material = ExtResource("m_orange")
+
+[node name="Doors" type="Node3D" parent="."]
+
+[node name="BackDoor" parent="Doors" instance=ExtResource("door")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.25, 0, -13.5)
+panel_material = ExtResource("m_blue")
+style = 1
+locked = true
+
+[node name="PaidDoor" type="Node3D" parent="Doors/BackDoor"]
+script = ExtResource("paiddoor")
+price = 750
+
+[node name="Barriers" type="Node3D" parent="."]
+
+[node name="BoardWestA" parent="Barriers" instance=ExtResource("barrier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.75, 1.05, -15)
+
+[node name="BoardWestB" parent="Barriers" instance=ExtResource("barrier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.75, 1.05, -9)
+
+[node name="BoardEast" parent="Barriers" instance=ExtResource("barrier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.75, 1.05, -5)
+
+[node name="BoardBack" parent="Barriers" instance=ExtResource("barrier")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10, 1.05, -8.75)
+
+[node name="WallBuys" type="Node3D" parent="."]
+
+[node name="CarbineSpot" parent="WallBuys" instance=ExtResource("wallbuy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, -1, -5, 1.6, -0.65)
+weapon = ExtResource("carbine")
+price = 500
+
+[node name="SMGSpot" parent="WallBuys" instance=ExtResource("wallbuy")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 13.35, 1.6, -11)
+weapon = ExtResource("smg")
+price = 1500
+
+[node name="Spawns" type="Node3D" parent="."]
+
+[node name="PlayerStart" parent="Spawns" instance=ExtResource("spawn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+enabled = false
+
+[node name="WaveHallWestA" parent="Spawns" instance=ExtResource("spawn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -15)
+spawn_group = &"wave"
+radius = 1.0
+
+[node name="WaveHallWestB" parent="Spawns" instance=ExtResource("spawn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -9)
+spawn_group = &"wave"
+radius = 1.0
+
+[node name="WaveYardNorth" parent="Spawns" instance=ExtResource("spawn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -26)
+spawn_group = &"wave"
+radius = 1.5
+
+[node name="WaveYardWest" parent="Spawns" instance=ExtResource("spawn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, -27)
+spawn_group = &"wave"
+radius = 0.5

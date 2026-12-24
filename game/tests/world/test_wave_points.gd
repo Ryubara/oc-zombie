@@ -8,6 +8,12 @@
 # characters) from the kit's eye height to the target's head share — and the path is judged on the
 # baked arena mesh. The markers are read from the spawner's own list, so a moved or added marker
 # is judged too.
+#
+# The markers are Cinderfield's and the run's spawn is there: the wiring that moves the spawns
+# (`world/run_wiring.gd`) is gated on the run scene, and a scene runner's copy of main stands
+# beside the tree, so the test asks the wiring for the furniture itself — the swap the run scene
+# gets on its own — and the player is moved to Cinderfield's spawn before the markers are judged
+# (`test_run_wiring.gd` pins the wiring itself).
 extends GdUnitTestSuite
 
 const MAIN := "res://main.tscn"
@@ -24,6 +30,10 @@ func before_test() -> void:
 	_runner = scene_runner(MAIN)
 	_main = _runner.scene()
 	await InputSim.ticks(get_tree(), 10)
+	# The run's furniture: the spawns move to Cinderfield and the player stands at its spawn, the
+	# way the run scene does on its own.
+	(_main.get_node("World/RunWiring") as RunWiring).apply_run_furniture()
+	await InputSim.ticks(get_tree(), 8)
 
 
 func after_test() -> void:

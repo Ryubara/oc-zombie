@@ -2,7 +2,7 @@
 # (relentless, fists for a weapon), the spawner as `world.tscn` leaves it (disabled, no waking,
 # no respawn timer) fills nothing at the level load, and the driver's enable dance turns it on
 # without a flood. The world's own node is checked where the rounds find it: the group
-# `zombie_spawner`, the two wave markers, the count and the network flag.
+# `zombie_spawner`, Cinderfield's four wave markers, the count and the network flag.
 extends GdUnitTestSuite
 
 const ZOMBIE := "res://gameplay/ai/characters/zombie.tscn"
@@ -134,8 +134,11 @@ func test_the_world_spawner_is_placed_for_the_rounds() -> void:
 	assert_float(spawner.wake_range).is_equal(0.0)
 	assert_bool(spawner.on_server).is_true()
 	assert_int(spawner.alive.size()).is_equal(0)
-	assert_int(spawner.markers.size()).is_equal(2)
-	assert_str(String(spawner.markers[0].name)).is_equal("WaveSouthEast")
-	assert_str(String(spawner.markers[1].name)).is_equal("WaveSouthWest")
+	assert_int(spawner.markers.size()).is_equal(4)
+	assert_str(String(spawner.markers[0].name)).is_equal("WaveHallWestA")
+	assert_str(String(spawner.markers[1].name)).is_equal("WaveHallWestB")
+	assert_str(String(spawner.markers[2].name)).is_equal("WaveYardNorth")
+	assert_str(String(spawner.markers[3].name)).is_equal("WaveYardWest")
 	assert_str(String(spawner.markers[0].get_parent().name)).is_equal("Spawns")
+	assert_str(String(spawner.markers[0].get_parent().get_parent().name)).is_equal("Cinderfield")
 	assert_object(_world.get_node("ZombieDriver") as ZombieDriver).is_not_null()
