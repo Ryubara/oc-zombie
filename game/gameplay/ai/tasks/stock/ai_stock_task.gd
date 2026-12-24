@@ -119,12 +119,14 @@ func stop_walk() -> void:
 		walker.stop()
 
 
-## Points the look channel at `point` (the chest height of a body standing there).
-func look_toward(point: Vector3) -> void:
+## Points the look channel at `point`, `chest` metres above its feet: the chest height of a body
+## standing there by default, less for one that crouches or lies (its body sits lower, and a look
+## or a blow toward the standing chest's line passes over it).
+func look_toward(point: Vector3, chest := CHEST) -> void:
 	if controller == null:
 		return
 	var eye := (character as Node3D).global_position + Vector3.UP * 1.55
-	var toward := point + Vector3.UP * CHEST - eye
+	var toward := point + Vector3.UP * chest - eye
 	if toward.length_squared() > 0.0001:
 		controller.look_direction = toward.normalized()
 

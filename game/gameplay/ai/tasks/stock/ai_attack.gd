@@ -177,6 +177,16 @@ func _is_melee() -> bool:
 	return kind_melee or (melee and not draw_fists)
 
 
+# The height above the subject's feet the blow aims at: the standing chest the look aims at by
+# default, or the subject's eye point once it crouches or lies lower — the blow must meet the
+# body that is there, not the air over a lying one (a lying body's parts sit under the standing
+# chest's line, and the blow passed over it: a prone player was unhittable).
+func _blow_chest(foe: Node3D) -> float:
+	if foe is Character:
+		return minf(CHEST, CharacterCapsule.eye_height(foe as Character))
+	return CHEST
+
+
 func _melee(delta: float, belief: AiBelief) -> Status:
 	var weapon := body().weapon
 	var profile := run_profile()
@@ -187,7 +197,7 @@ func _melee(delta: float, belief: AiBelief) -> Status:
 	controller.melee = false
 	# Fists up only for the last steps: an aim slows the walk in.
 	controller.aim = away <= swing_at + RAISE_FISTS
-	look_toward(belief.last_position)
+	look_toward(belief.last_position, _blow_chest(subject()))
 	if away > swing_at:
 		_windup = 0.0
 		_close_in(belief.last_position, away)
