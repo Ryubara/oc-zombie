@@ -3,10 +3,11 @@
 # fires the weapon's rate for as long as it is held, with nothing after the release. And aiming
 # down sights on a hostile auto-fires the weapon in the hands: the trigger the aim holds pulls at
 # the weapon's own rate, for any weapon whose fire mode lets a held trigger shoot (an automatic
-# one). A single-shot weapon keeps its press (the Ridgeway Carbine's mode is Noah's question, not
-# this change's): aiming on a zombie fires nothing without a press. The trigger wants a hostile on
-# the aim ray (a wall or a friendly is no trigger), the arm up, and the aim held; it stops the
-# moment the aim leaves. The lean tick (an AI's body) pulls the same trigger.
+# one). A single-shot definition keeps its press: aiming on a zombie fires nothing without a press
+# (the Ridgeway Carbine is automatic now — Noah's decision, 2026-12-23 — so the single-shot case
+# runs on a stub). The trigger wants a hostile on the aim ray (a wall or a friendly is no
+# trigger), the arm up, and the aim held; it stops the moment the aim leaves. The lean tick (an
+# AI's body) pulls the same trigger.
 extends GdUnitTestSuite
 
 const PISTOL := "res://gameplay/weapon/pistol.tres"
@@ -138,9 +139,11 @@ func test_the_auto_fire_stops_when_the_aim_leaves_the_zombie() -> void:
 
 
 func test_a_single_mode_weapon_holds_its_press_on_a_zombie() -> void:
-	# The Ridgeway Carbine is SINGLE (its fire mode is Noah's question, not this change's):
-	# aiming on a zombie fires nothing without a press, and one press fires one shot.
+	# A single-shot stub: the roster's guns are automatic now (Noah made the Ridgeway Carbine's
+	# mode his decision, 2026-12-23), so the mode gate is pinned on a copy set to SINGLE: aiming
+	# on a zombie fires nothing without a press, and one press fires one shot.
 	var own := (load(CARBINE) as WeaponDef).duplicate() as WeaponDef
+	own.fire_mode = WeaponDef.FireMode.SINGLE
 	own.magazine_size = 200
 	own.auto_reload = false
 	_player.weapon.definition = own

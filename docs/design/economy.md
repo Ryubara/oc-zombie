@@ -40,13 +40,14 @@ invented designators that fit [Cinderfield](cinderfield.md)'s theme, not any gam
 | Gun | Where | Price | Kind |
 | --- | --- | --- | --- |
 | "P-1 Sidearm" | starting weapon | free | hitscan, small magazine |
-| "Ridgeway Carbine" | wall-buy, main hall | ~500 | semi-auto rifle |
+| "Ridgeway Carbine" | wall-buy, main hall | ~500 | full-auto rifle |
 | "Sweeper SMG" | wall-buy, back rooms | ~1,500 | automatic, close range |
 
 The template's `weapon/` already ships a pistol and an automatic rifle as `WeaponDef`s, so the roster is mostly new
 `WeaponDef` resources (numbers, magazine, sounds) at the prices above, plus the wall-buy sites and prompts. Ammo
-refills reuse the weapon's reserve. *(Noah confirmed this three-gun roster for v1, 2026-12-23; names and prices stay
-tuning resources, not lore.)*
+refills reuse the weapon's reserve. *(Noah confirmed this three-gun roster for v1, 2026-12-23; the Carbine is
+full-auto — his call the same day, the Sweeper keeping the late-game slot — and names and prices stay tuning
+resources, not lore.)*
 
 ## Out of v1
 
