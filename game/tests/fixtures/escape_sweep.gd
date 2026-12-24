@@ -172,7 +172,7 @@ func _starts() -> Array[Vector3]:
 	var starts: Array[Vector3] = []
 	var radius := CharacterTuning.new().radius
 	for block: ProtoBlock in _main.find_children("*", "ProtoBlock", true, false):
-		if block.get_parent().name == "Boundary" and block.name == "Floor":
+		if block.get_parent().name == "Boundary" and block.name.begins_with("Floor"):
 			continue
 		var box := MapReach.box_of(block)
 		if box.size.y < 0.3 or box.position.y > 0.5:
@@ -245,7 +245,7 @@ func _fault(spot: Vector3) -> String:
 # Where a body may be: the inside of each floor's walls, and the doorways between them.
 func _play_areas() -> Array[Rect2]:
 	var areas: Array[Rect2] = []
-	for floor_block: ProtoBlock in _main.find_children("Floor", "ProtoBlock", true, false):
+	for floor_block: ProtoBlock in _main.find_children("Floor*", "ProtoBlock", true, false):
 		if floor_block.get_parent().name != "Boundary":
 			continue
 		var box := MapReach.box_of(floor_block)

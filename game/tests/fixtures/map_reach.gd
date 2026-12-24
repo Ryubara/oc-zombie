@@ -27,11 +27,13 @@ static func _covered(root: Node, block: ProtoBlock, box: AABB) -> bool:
 	return false
 
 
-## The walls that keep the player in: every block of a `Boundary` but its floor.
+## The walls that keep the player in: every block of a `Boundary` but its floor. The floor is cut
+## into room tiles where a big tile would see too many lights (kit compat-lighting), so the floor
+## is keyed by its `Floor` prefix, not by one node's name.
 static func barriers(root: Node) -> Array[ProtoBlock]:
 	var walls: Array[ProtoBlock] = []
 	for block: ProtoBlock in root.find_children("*", "ProtoBlock", true, false):
-		if block.get_parent().name == "Boundary" and block.name != "Floor":
+		if block.get_parent().name == "Boundary" and not block.name.begins_with("Floor"):
 			walls.append(block)
 	return walls
 
