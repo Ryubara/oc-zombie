@@ -8,7 +8,10 @@
 # reports the quota back, and wires the deaths and the hits to the manager's reports: a hit pays
 # only if the zombie lived through it (a lethal blow's death erases its pending mark before the
 # deferred flush pays), so a killing blow pays the kill alone and a reused body pays in both of
-# its lives. The stand-in plays the manager's surface with a scripted `advance`.
+# its lives. The kill pays where its lethal hit landed — the headshot, limb and melee values of
+# the economy's table, never the torso by default (the kind cases below pin the mapping through
+# the manager's own constants). The stand-in plays the manager's surface with a scripted
+# `advance`.
 extends GdUnitTestSuite
 
 const ZOMBIE := "res://gameplay/ai/characters/zombie.tscn"
@@ -30,6 +33,9 @@ class StandInManager:
 	var spawned_reports := 0
 	var hit_reports := 0
 	var killed_reports := 0
+	## Every `report_zombie_killed` call's kind, in order: the tests read it to see the kind the
+	## driver reported for each kill.
+	var killed_kinds: Array[int] = []
 	## Every `start_round` call, whoever made it: the tests read it to see the driver's kickoff.
 	var started_rounds := 0
 	var _due_first := true
@@ -65,6 +71,7 @@ class StandInManager:
 
 	func report_zombie_killed(kind: KillKind = KillKind.TORSO) -> bool:
 		killed_reports += 1
+		killed_kinds.append(kind)
 		return super(kind)
 
 
@@ -245,8 +252,82 @@ func test_a_killing_blow_pays_the_kill_only() -> void:
 	await _ticks(2)
 	assert_int(manager.hit_reports).is_equal(0)  # The pending hit never paid.
 	assert_int(manager.killed_reports).is_equal(1)
-	assert_int(manager.points).is_equal(60)
+	# The kill pays its kind: a blow with no zone is the game's melee shape, so the melee value.
+	assert_int(manager.points).is_equal(RoundManager.MELEE_REWARD)
 	assert_bool(zombie.is_dead()).is_true()
+
+
+func test_a_headshot_kill_pays_the_headshot_value() -> void:
+	# The kill pays where its lethal hit landed: a shot on the head zone reports HEAD, and the
+	# economy's own head value pays (never the torso by default).
+	var manager := _add_manager()
+	manager.start_round(1)
+	await _ticks(3)
+	var zombie := _spawner.alive[0]
+	var spot := zombie.global_position + Vector3.UP * 1.4
+	zombie.take_hit(HitRecord.shot(500.0, &"head", &"Head", spot, Vector3.FORWARD, 0.0))
+	await _ticks(2)
+	assert_int(manager.hit_reports).is_equal(0)  # The killing blow pays the kill alone.
+	assert_array(manager.killed_kinds).is_equal([RoundManager.KillKind.HEAD])
+	assert_int(manager.points).is_equal(RoundManager.HEAD_REWARD)
+
+
+func test_a_limb_kill_pays_the_limb_value() -> void:
+	# A shot on an arm or a leg zone reports LIMB, and the economy's limb value pays.
+	var manager := _add_manager()
+	manager.start_round(1)
+	await _ticks(3)
+	var zombie := _spawner.alive[0]
+	var spot := zombie.global_position + Vector3.UP * 0.9
+	zombie.take_hit(HitRecord.shot(500.0, &"arm_l", &"upperarm_l", spot, Vector3.FORWARD, 0.0))
+	await _ticks(2)
+	assert_array(manager.killed_kinds).is_equal([RoundManager.KillKind.LIMB])
+	assert_int(manager.points).is_equal(RoundManager.LIMB_REWARD)
+
+
+func test_a_melee_kill_pays_the_melee_value() -> void:
+	# A blow with no zone is the game's melee shape (`Character.hit()` — it stops and throws):
+	# the kill reports MELEE, and the economy's melee value pays.
+	var manager := _add_manager()
+	manager.start_round(1)
+	await _ticks(3)
+	var zombie := _spawner.alive[0]
+	zombie.hit(500.0)
+	await _ticks(2)
+	assert_array(manager.killed_kinds).is_equal([RoundManager.KillKind.MELEE])
+	assert_int(manager.points).is_equal(RoundManager.MELEE_REWARD)
+
+
+func test_a_torso_kill_pays_the_torso_value() -> void:
+	# A shot on the body (the chest zone, or any zone the mapping does not name) reports TORSO,
+	# and the economy's torso value pays.
+	var manager := _add_manager()
+	manager.start_round(1)
+	await _ticks(3)
+	var zombie := _spawner.alive[0]
+	var spot := zombie.global_position + Vector3.UP * 1.2
+	zombie.take_hit(HitRecord.shot(500.0, &"chest", &"spine_03", spot, Vector3.FORWARD, 0.0))
+	await _ticks(2)
+	assert_array(manager.killed_kinds).is_equal([RoundManager.KillKind.TORSO])
+	assert_int(manager.points).is_equal(RoundManager.TORSO_REWARD)
+
+
+func test_a_death_without_a_lethal_hit_pays_the_torso() -> void:
+	# The remembered hit was not the killer (its `killed` flag says so): a death with no lethal
+	# recorded hit pays the manager's default, not the remembered hit's zone — a stale mark never
+	# pays a kind it did not land.
+	var manager := _add_manager()
+	manager.start_round(1)
+	await _ticks(3)
+	var zombie := _spawner.alive[0]
+	var spot := zombie.global_position + Vector3.UP * 1.4
+	zombie.take_hit(HitRecord.shot(10.0, &"head", &"Head", spot, Vector3.FORWARD, 0.0))
+	await _ticks(2)  # The zombie lives: the flush pays the hit.
+	assert_int(manager.points).is_equal(RoundManager.HIT_REWARD)
+	zombie.die()  # A death with no lethal recorded hit behind it.
+	await _ticks(2)
+	assert_array(manager.killed_kinds).is_equal([RoundManager.KillKind.TORSO])
+	assert_int(manager.points).is_equal(RoundManager.HIT_REWARD + RoundManager.TORSO_REWARD)
 
 
 func test_a_non_lethal_hit_pays_after_the_flush() -> void:
