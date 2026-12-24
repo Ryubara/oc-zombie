@@ -10,10 +10,12 @@ extends Node
 ## only in the scene the tree runs as its current scene (`ZombieDriver.is_run_scene`), so a test
 ## copy of the world stays silent:
 ## - `RoundManager.round_started` plays the round-start radio sting (`Sting`, one signature file).
-## - The spawner's `spawned` wires each zombie once (the pool reuses bodies): its `took_hit` plays
-##   its pained groan (`ZombieHurt`) and its `died` its death rattle (`ZombieDeath`), at the
-##   zombie's place.
-## - The player's `took_hit` plays its damage grunt (`PlayerHurt`).
+## - The spawner's `spawned` wires each zombie once (the pool reuses bodies): the rise itself says
+##   the spawn's groan (`ZombieSpawn`), its `took_hit` its pained groan (`ZombieHurt`) and its
+##   `died` its death rattle (`ZombieDeath`), at the zombie's place.
+## - The player's `took_hit` plays its damage grunt (`PlayerHurt`) and its `died` the death cry
+##   (`PlayerDeath`), at the player's place: the cry runs to its end under the game-over screen's
+##   pause (`PROCESS_MODE_ALWAYS`, the menu service's pattern), so the run's end is not cut short.
 ##
 ## The three later-event sounds — a wall-buy or door purchase, a barrier repair, a zombie chewing
 ## a barrier — have their players here (`WallbuyPurchase`, `BarrierRepair`, `ZombieChew`) and the
@@ -41,9 +43,11 @@ var _spawner: AiSpawner
 var _player: Player
 
 @onready var _sting: AudioStreamPlayer = %Sting
+@onready var _zombie_spawn: AudioStreamPlayer3D = %ZombieSpawn
 @onready var _zombie_hurt: AudioStreamPlayer3D = %ZombieHurt
 @onready var _zombie_death: AudioStreamPlayer3D = %ZombieDeath
 @onready var _player_hurt: AudioStreamPlayer3D = %PlayerHurt
+@onready var _player_death: AudioStreamPlayer3D = %PlayerDeath
 @onready var _purchase: AudioStreamPlayer3D = %WallbuyPurchase
 @onready var _repair: AudioStreamPlayer3D = %BarrierRepair
 @onready var _chew: AudioStreamPlayer3D = %ZombieChew
@@ -62,7 +66,8 @@ func _physics_process(_delta: float) -> void:
 
 ## The three adoptions, each looked for again while it is missing (the player's rig is ready a
 ## beat after the world's): the manager's round-start signal, the spawner's per-zombie wiring and
-## the player's damage signal. Outside the run scene the listener stays dark, like the driver.
+## the player's damage and death signals. Outside the run scene the listener stays dark, like the
+## driver.
 func _adopt() -> void:
 	if not ZombieDriver.is_run_scene(self):
 		return
@@ -81,6 +86,8 @@ func _adopt() -> void:
 		_player = found_players[0] as Player if not found_players.is_empty() else null
 		if _player != null and not _player.took_hit.is_connected(_on_player_took_hit):
 			_player.took_hit.connect(_on_player_took_hit)
+		if _player != null and not _player.died.is_connected(_on_player_died):
+			_player.died.connect(_on_player_died)
 
 
 ## The round-start radio sting: the run's one signature cue, played as it was generated.
@@ -88,12 +95,15 @@ func _on_round_started(_round: int) -> void:
 	_sting.play()
 
 
-## A zombie is out (the pool reuses bodies): its hit and death play its groan and its rattle.
+## A zombie is out (the pool reuses bodies): the rise says the spawn's groan, the hit the pained
+## groan and the death the rattle, at the zombie's place.
 func _on_zombie_spawned(character: AiCharacter) -> void:
 	if not character.took_hit.is_connected(_on_zombie_took_hit.bind(character)):
 		character.took_hit.connect(_on_zombie_took_hit.bind(character))
 	if not character.died.is_connected(_on_zombie_died.bind(character)):
 		character.died.connect(_on_zombie_died.bind(character))
+	_zombie_spawn.global_position = character.global_position
+	_zombie_spawn.play()
 
 
 func _on_zombie_took_hit(_amount: float, _source: Node3D, character: AiCharacter) -> void:
@@ -109,6 +119,14 @@ func _on_zombie_died(character: AiCharacter) -> void:
 func _on_player_took_hit(_amount: float, _source: Node3D) -> void:
 	_player_hurt.global_position = _player.global_position
 	_player_hurt.play()
+
+
+## The run's end: the death cry at the player. The game-over screen pauses the tree as it fades
+## in; this player runs while paused (`PROCESS_MODE_ALWAYS` in the scene), so the cry finishes
+## under the screen rather than being cut where the pause falls.
+func _on_player_died() -> void:
+	_player_death.global_position = _player.global_position
+	_player_death.play()
 
 
 ## A wall-buy or a door purchase confirm, at `at` (the spot's place): the feature that spends the

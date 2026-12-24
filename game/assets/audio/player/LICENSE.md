@@ -12,3 +12,5 @@
 | --- | --- | ---: |
 | `player_hurt_1.ogg` | A man's sharp grunt of pain, punched in the stomach: a short, breathless, non-verbal cry of hurt, dry and close. (requested 0.8 s, `eleven_text_to_sound_v3`) | 0.31 |
 | `player_hurt_2.ogg` | A man's sharp grunt of pain, punched in the stomach: a short, breathless, non-verbal cry of hurt, dry and close. (requested 0.8 s, `eleven_text_to_sound_v3`) | 0.36 |
+| `player_death_1.ogg` | A man's death groan falling away: a long, weakening, breathless cry that fades toward a last soft exhale, non-verbal, dry and close. (requested 1.5 s, `eleven_text_to_sound_v3`) | 1.25 |
+| `player_death_2.ogg` | A man's death groan falling away: a long, weakening, breathless cry that fades toward a last soft exhale, non-verbal, dry and close. (requested 1.5 s, `eleven_text_to_sound_v3`) | 1.15 |

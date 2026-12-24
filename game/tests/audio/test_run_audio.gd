@@ -2,8 +2,9 @@
 # `RunAudio`: every clip is in the game one-shot (a `.import` beside it, `loop` off) with its
 # folder's `LICENSE.md` entry and no raw mp3 anywhere, every player sits on the SFX bus at its
 # shipped volume, and the run's events play them — the round-start sting on `round_started`, the
-# groan and the rattle on a zombie's hit and death, the grunt on the player's damage — and only
-# in the run scene (a test copy of the world stays silent, the `ZombieDriver.is_run_scene` gate).
+# spawn's groan and the groan and the rattle on a zombie's rise, hit and death, the grunt and the
+# cry on the player's damage and death — and only in the run scene (a test copy of the world stays
+# silent, the `ZombieDriver.is_run_scene` gate).
 # The three later-event sounds (a purchase, a repair, a chew) have their players and methods
 # here, and the economy features fire them: the wall-buy and the paid door, the barrier's
 # board-up and its gnaw for a chew — each case fires one at the run's own spot and pins the
@@ -12,8 +13,8 @@ extends GdUnitTestSuite
 
 ## The set's folders and the clips each holds (the staging manifest's inventory).
 const FOLDERS := {
-	"zombie": 6,
-	"player": 2,
+	"zombie": 8,
+	"player": 4,
 	"rounds": 1,
 	"economy": 2,
 	"barrier": 2,
@@ -21,9 +22,11 @@ const FOLDERS := {
 ## Every player's shipped level (dB) — the mix the listening clip was recorded at.
 const LEVELS := {
 	"Sting": -18.0,
+	"ZombieSpawn": -16.0,
 	"ZombieHurt": -16.0,
 	"ZombieDeath": -16.0,
 	"PlayerHurt": -14.0,
+	"PlayerDeath": -14.0,
 	"WallbuyPurchase": -14.0,
 	"BarrierRepair": -14.0,
 	"ZombieChew": -14.0,
@@ -124,7 +127,14 @@ func test_every_v1_player_is_on_the_sfx_bus_at_its_shipped_volume() -> void:
 	var sting: AudioStreamPlayer = _run_audio.get_node("Sting")
 	assert_str(sting.stream.resource_path).is_equal("res://assets/audio/rounds/round_sting_1.ogg")
 	for player_name: String in [
-		"ZombieHurt", "ZombieDeath", "PlayerHurt", "WallbuyPurchase", "BarrierRepair", "ZombieChew"
+		"ZombieSpawn",
+		"ZombieHurt",
+		"ZombieDeath",
+		"PlayerHurt",
+		"PlayerDeath",
+		"WallbuyPurchase",
+		"BarrierRepair",
+		"ZombieChew"
 	]:
 		var stream: AudioStream = (_run_audio.get_node(player_name) as AudioStreamPlayer3D).stream
 		var randomizer := stream as AudioStreamRandomizer
@@ -140,6 +150,19 @@ func test_the_round_started_signal_plays_the_sting() -> void:
 	# The next round's start plays it again: the cue is one signature sound per round.
 	_manager().start_round(2)
 	assert_bool((_run_audio.get_node("Sting") as AudioStreamPlayer).playing).is_true()
+
+
+func test_a_zombie_spawn_says_its_groan_at_the_zombie() -> void:
+	await _stand_up_the_run()
+	var zombie: AiCharacter = _spawner().alive[0]
+	# The spawner says `spawned` each time a body is out (the pool reuses them): fired again, the
+	# listener says the groan at the zombie's place — the two ticks of walking are far under the
+	# tolerance.
+	_spawner().spawned.emit(zombie)
+	await InputSim.ticks(get_tree(), 2)
+	var groan := _run_audio.get_node("ZombieSpawn") as AudioStreamPlayer3D
+	assert_bool(groan.playing).is_true()
+	assert_vector(groan.global_position).is_equal_approx(zombie.global_position, Vector3.ONE * 0.5)
 
 
 func test_a_zombie_hit_plays_its_groan_and_its_death_its_rattle_at_the_zombie() -> void:
@@ -166,6 +189,25 @@ func test_the_players_damage_plays_its_grunt_at_the_player() -> void:
 	await InputSim.ticks(get_tree(), 2)
 	assert_bool(grunt.playing).is_true()
 	assert_vector(grunt.global_position).is_equal_approx(player.global_position, Vector3.ONE * 0.5)
+
+
+func test_the_players_death_plays_its_cry_under_the_games_over_pause() -> void:
+	await _stand_up_the_run()
+	var player := _player()
+	# The death itself is the watch's and the horde's; the listener only hears `died` (the watch
+	# suite's pattern for a death that has already happened).
+	player.emit_signal(&"died")
+	# The watch opens the game-over screen over the paused game: settle it, then the cry —
+	# PROCESS_MODE_ALWAYS, the menu service's pattern — has run to its end under the pause.
+	assert_bool(await MenuFixture.settle(get_tree())).is_true()
+	var cry := _run_audio.get_node("PlayerDeath") as AudioStreamPlayer3D
+	assert_bool(cry.playing).is_true()
+	assert_vector(cry.global_position).is_equal_approx(player.global_position, Vector3.ONE * 0.5)
+	assert_int(cry.process_mode).is_equal(Node.PROCESS_MODE_ALWAYS)
+	# Leave the tree as the suite found it: no screen over the run, no pause.
+	ScreenHost.current.close(UITransition.Kind.CUT)
+	await MenuFixture.settle(get_tree())
+	get_tree().paused = false
 
 
 func test_a_copy_of_the_world_that_is_not_the_run_stays_silent() -> void:

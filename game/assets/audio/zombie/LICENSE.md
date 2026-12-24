@@ -16,3 +16,5 @@
 | `zombie_death_2.ogg` | A zombie's death rattle: a wet, gurgling collapse groan that falls away as the body drops, non-verbal, dry and close. (requested 1.2 s, `eleven_text_to_sound_v3`) | 0.93 |
 | `zombie_chew_1.ogg` | A zombie gnawing on a wooden barrier: quick wet bites and sharp scrapes of teeth and claws on rough planks, dry and close. (requested 1.2 s, `eleven_text_to_sound_v3`) | 1.07 |
 | `zombie_chew_2.ogg` | A zombie gnawing on a wooden barrier: quick wet bites and sharp scrapes of teeth and claws on rough planks, dry and close. (requested 1.2 s, `eleven_text_to_sound_v3`) | 1.07 |
+| `zombie_spawn_1.ogg` | A zombie's rising groan as it pulls itself up and starts to shamble: a wet, guttural intake of breath swelling into a low moan, non-verbal, dry and close. (requested 1.0 s, `eleven_text_to_sound_v3`) | 0.87 |
+| `zombie_spawn_2.ogg` | A zombie's rising groan as it pulls itself up and starts to shamble: a wet, guttural intake of breath swelling into a low moan, non-verbal, dry and close. (requested 1.0 s, `eleven_text_to_sound_v3`) | 0.87 |
