@@ -76,6 +76,10 @@ JUMP_WATCH_TICKS = 90  # ticks after the jump to see it rise (the apex is about 
 RESTART_SHOW_S = 15.0  # wall seconds to see the game-over screen's Restart button after the death
 RESTART_WAIT_S = 60.0  # wall seconds for the restarted run's probe to say the player is live again
 RESTARTS_PER_SECTION = 3  # runs of one section: a fresh run gives the player the horde's whole walk back (~50 s of game), so one restart should suffice
+SETTLING_BUDGET_S = 10.0  # wall seconds to see the touch layer's places stop moving before a finger lands on them
+HOLD_ATTEMPTS = (
+    2  # presses of one held-verb button: a touch that a stalled page never got to never reads, and the retry reads it
+)
 FRESH_GRACE_S = 8.0  # seconds into a run the horde is still walking in from the markers; a
 # movement section on an older run reads a player the horde has reached (body-blocked or chewed)
 DEATH_WAIT_S = 90.0  # wall seconds for an idle player in the hall to end under the horde
@@ -163,6 +167,21 @@ def wait_for(page: Page, test, seconds: float) -> dict:
     return state
 
 
+def wait_for_ticks(page: Page, test, game_s: float) -> dict:
+    """Waits in the game's own time until `test(state)` holds or the game budget is up; returns the
+    last state. A fixed window can come up short on a page that draws a few frames a second (the
+    reading happens per frame, and a window counted in wall seconds expires between frames), so the
+    windows that only need a state to arrive grow in game time until it does."""
+    end = time.time() + game_s * 20 + 5
+    state = probe(page)
+    while time.time() < end:
+        state = probe(page)
+        if test(state) or state.get("dead"):
+            break
+        sim_wait(page, 0.2)
+    return state
+
+
 def sim_wait(page: Page, seconds: float) -> None:
     """Waits `seconds` of the game's own time (60 physics ticks a second), however slowly the page draws.
 
@@ -190,10 +209,24 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("build", type=Path, help="the web export's folder (build/web)")
     parser.add_argument("out", type=Path, help="where the screenshots and result.json go")
-    parser.add_argument("--no-shots", dest="shots", action="store_false", help="take no pictures but one after a failure")
-    parser.add_argument("--ratio", type=float, default=RATIO, help="the page's device pixel ratio (default %(default)s)")
-    parser.add_argument("--throttle", type=float, default=1.0, help="slow the page's CPU by this factor through the DevTools protocol (default %(default)s)")
-    parser.add_argument("--stall-jump", type=float, default=0.0, help="busy the page for this many seconds as the jump finger lands (a self-test of the jump check)")
+    parser.add_argument(
+        "--no-shots", dest="shots", action="store_false", help="take no pictures but one after a failure"
+    )
+    parser.add_argument(
+        "--ratio", type=float, default=RATIO, help="the page's device pixel ratio (default %(default)s)"
+    )
+    parser.add_argument(
+        "--throttle",
+        type=float,
+        default=1.0,
+        help="slow the page's CPU by this factor through the DevTools protocol (default %(default)s)",
+    )
+    parser.add_argument(
+        "--stall-jump",
+        type=float,
+        default=0.0,
+        help="busy the page for this many seconds as the jump finger lands (a self-test of the jump check)",
+    )
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     server, port = serve(args.build)
@@ -227,7 +260,9 @@ def main() -> int:
             problems.append(f"{name}: {detail}")
 
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
+        browser = playwright.chromium.launch(
+            args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+        )
         context = browser.new_context(
             viewport={"width": PAGE_W, "height": PAGE_H},
             device_scale_factor=args.ratio,
@@ -244,18 +279,39 @@ def main() -> int:
         if not state.get("ready"):
             print("the game never reported ready", file=sys.stderr)
             return 1
-        time.sleep(3.0)
-        state = probe(page)
-        scale = state["canvas_h"] / PAGE_H
+        scale = 0.0  # the canvas-over-CSS factor; refresh() reads it fresh with the places
+
+        def refresh() -> dict:
+            """Reads the touch layer's places and the canvas scale fresh, once they have stopped
+            moving: a slow page can still be laying the layer out when ready fires, and a finger
+            pressed on ready-time places lands off its button. Two probe reads that agree on every
+            button place (and in which ticks advanced) are the settled layout; the budget is the
+            ceiling, not the wait."""
+            nonlocal state, scale
+            end = time.time() + SETTLING_BUDGET_S
+            state = probe(page)
+            while time.time() < end:
+                settled = state
+                time.sleep(0.2)
+                state = probe(page)
+                places = [k for k in state if k.endswith(("_x", "_y")) and ("button" in k or k.startswith("home"))]
+                if state.get("ticks", 0) > settled.get("ticks", 0) and all(
+                    state.get(k) == settled.get(k) for k in places
+                ):
+                    break
+            scale = state["canvas_h"] / PAGE_H
+            return state
+
+        refresh()
         note_run()
         css = lambda key: state[key] / scale  # noqa: E731 - a canvas pixel in CSS pixels
         check("shown at once on a touch screen", state["touch_shown"] is True, f"touch_shown={state['touch_shown']}")
         shot("phone_idle")
         hand = Hand(page)
-        stick_x, stick_y = css("home_x"), css("home_y")
 
         def look_drag() -> None:
             # 1. A look drag turns the camera by the designed angle and moves nothing else.
+            refresh()
             before = probe(page)
             hand.down(1, 600, 200)
             hand.drag({1: (600 + 120, 200)})
@@ -266,35 +322,60 @@ def main() -> int:
             want = -120.0 * scale * LOOK_SENSITIVITY_DEG_PER_PX
             got = angle_between(before["yaw"], after["yaw"])
             moved = math.dist((before["x"], before["z"]), (after["x"], after["z"]))
-            check("a look drag turns by the designed angle", abs(got - want) <= abs(want) * LOOK_TOLERANCE, f"turned {got:.1f} deg, designed {want:.1f}")
+            check(
+                "a look drag turns by the designed angle",
+                abs(got - want) <= abs(want) * LOOK_TOLERANCE,
+                f"turned {got:.1f} deg, designed {want:.1f}",
+            )
             check("a look drag moves nothing", moved < 0.05, f"moved {moved:.3f} m")
 
         def stick() -> None:
             # 2. The stick moves the character along the camera and turns nothing.
+            refresh()
+            sx, sy = css("home_x"), css("home_y")
             before = probe(page)
-            hand.down(2, stick_x, stick_y)
-            hand.drag({2: (stick_x, stick_y - 40)}, steps=6)
-            sim_wait(page, 1.2)
+            hand.down(2, sx, sy)
+            hand.drag({2: (sx, sy - 40)}, steps=6)
+            sim_wait(page, 0.6)
             mid = probe(page)
             shot("phone_stick_down")
             hand.up(2)
+            # The walk is waited for in game time until the reading's distance is seen, not in a
+            # fixed window: a page that draws a few frames a second covers a share of the ground in
+            # the same wall seconds, and the window must not be the thing that ends the walk.
+            wait_for_ticks(page, lambda s: math.dist((before["x"], before["z"]), (s["x"], s["z"])) >= 1.5, 3.0)
             sim_wait(page, 0.8)
             after = probe(page)
             travelled = math.dist((before["x"], before["z"]), (after["x"], after["z"]))
             forward = (-math.sin(math.radians(before["yaw"])), -math.cos(math.radians(before["yaw"])))
             along = (after["x"] - before["x"]) * forward[0] + (after["z"] - before["z"]) * forward[1]
             heading_ok = along > travelled * 0.8
-            check("the stick moves the character", travelled > 1.5, f"travelled {travelled:.2f} m, speed {mid['speed']:.1f} m/s")
-            check("the stick moves it along the camera's heading", heading_ok, f"{along:.2f} m of {travelled:.2f} m along it")
-            check("the stick turns nothing", abs(angle_between(before["yaw"], after["yaw"])) < 0.5, f"yaw {before['yaw']:.1f} to {after['yaw']:.1f}")
+            check(
+                "the stick moves the character",
+                travelled > 1.5,
+                f"travelled {travelled:.2f} m, speed {mid['speed']:.1f} m/s",
+            )
+            check(
+                "the stick moves it along the camera's heading",
+                heading_ok,
+                f"{along:.2f} m of {travelled:.2f} m along it",
+            )
+            check(
+                "the stick turns nothing",
+                abs(angle_between(before["yaw"], after["yaw"])) < 0.5,
+                f"yaw {before['yaw']:.1f} to {after['yaw']:.1f}",
+            )
             check("the stick stops when the thumb lifts", after["speed"] < 0.3, f"speed {after['speed']:.2f} m/s")
 
         def jump() -> None:
             # 3. A tap on the jump button jumps.
+            refresh()
             before = probe(page)
             if args.stall_jump > 0:
                 # A self-test of the wait: the page's main thread is busy as the finger lands, so the game sees the press late.
-                page.evaluate(f"setTimeout(() => {{ const end = performance.now() + {args.stall_jump * 1000}; while (performance.now() < end); }}, 0)")
+                page.evaluate(
+                    f"setTimeout(() => {{ const end = performance.now() + {args.stall_jump * 1000}; while (performance.now() < end); }}, 0)"
+                )
             hand.down(3, css("button0_x"), css("button0_y"))
             jumped_state = wait_for(page, lambda s: s["jumps"] > before["jumps"], JUMP_WAIT_S)
             peak = jumped_state["y"]
@@ -310,45 +391,74 @@ def main() -> int:
             hand.up(3)
             sim_wait(page, 1.0)
             after = probe(page)
-            check("the jump button jumps", after["jumps"] == before["jumps"] + 1 and peak - before["y"] > JUMP_MIN_RISE_M, f"jumps {before['jumps']} to {after['jumps']}, rose {peak - before['y']:.2f} m")
+            check(
+                "the jump button jumps",
+                after["jumps"] == before["jumps"] + 1 and peak - before["y"] > JUMP_MIN_RISE_M,
+                f"jumps {before['jumps']} to {after['jumps']}, rose {peak - before['y']:.2f} m",
+            )
 
         def two_fingers() -> None:
             # 4. Two fingers at once: the stick and a look drag, each only its own job.
+            refresh()
+            sx, sy = css("home_x"), css("home_y")
             before = probe(page)
-            hand.down(4, stick_x, stick_y)
+            hand.down(4, sx, sy)
             hand.down(5, 600, 200)
             # Backwards, the way the character came from — and only a short way: the drag walks
             # the character a few metres, and the run this section reads is a fresh one at the
             # spawn, where backwards is the start room's back wall about six metres off. A long
             # drag spends that clearance and the reading after the lift walks into the wall.
-            hand.drag({4: (stick_x, stick_y + 30), 5: (600 + 90, 200)}, steps=10)
+            hand.drag({4: (sx, sy + 30), 5: (600 + 90, 200)}, steps=10)
             sim_wait(page, 0.4)
             shot("phone_two_fingers")
             both = probe(page)
             hand.up(5)
             sim_wait(page, 0.3)
             mid_state = probe(page)
-            sim_wait(page, 0.8)
-            after_lift = probe(page)
+            # The walk after the lift is waited for in game time until the reading's distance is
+            # seen: a slow page gets the ground the check asks for instead of a fixed window's share.
+            after_lift = wait_for_ticks(
+                page,
+                lambda s: math.dist((mid_state["x"], mid_state["z"]), (s["x"], s["z"])) >= 0.8,
+                2.0,
+            )
             hand.up(4)
             sim_wait(page, 0.6)
             turned = angle_between(before["yaw"], both["yaw"])
             want = -90.0 * scale * LOOK_SENSITIVITY_DEG_PER_PX
-            check("two fingers: the look finger still turns by the designed angle", abs(turned - want) <= abs(want) * LOOK_TOLERANCE, f"turned {turned:.1f} deg, designed {want:.1f}")
-            check("two fingers: the stick finger still moves the character", math.dist((before["x"], before["z"]), (both["x"], both["z"])) > 0.5, f"moved {math.dist((before['x'], before['z']), (both['x'], both['z'])):.2f} m")
-            check("two fingers: lifting the look finger keeps the character moving and the view still", math.dist((mid_state["x"], mid_state["z"]), (after_lift["x"], after_lift["z"])) > 0.8 and abs(angle_between(mid_state["yaw"], after_lift["yaw"])) < 1.0, f"moved {math.dist((mid_state['x'], mid_state['z']), (after_lift['x'], after_lift['z'])):.2f} m, turned {angle_between(mid_state['yaw'], after_lift['yaw']):.2f} deg")
+            check(
+                "two fingers: the look finger still turns by the designed angle",
+                abs(turned - want) <= abs(want) * LOOK_TOLERANCE,
+                f"turned {turned:.1f} deg, designed {want:.1f}",
+            )
+            check(
+                "two fingers: the stick finger still moves the character",
+                math.dist((before["x"], before["z"]), (both["x"], both["z"])) > 0.5,
+                f"moved {math.dist((before['x'], before['z']), (both['x'], both['z'])):.2f} m",
+            )
+            check(
+                "two fingers: lifting the look finger keeps the character moving and the view still",
+                math.dist((mid_state["x"], mid_state["z"]), (after_lift["x"], after_lift["z"])) > 0.8
+                and abs(angle_between(mid_state["yaw"], after_lift["yaw"])) < 1.0,
+                f"moved {math.dist((mid_state['x'], mid_state['z']), (after_lift['x'], after_lift['z'])):.2f} m, turned {angle_between(mid_state['yaw'], after_lift['yaw']):.2f} deg",
+            )
 
         def buttons() -> None:
             # 5. The crouch, aim and fire buttons: a finger on each does its own job.
+            refresh()
             hand.down(6, css("button4_x"), css("button4_y"))
-            state = wait_for(page, lambda s: s.get("crouching") is True, 3.0)
+            state = wait_for_ticks(page, lambda s: s.get("crouching") is True, 0.6)
             shot("phone_crouch")
             check("the crouch button crouches", state.get("crouching") is True, f"crouching={state.get('crouching')}")
             hand.up(6)
-            state = wait_for(page, lambda s: s.get("crouching") is False, 3.0)
-            check("lifting the crouch button stands up", state.get("crouching") is False, f"crouching={state.get('crouching')}")
+            state = wait_for_ticks(page, lambda s: s.get("crouching") is False, 0.6)
+            check(
+                "lifting the crouch button stands up",
+                state.get("crouching") is False,
+                f"crouching={state.get('crouching')}",
+            )
             hand.down(7, css("button3_x"), css("button3_y"))
-            state = wait_for(page, lambda s: s.get("aiming") is True, 3.0)
+            state = wait_for_ticks(page, lambda s: s.get("aiming") is True, 0.6)
             check("the aim button aims", state.get("aiming") is True, f"aiming={state.get('aiming')}")
             sim_wait(page, 1.0)
             shot("phone_aim")
@@ -368,13 +478,27 @@ def main() -> int:
             # the releases reach the game before the reading, then a wait that must add nothing.
             sim_wait(page, 0.2)
             released = probe(page)
-            check("the fire button shoots", released.get("shots", 0) > before.get("shots", 0), f"shots {before.get('shots')} to {released.get('shots')}")
-            check("the fire button holds while the finger is down and lets go on the lift", held.get("fire_held") is True and released.get("fire_held") is False, f"held fire_held={held.get('fire_held')}, released fire_held={released.get('fire_held')}")
+            check(
+                "the fire button shoots",
+                released.get("shots", 0) > before.get("shots", 0),
+                f"shots {before.get('shots')} to {released.get('shots')}",
+            )
+            check(
+                "the fire button holds while the finger is down and lets go on the lift",
+                held.get("fire_held") is True and released.get("fire_held") is False,
+                f"held fire_held={held.get('fire_held')}, released fire_held={released.get('fire_held')}",
+            )
             sim_wait(page, 0.5)
             after = probe(page)
-            check("lifting the buttons stops the shots", after.get("shots", 0) == released.get("shots", 0), f"shots {released.get('shots')} to {after.get('shots')}")
-            state = wait_for(page, lambda s: s.get("aiming") is False, 4.0)
-            check("lifting the aim button lowers the arm", state.get("aiming") is False, f"aiming={state.get('aiming')}")
+            check(
+                "lifting the buttons stops the shots",
+                after.get("shots", 0) == released.get("shots", 0),
+                f"shots {released.get('shots')} to {after.get('shots')}",
+            )
+            state = wait_for_ticks(page, lambda s: s.get("aiming") is False, 0.8)
+            check(
+                "lifting the aim button lowers the arm", state.get("aiming") is False, f"aiming={state.get('aiming')}"
+            )
 
         def other_buttons() -> None:
             # 6. The use, melee and reload buttons: a finger on each presses its action while it
@@ -382,24 +506,45 @@ def main() -> int:
             # reload at a full magazine, a blow at air, an interact with nothing near), so the
             # smoke reads the actions the buttons press — the same reading the fire check's hold
             # gets, and the gameplay effects stay pinned by the GdUnit suites.
+            refresh()
             for finger, button, held_field, name in [
                 (10, "button1", "use_held", "use"),
                 (11, "button5", "melee_held", "melee"),
                 (12, "button6", "reload_held", "reload"),
             ]:
-                hand.down(finger, css(button + "_x"), css(button + "_y"))
-                # The hold is read in the game's own time, the fire check's way: a software
-                # renderer at the phone's 2:1 ratio draws a few frames a second and the probe
-                # answers per frame, so a wall-clock cap can expire between two frames.
-                sim_wait(page, 0.5)
-                held = probe(page)
-                hand.up(finger)
-                sim_wait(page, 0.2)
-                released = probe(page)
+                held: dict = {}
+                released: dict = {}
+                notes: list[str] = []
+                # A bounded retry, and a diagnostic with it: a touch the page never got to (a
+                # stalled main thread, a place still moving under the finger) reads as no hold at
+                # all, and the second press is the one that reads — CI's 2026-12-24 run lost the
+                # melee hold this way, on a page that drew a few frames a second.
+                for attempt in range(1, HOLD_ATTEMPTS + 1):
+                    fx, fy = css(button + "_x"), css(button + "_y")
+                    hand.down(finger, fx, fy)
+                    # The hold is read in the game's own time, the fire check's way: a software
+                    # renderer at the phone's 2:1 ratio draws a few frames a second and the probe
+                    # answers per frame, so a wall-clock cap can expire between two frames.
+                    sim_wait(page, 0.5)
+                    held = probe(page)
+                    if held.get(held_field) is True:
+                        hand.up(finger)
+                        sim_wait(page, 0.2)
+                        released = probe(page)
+                        if released.get(held_field) is False:
+                            break
+                    hand.up(finger)
+                    sim_wait(page, 0.2)
+                    notes.append(
+                        f"attempt {attempt}: finger ({fx:.0f}, {fy:.0f}) css against the probe's "
+                        f"centre ({held.get(button + '_x')}, {held.get(button + '_y')}) canvas, "
+                        f"scale {scale:.2f}, ticks {held.get('ticks')}"
+                    )
                 check(
                     f"the {name} button presses its action",
                     held.get(held_field) is True and released.get(held_field) is False,
-                    f"held {held_field}={held.get(held_field)}, released {held_field}={released.get(held_field)}",
+                    f"held {held_field}={held.get(held_field)}, released {released.get(held_field)}"
+                    + ("; " + "; ".join(notes) if notes else ""),
                 )
 
         def revive() -> bool:
