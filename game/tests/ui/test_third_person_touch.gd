@@ -125,6 +125,10 @@ func test_a_finger_on_the_aim_button_aims_and_shows_the_crosshair() -> void:
 
 
 func test_a_finger_on_the_fire_button_shoots_and_two_fingers_aim_and_fire() -> void:
+	# Its own copy, single shot: the pistol is an automatic now (Noah's directive, 2026-12-23)
+	# and a held button pulls its rate; this test is the button mapping, one shot per press.
+	_player.weapon.definition = _player.weapon.definition.duplicate()
+	_player.weapon.definition.fire_mode = WeaponDef.FireMode.SINGLE
 	var shots := []
 	_player.weapon.fired.connect(func(shot: Projectile) -> void: shots.append(shot))
 	_touch_event(5, _touch.button_center(_index("Aim")), true)
