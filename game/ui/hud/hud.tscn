@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" path="res://ui/hud/hud_points.tscn" id="12_points"]
 [ext_resource type="PackedScene" path="res://ui/hud/hud_buy_prompt.tscn" id="13_prompt"]
 [ext_resource type="PackedScene" path="res://ui/hud/hud_buy_popup.tscn" id="14_popup"]
+[ext_resource type="PackedScene" path="res://ui/hud/hud_hit_numbers.tscn" id="15_hit_numbers"]
 
 [node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("root", "safe_area", "minimap_slot")]
 script = ExtResource("1_hud")
@@ -154,3 +155,8 @@ layout_mode = 2
 
 [node name="HudWeaponSlots" parent="Root/SafeArea/BottomRight" instance=ExtResource("8_weapon_slots")]
 layout_mode = 2
+
+; The combat feedback overlay (damage numbers, points popups): full-screen, over the regions,
+; pooled and transient — not a region part, so the `Hud` neither stacks nor moves it.
+[node name="HitNumbers" parent="Root" instance=ExtResource("15_hit_numbers")]
+layout_mode = 1
