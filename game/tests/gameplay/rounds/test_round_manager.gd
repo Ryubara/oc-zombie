@@ -1,9 +1,10 @@
 # The round manager's rounds: the design's curve pinned by value (health 150 +100 a round
 # to 950, then 10% compounding; the count table then 24 + floor(0.09 round²); the spawn gap
-# about 2 s shrinking ×0.95 to its 0.08 floor at round 64), the alive cap, the round-start
-# and round-end transitions, the spawn schedule the spawner reads, and the reporting API
-# the zombie driver calls: spawn accounting, the quota met ending the round, the beat, and
-# the auto-advance with its signals in order.
+# about 2 s shrinking ×0.95 to its 0.08 floor at round 64; the speed 0.85 climbing 0.22 a
+# round to its 5.0 cap at round 20), the alive cap, the round-start and round-end transitions,
+# the spawn schedule the spawner reads, and the reporting API the zombie driver calls: spawn
+# accounting, the quota met ending the round, the beat, and the auto-advance with its signals
+# in order. The round-1 grace, the melee anchor and the curve's shape are test_balance_curve's.
 extends GdUnitTestSuite
 
 
@@ -38,6 +39,18 @@ func test_the_spawn_gap_shrinks_to_its_floor() -> void:
 	# It bottoms out at its floor near round 64 and stays there.
 	assert_float(RoundManager.spawn_delay(64)).is_equal(RoundManager.SPAWN_FLOOR)
 	assert_float(RoundManager.spawn_delay(100)).is_equal(RoundManager.SPAWN_FLOOR)
+
+
+func test_the_speed_curve_climbs_to_its_cap() -> void:
+	# Round 1 shambles at 0.85 — about half the player's walk (1.7); the curve climbs 0.22 a
+	# round to the player's walk at round 5, the player's run (4.0) near round 15, and its 5.0
+	# cap at round 20: above the run, below the sprint (6.5).
+	assert_float(RoundManager.zombie_speed(1)).is_equal_approx(0.85, 0.000001)
+	assert_float(RoundManager.zombie_speed(5)).is_equal_approx(1.73, 0.000001)
+	assert_float(RoundManager.zombie_speed(10)).is_equal_approx(2.83, 0.000001)
+	assert_float(RoundManager.zombie_speed(15)).is_equal_approx(3.93, 0.000001)
+	assert_float(RoundManager.zombie_speed(20)).is_equal(RoundManager.SPEED_CAP)
+	assert_float(RoundManager.zombie_speed(50)).is_equal(RoundManager.SPEED_CAP)
 
 
 func test_the_alive_cap_is_the_design_number() -> void:
@@ -123,7 +136,8 @@ func test_spawn_accounting_and_the_quota() -> void:
 
 func test_the_spawn_schedule_releases_one_per_gap() -> void:
 	var rounds: RoundManager = auto_free(RoundManager.new())
-	rounds.start_round(1)
+	# A later round: the first round holds its spawns a grace, which test_balance_curve pins.
+	rounds.start_round(2)
 	# The round's first zombie is due at once.
 	assert_bool(rounds.advance(0.5)).is_true()
 	# Then one per gap: half a gap early is not due, the next half is.

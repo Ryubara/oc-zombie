@@ -3,11 +3,13 @@
 # dressed character's hit zones in its hit window, once; the empty hands' left click is the same
 # blow; a pad button and the touch button press it too; a blow spends no ammunition, cuts a reload
 # short and keeps the gun from firing until it has cooled down; a definition overrides its
-# category's numbers; and every category's hits to kill per zone are held to the design's target.
+# category's numbers; and every melee path the player fights with kills a round-1 zombie in ONE
+# blow in every zone (the balance sweep's anchor, docs/design/economy.md).
 extends GdUnitTestSuite
 
 const PISTOL := "res://gameplay/weapon/pistol.tres"
 const FISTS := "res://gameplay/weapon/fists.tres"
+const STRONG_FISTS := "res://gameplay/weapon/strong_fists.tres"
 const RIFLE := "res://gameplay/weapon/rifle.tres"
 const UNARMED := "res://gameplay/weapon/categories/unarmed.tres"
 const PISTOL_CATEGORY := "res://gameplay/weapon/categories/pistol.tres"
@@ -88,6 +90,10 @@ func test_v_with_the_pistol_whips_a_character_and_spends_no_round() -> void:
 	weapon.melee_started.connect(func(blow: int) -> void: started.append(blow))
 	var hits: Array[Dictionary] = []
 	weapon.hit_scanned.connect(func(hit: Dictionary) -> void: hits.append(hit))
+	# The whip counts 300 now (the balance sweep's round-1 anchor): the dummy holds enough for
+	# the whole blow — its head zone's share included — to land on it whole.
+	Health.of(_target).max_value = 1000.0
+	Health.of(_target).value = 1000.0
 	var full := _health(_target)
 	await _tap(KEY_V)
 	assert_array(started).is_equal([0])
@@ -117,6 +123,10 @@ func test_left_click_with_the_empty_hands_is_the_same_blow_as_v() -> void:
 	weapon.hit_scanned.connect(func(hit: Dictionary) -> void: hits.append(hit))
 	var started: Array[int] = []
 	weapon.melee_started.connect(func(blow: int) -> void: started.append(blow))
+	# The player's fists are the strong fists now (the anchor): the dummy holds enough for two
+	# blows' head-share damages to leave it standing — the test compares the two blows.
+	Health.of(_target).max_value = 2000.0
+	Health.of(_target).value = 2000.0
 	var full := _health(_target)
 	InputSim.mouse_button(MOUSE_BUTTON_LEFT, true)
 	await InputSim.ticks(get_tree(), 2)
@@ -277,55 +287,58 @@ func test_the_weapons_point_at_their_categories() -> void:
 			assert_bool(player.has_animation(clip)).override_failure_message(clip).is_true()
 
 
-# Hits to kill per zone through the real blow, hit zones and health (gamedev/balance.md
-# #shots-to-kill): no blow kills at once anywhere, and each category meets its written target.
-func test_every_category_meets_its_hits_to_kill_target() -> void:
-	var targets := {
-		UNARMED: {&"head": 3, &"chest": 7, &"arm_l": 12, &"thigh_l": 10},
-		PISTOL_CATEGORY: {&"head": 2, &"chest": 4, &"arm_l": 7, &"thigh_l": 6},
-		RIFLE_CATEGORY: {&"head": 2, &"chest": 4, &"arm_l": 6, &"thigh_l": 5},
-	}
-	_target.global_position = Vector3(0.0, 0.0, -6.0)
-	await InputSim.ticks(get_tree(), 4)
-	HitRange.freeze(_target)
-	var zones := HitRange.zones_of(_target)
+# Hits to kill per zone through the real blow, hit zones and health: the balance sweep's anchor
+# (docs/design/economy.md) — a round-1 zombie holds 150, and every melee path the player fights
+# with (the strong fists, the pistol's whip, the rifle's butt) kills it in ONE blow in every zone
+# a blow can land in, the weakest share included. A fresh dummy per blow: the blow kills it (the
+# record says so, live) and its death's clip never disturbs the next blow's geometry.
+func test_every_melee_path_kills_a_round_one_zombie_in_one_blow() -> void:
+	var zone_names: Array[StringName] = [&"head", &"chest", &"arm_l", &"thigh_l"]
+	var defs := [STRONG_FISTS, PISTOL, RIFLE]
 	var table := {}
-	for path: String in targets:
+	for def_path: String in defs:
 		var weapon := load(WEAPON).instantiate() as Weapon
 		weapon.self_ticking = false
 		_arena.add_child(weapon)
-		var definition := (load(PISTOL) as WeaponDef).duplicate() as WeaponDef
-		definition.category = load(path) as WeaponCategory
-		weapon.definition = definition
+		weapon.definition = (load(def_path) as WeaponDef).duplicate() as WeaponDef
 		var row := {}
-		for zone_name: StringName in targets[path]:
-			var part := zones.zone(zone_name)
-			var line := HitRange.line_to(_target, part)
+		for zone_name: StringName in zone_names:
+			var body := HitRange.target(_arena, Vector3(0.0, 0.0, -6.0))
+			await InputSim.ticks(get_tree(), 6)
+			HitRange.freeze(body)
+			var health := Health.of(body)
+			health.max_value = 150.0  # A round-1 zombie's health (the curve's 150).
+			health.value = 150.0
+			var part := HitRange.zones_of(body).zone(zone_name)
+			var line := HitRange.line_to(body, part)
 			assert_array(line).override_failure_message(String(zone_name)).is_not_empty()
 			var way: Vector3 = line[1]
 			var from: Vector3 = part.global_position - way * 0.6
 			weapon.global_position = from
-			Health.of(_target).reset()
-			# One real blow on the part: its record (the zone's multiplier applied) says how many
-			# such blows the full health takes. A loop of blows would let the flinch of each one
-			# move the next onto another part.
+			# One real blow on the part: its record (the zone's multiplier applied) says the
+			# blow killed the round-1 zombie, and how many such blows 150 health takes.
 			var records: Array[HitRecord] = []
 			var take := func(record: HitRecord) -> void: records.append(record)
-			_target.hit_received.connect(take)
+			body.hit_received.connect(take)
 			weapon.make_ready()
 			assert_int(weapon.melee(from, way)).is_equal(Weapon.Pull.FIRED)
-			for _tick in ceili(definition.blow_hit_end() / TICK) + 1:
+			for _tick in ceili(weapon.definition.blow_hit_end() / TICK) + 1:
 				weapon.tick(TICK)
-			_target.hit_received.disconnect(take)
+			body.hit_received.disconnect(take)
 			assert_int(records.size()).override_failure_message(String(zone_name)).is_equal(1)
 			assert_str(String(records[0].zone)).is_equal(String(zone_name))
-			assert_bool(records[0].killed).is_false()
-			row[zone_name] = ceili(Health.of(_target).max_value / records[0].damage - 0.0001)
-		table[path.get_file()] = row
+			(
+				assert_bool(records[0].killed)
+				. override_failure_message("%s on %s" % [def_path.get_file(), String(zone_name)])
+				. is_true()
+			)
+			row[zone_name] = ceili(health.max_value / records[0].damage - 0.0001)
+			body.queue_free()
+		table[def_path.get_file()] = row
 		weapon.queue_free()
-	for path: String in targets:
+	for def_path: String in defs:
 		(
-			assert_dict(table[path.get_file()])
+			assert_dict(table[def_path.get_file()])
 			. override_failure_message("hits to kill %s" % str(table))
-			. is_equal(targets[path])
+			. is_equal({&"head": 1, &"chest": 1, &"arm_l": 1, &"thigh_l": 1})
 		)

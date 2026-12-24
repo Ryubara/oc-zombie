@@ -14,7 +14,7 @@ zombie is therefore `profiles/zombie.tres` on the existing enemy body, set to be
 | `flee_below_health` | 0 | a zombie does not break off when hurt |
 | combat | melee only | `attack_range` reach, no shooting |
 | `faction` | hostile to the player | the hostile faction in the AI relations table makes it an enemy |
-| movement | slow walk → run → sprint by round | the [round speed curve](rounds.md) |
+| movement | 0.85 m/s shambling in round 1, +0.22 a round to a 5.0 cap at round 20 | the [round speed curve](rounds.md#the-curve) |
 | think rate | tuned for a crowd | the `AiBudget`/`AiDirector` tiering keeps 24 bodies cheap |
 
 The body is the prototype-mannequin **male** (the template's enemy body) retextured as a zombie — sickly skin, a
@@ -27,10 +27,14 @@ Dog rounds and other special zombies are later additions, like the mystery box a
 ## Behaviour
 
 A zombie notices the player (its senses), paths to them across the compound (the AI navigation), and swings when in
-`attack_range`. It takes damage through the template's `HitZones` (the eleven body parts that follow the skeleton): a
-shot to the head is a headshot and pays the [headshot points](economy.md), a body shot pays less. When its `Health`
-runs out it dies (the template's ragdoll/death), pays points, and frees a slot under the 24-alive cap so the spawner
-releases the next reserve zombie.
+`attack_range`. Its swing is the unarmed category's blow — 15 damage, about seven of which bring the player's 100
+health down — while every melee path the player fights with kills a round-1 zombie in one blow (the anchor,
+[economy](economy.md)). It takes damage through the template's `HitZones` (the eleven body parts that follow the
+skeleton): a shot to the head is a headshot and pays the [headshot points](economy.md), a body shot pays less. When
+its `Health` runs out it dies (the template's ragdoll/death), pays points, and frees a slot under the 24-alive cap so
+the spawner releases the next reserve zombie. Its speed scales with the round on the body the driver spawns it from
+(the [speed curve](rounds.md#the-curve)); the shared profile never mutates, so a zombie a stale round left walking
+keeps its own pace.
 
 Zombies do not open doors or use tools; they come through the [barriers](#barriers) and the open rooms. A barrier the
 player has repaired still lets a zombie through once it is chewed open again — the defence is temporary by design.

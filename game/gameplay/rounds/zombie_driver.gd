@@ -6,12 +6,21 @@ extends Node
 ## spawner out of the round economy until the first round starts.
 ##
 ## The manager owns the schedule and the quota — `advance(delta)` on the physics tick says a
-## zombie is due (the round's first at once, the gap between two), `report_zombie_spawned`,
-## `report_zombie_hit` and `report_zombie_killed` report the horde back, and the last kill starts
-## the beat and the next round by itself. The driver tracks nothing: it reads `round` and
-## `alive_cap`, spawns while fewer than the cap are alive (a due at the cap is spent with the
-## tick — the manager's own contract), and scales each zombie's `Health` to
-## `RoundManager.zombie_health(round)` (the maximum and the value, the maximum first).
+## zombie is due (the first round's first after its grace, the gap between two),
+## `report_zombie_spawned`, `report_zombie_hit` and `report_zombie_killed` report the horde back,
+## and the last kill starts the beat and the next round by itself. The driver tracks nothing: it
+## reads `round` and `alive_cap`, spawns while fewer than the cap are alive (a due at the cap is
+## spent with the tick — the manager's own contract), and scales each zombie to the round: its
+## `Health` to `RoundManager.zombie_health(round)` (the maximum and the value, the maximum
+## first), its speeds to `RoundManager.zombie_speed(round)`.
+##
+## The speed scaling writes to the body's own copies: the scene's profile is one shared resource
+## every body points at, so the first scale duplicates it for that body (a stale-round zombie
+## left walking never accelerates with the round), and the tuning is the body's own already (the
+## `Character` makes one per body). The bases the share is taken from live in a dict keyed by the
+## body's instance id — int keys hold no reference, and a recycled id is harmless because every
+## body starts from the scene's same base values; a reused body rescales from its base, never
+## compounding on the round before.
 ##
 ## The spawner sits `enabled = false` in the scene so the level load fills nothing — and makes no
 ## body at all (`ZombieSpawner` holds its pool's prewarm there); the first round turns it on with
@@ -47,6 +56,9 @@ var _danced := false
 # flush runs (the class doc).
 var _pending_hits := {}
 var _flush_queued := false
+# The scene's base speeds by body instance id: the speed scaling's bases (the class doc) — a
+# reused body rescales from its base, never compounding on the round before.
+var _speed_bases := {}
 
 
 func _ready() -> void:
@@ -67,6 +79,7 @@ func _physics_process(delta: float) -> void:
 		if character != null:
 			_manager.report_zombie_spawned()
 			_scale_to_round(character)
+			_scale_speed_to_round(character)
 			_wire(character)
 
 
@@ -139,6 +152,33 @@ func _scale_to_round(character: AiCharacter) -> void:
 	var target := float(RoundManager.zombie_health(_manager.round))
 	health.max_value = target
 	health.value = target
+
+
+## The round's speed on the zombie: the profile's walk and run and the tuning's run scaled by the
+## share of the base the round asks for — `RoundManager.zombie_speed(round)` over the base run.
+## The profile is the scene's shared resource: the first scale duplicates it for this body, so
+## the zombies a stale round left walking never accelerate with the round. The tuning is the
+## body's own (the `Character` makes one per body when the scene holds none). The walk and the
+## sprint stay unscaled: the shares the tasks ask for are ratios of these numbers, so the
+## round's speed lands on the run at every round.
+func _scale_speed_to_round(character: AiCharacter) -> void:
+	var tuning := character.tuning
+	if tuning == null or character.profile == null:
+		return
+	var id := character.get_instance_id()
+	if not _speed_bases.has(id):
+		var fresh := character.profile.duplicate() as AiProfile
+		character.profile = fresh
+		_speed_bases[id] = {
+			&"profile_walk": fresh.walk_speed,
+			&"profile_run": fresh.run_speed,
+			&"tuning_run": tuning.run_speed,
+		}
+	var base: Dictionary = _speed_bases[id]
+	var share := RoundManager.zombie_speed(_manager.round) / maxf(base[&"profile_run"], 0.01)
+	character.profile.walk_speed = base[&"profile_walk"] * share
+	character.profile.run_speed = base[&"profile_run"] * share
+	tuning.run_speed = base[&"tuning_run"] * share
 
 
 ## The reports: a zombie that dies pays its kill; a hit pays only if the zombie lived through it

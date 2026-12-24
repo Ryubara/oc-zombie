@@ -3,11 +3,12 @@
 # sitting at round 0 (one already running keeps its round), turns the disabled spawner on when a
 # round runs (the enable dance — no flood, the count kept, the pool's first body made), spawns
 # one zombie per due the manager says while fewer than the alive cap are alive (a due at the cap
-# is spent, not burst), scales each zombie to the round's health, reports the quota back, and
-# wires the deaths and the hits to the manager's reports: a hit pays only if the zombie lived
-# through it (a lethal blow's death erases its pending mark before the deferred flush pays), so
-# a killing blow pays the kill alone and a reused body pays in both of its lives. The stand-in
-# plays the manager's surface with a scripted `advance`.
+# is spent, not burst), scales each zombie to the round's health and speed (the speed on the
+# body's own copies — the shared profile never mutates, a reused body rescales from its base),
+# reports the quota back, and wires the deaths and the hits to the manager's reports: a hit pays
+# only if the zombie lived through it (a lethal blow's death erases its pending mark before the
+# deferred flush pays), so a killing blow pays the kill alone and a reused body pays in both of
+# its lives. The stand-in plays the manager's surface with a scripted `advance`.
 extends GdUnitTestSuite
 
 const ZOMBIE := "res://gameplay/ai/characters/zombie.tscn"
@@ -162,6 +163,16 @@ func test_it_spawns_and_reports_the_rounds_first_zombie() -> void:
 	assert_float(zombie.max_health).is_equal(150.0)
 	assert_float(zombie.health).is_equal(150.0)
 	assert_str(String(zombie.profile.faction)).is_equal("zombie")
+	# The round-1 speed on the body's own copies (the driver's scale: the share of the scene's
+	# base the curve asks for — the profile's run 3.6 and walk 1.4, the body's tuning run 4.0).
+	var share := RoundManager.zombie_speed(1) / 3.6
+	assert_float(zombie.profile.run_speed).is_equal_approx(RoundManager.zombie_speed(1), 0.000001)
+	assert_float(zombie.profile.walk_speed).is_equal_approx(1.4 * share, 0.000001)
+	assert_float(zombie.tuning.run_speed).is_equal_approx(4.0 * share, 0.000001)
+	# The scene's shared profile untouched by the scale: a stale-round zombie never accelerates.
+	var shared := load("res://gameplay/ai/profiles/zombie.tres") as AiProfile
+	assert_float(shared.walk_speed).is_equal(1.4)
+	assert_float(shared.run_speed).is_equal(3.6)
 
 
 func test_it_scales_the_health_to_a_later_round() -> void:
@@ -171,6 +182,19 @@ func test_it_scales_the_health_to_a_later_round() -> void:
 	var zombie := _spawner.alive[0]
 	assert_float(zombie.max_health).is_equal(350.0)  # 150 + 100 a round to round 9.
 	assert_float(zombie.health).is_equal(350.0)
+
+
+func test_it_scales_the_speed_to_a_later_round() -> void:
+	var manager := _add_manager()
+	manager.start_round(3)
+	await _ticks(3)
+	var zombie := _spawner.alive[0]
+	# Round 3 walks at 0.85 + 0.22 × 2 = 1.29: the profile's run at it, the walk and the
+	# tuning's run at their shares of the base.
+	var share := RoundManager.zombie_speed(3) / 3.6
+	assert_float(zombie.profile.run_speed).is_equal_approx(1.29, 0.000001)
+	assert_float(zombie.profile.walk_speed).is_equal_approx(1.4 * share, 0.000001)
+	assert_float(zombie.tuning.run_speed).is_equal_approx(4.0 * share, 0.000001)
 
 
 func test_a_due_at_the_alive_cap_is_spent_not_burst() -> void:
@@ -270,3 +294,26 @@ func test_a_reused_character_pays_in_its_second_life() -> void:
 	assert_int(manager.killed_reports).is_equal(2)
 	assert_int(manager.points).is_equal(140)
 	assert_int(manager.zombies_remaining).is_equal(4)
+
+
+func test_a_reused_body_rescales_from_its_base_not_the_round_before() -> void:
+	# The pool gives the body back in a later round: its speed scales from the scene's base
+	# again — the round-1 share never compounds on the round-5 share.
+	_spawner.max_corpses = 0
+	var manager := _add_manager()
+	manager.start_round(1)
+	await _ticks(3)
+	var first := _spawner.alive[0]
+	assert_float(first.profile.run_speed).is_equal_approx(0.85, 0.000001)
+	first.die()
+	await _ticks(2)
+	# A later round starts: the body comes back at the next due, scaled from the base again.
+	manager.start_round(5)
+	await _ticks(40)
+	var second := _spawner.alive[0]
+	assert_int(second.get_instance_id()).is_equal(first.get_instance_id())
+	# Round 5 walks at 0.85 + 0.22 × 4 = 1.73 — the base share again, not 0.85 compounded.
+	var share := RoundManager.zombie_speed(5) / 3.6
+	assert_float(second.profile.run_speed).is_equal_approx(1.73, 0.000001)
+	assert_float(second.profile.walk_speed).is_equal_approx(1.4 * share, 0.000001)
+	assert_float(second.tuning.run_speed).is_equal_approx(4.0 * share, 0.000001)

@@ -58,12 +58,23 @@ func after_test() -> void:
 
 
 ## Stands the run up as the run (the gate's current scene) and lets the driver adopt: round 1
-## runs, its sting has played and its first zombie is out.
+## runs and its sting has played. The first round holds its spawns a grace (the balance
+## sweep's `ROUND_ONE_GRACE`), so no zombie is out yet — a test that needs a body calls
+## `_await_a_zombie`.
 func _stand_up_the_run() -> void:
 	_previous_scene = get_tree().current_scene
 	get_tree().current_scene = _scene
 	_made_run = true
 	await InputSim.ticks(get_tree(), 16)
+
+
+## A zombie out: the run's first round holds its spawns a grace, so the tests that need a body
+## start the next round — its first zombie is due at once.
+func _await_a_zombie() -> AiCharacter:
+	_manager().start_round(2)
+	await InputSim.ticks(get_tree(), 3)
+	assert_int(_spawner().alive.size()).is_greater(0)
+	return _spawner().alive[0]
 
 
 func _manager() -> RoundManager:
@@ -154,7 +165,7 @@ func test_the_round_started_signal_plays_the_sting() -> void:
 
 func test_a_zombie_spawn_says_its_groan_at_the_zombie() -> void:
 	await _stand_up_the_run()
-	var zombie: AiCharacter = _spawner().alive[0]
+	var zombie := await _await_a_zombie()
 	# The spawner says `spawned` each time a body is out (the pool reuses them): fired again, the
 	# listener says the groan at the zombie's place — the two ticks of walking are far under the
 	# tolerance.
@@ -167,8 +178,7 @@ func test_a_zombie_spawn_says_its_groan_at_the_zombie() -> void:
 
 func test_a_zombie_hit_plays_its_groan_and_its_death_its_rattle_at_the_zombie() -> void:
 	await _stand_up_the_run()
-	assert_int(_spawner().alive.size()).is_greater(0)
-	var zombie: AiCharacter = _spawner().alive[0]
+	var zombie := await _await_a_zombie()
 	var hurt := _run_audio.get_node("ZombieHurt") as AudioStreamPlayer3D
 	zombie.hit(10.0)
 	await InputSim.ticks(get_tree(), 2)
