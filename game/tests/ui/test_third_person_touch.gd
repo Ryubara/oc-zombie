@@ -40,6 +40,13 @@ func _touch_event(index: int, at: Vector2, pressed: bool) -> void:
 	_touch._input(event)
 
 
+func _touch_drag(index: int, at: Vector2) -> void:
+	var event := InputEventScreenDrag.new()
+	event.index = index
+	event.position = at
+	_touch._input(event)
+
+
 func test_the_scene_adds_nine_buttons_to_the_base_and_keeps_its_two() -> void:
 	var packed := load(SCENE) as PackedScene
 	var inherited := auto_free(packed.instantiate()) as TouchControls
@@ -142,3 +149,33 @@ func test_a_finger_on_the_fire_button_shoots_and_two_fingers_aim_and_fire() -> v
 	_touch_event(6, _touch.button_center(_index("Fire")), true)
 	await InputSim.ticks(get_tree(), 20)
 	assert_array(shots).has_size(2)
+
+
+func test_a_mismatched_lift_stops_the_drift_and_a_fresh_touch_moves_the_player() -> void:
+	# The playtest incident of 2026-12-24, end to end: the stick finger pushes forward and
+	# sprints, its lift names another finger's index (iOS web exports report unstable touch
+	# indices, godot#95941). The last push must not keep the player running with no finger
+	# down (the phantom drift), and a fresh left-half touch must move the player again.
+	# The spot is the left half below the hotbar's band and above the weapon slots' cells at
+	# the 16:9 test viewport, far from every button: the only free left-half corridor once
+	# the touch layout has placed the HUD's tappable places.
+	var at := Vector2(480.0, 1000.0)
+	_touch_event(0, at, true)
+	await InputSim.ticks(get_tree(), 3)
+	_touch_drag(0, at + Vector2(0.0, -140.0))
+	await InputSim.ticks(get_tree(), 20)
+	assert_bool(Input.is_action_pressed(&"move_forward")).is_true()
+	assert_bool(Input.is_action_pressed(&"sprint")).is_true()
+	_touch_event(1, at + Vector2(0.0, -140.0), false)
+	await InputSim.ticks(get_tree(), 60)
+	assert_bool(Input.is_action_pressed(&"move_forward")).is_false()
+	assert_bool(Input.is_action_pressed(&"sprint")).is_false()
+	var stopped := _player.global_position
+	await InputSim.ticks(get_tree(), 30)
+	assert_float(stopped.distance_to(_player.global_position)).is_less(0.2)
+	_touch_event(2, at, true)
+	await InputSim.ticks(get_tree(), 3)
+	_touch_drag(2, at + Vector2(0.0, -140.0))
+	assert_bool(Input.is_action_pressed(&"move_forward")).is_true()
+	await InputSim.ticks(get_tree(), 45)
+	assert_float(stopped.distance_to(_player.global_position)).is_greater(1.0)
