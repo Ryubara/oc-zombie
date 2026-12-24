@@ -6,8 +6,9 @@ extends Node
 ## `next_spawn_delay`) and reports what happens to its zombies (`report_zombie_spawned`,
 ## `report_zombie_hit`, `report_zombie_killed`).
 ##
-## A round is one wave of zombies: its health, its count and its spawn gap come from the
-## design's curve (the constants and the static functions below). The round holds a quota;
+## A round is one wave of zombies: its health, its count, its speed and its spawn gap come
+## from the design's curve (the constants and the static functions below), and the run's
+## first round holds its spawns a grace after it starts. The round holds a quota;
 ## the driver reports each zombie it spawns and each it kills, and the last kill ends the
 ## round: `round_ended` fires, the inter-round beat runs, and the next round starts by
 ## itself (`round_started`). Nothing here reads a zombie, a scene or the engine's clock:
@@ -35,8 +36,8 @@ signal spend_rejected(cost: int)
 ## Where a lethal hit landed, and what it pays (`KILL_REWARDS` in this enum's order).
 enum KillKind { TORSO, LIMB, HEAD, MELEE }
 
-## The design's curve (the drafts' numbers for now; docs/design/rounds.md lands with the
-## docs PR). The health: 150 in round 1, +100 a round to 950 at round 9, then 10% a round.
+## The design's curve (docs/design/rounds.md carries the table and the classic sources).
+## The health: 150 in round 1, +100 a round to 950 at round 9, then 10% a round.
 const HEALTH_FIRST := 150
 const HEALTH_STEP := 100
 const HEALTH_LINEAR_UNTIL := 9
@@ -52,13 +53,24 @@ const COUNT_COEFFICIENT := 0.09
 const SPAWN_DELAY_BASE := 2.13
 const SPAWN_SHRINK := 0.95
 const SPAWN_FLOOR := 0.08
+## The speed: round 1 shambles at 0.85 m/s — about half the player's walk — climbing 0.22
+## a round to its cap of 5.0 at round 20: above the player's run (4.0), below the sprint
+## (6.5). The classic gives no numeric speed table (docs/research/cod-zombies.md), so the
+## ramp is designed against the player's speeds, its landmarks pinned in the docs.
+const SPEED_BASE := 0.85
+const SPEED_STEP := 0.22
+const SPEED_CAP := 5.0
+## The round-1 grace: the run's first round holds its spawns this many seconds after it
+## starts. Cinderfield's markers sit inside the compound, so the horde's slow walk-in and
+## a moment to orient come before the first zombie reaches the idle spawn.
+const ROUND_ONE_GRACE := 8.0
 ## The inter-round beat: the counter-and-sound pause between a round ending and the next
 ## starting. The drafts give it no number; 3 s is a picker's guess to retune on playtest.
 const ROUND_BEAT_SECONDS := 3.0
-## What fighting pays (the design's earn table; docs/design/economy.md lands with the docs
-## PR). A hit on a zombie that is already dying does not pay: the caller does not report
-## one. Repairing a barrier plank pays too (10, capped per window, the cap rising with the
-## round): the barriers PR adds that.
+## What fighting pays (the design's earn table; docs/design/economy.md carries it). A hit on
+## a zombie that is already dying does not pay: the caller does not report one. Repairing a
+## barrier plank pays too (10, capped per window, the cap rising with the round): the
+## barriers PR adds that.
 const HIT_REWARD := 10
 const TORSO_REWARD := 60
 const LIMB_REWARD := 50
@@ -88,6 +100,7 @@ var points := 0
 var _spawn_clock := 0.0
 var _next_spawn_at := 0.0
 var _beat_remaining := 0.0
+var _grace_remaining := 0.0
 
 
 func _ready() -> void:
@@ -117,14 +130,22 @@ static func spawn_delay(round_number: int) -> float:
 	return maxf(SPAWN_FLOOR, SPAWN_DELAY_BASE * pow(SPAWN_SHRINK, round_number))
 
 
+## The speed a round's zombies move at, in m/s: the base shamble plus the step a round,
+## to the cap. Round 1 shambles at about half the player's walk; the cap (reached at
+## round 20) sits above the player's run and below the sprint.
+static func zombie_speed(round_number: int) -> float:
+	return minf(SPEED_CAP, SPEED_BASE + SPEED_STEP * (round_number - 1))
+
+
 ## What a lethal hit in `kind` pays.
 static func kill_reward(kind: KillKind) -> int:
 	return KILL_REWARDS[kind]
 
 
-## Starts round `n` (1 and up): its quota, its spawn gap and its clock come from the curve,
-## and `round_changed` and `round_started` fire. Starting a round replaces the one running
-## (the beat included): the reserve and the schedule reset.
+## Starts round `n` (1 and up): its quota, its spawn gap, its speed and its clock come from
+## the curve, and `round_changed` and `round_started` fire. The run's first round holds its
+## spawns a grace (`ROUND_ONE_GRACE`) after it starts; later rounds hold nothing. Starting a
+## round replaces the one running (the beat included): the reserve and the schedule reset.
 func start_round(n: int) -> void:
 	if n < 1:
 		return
@@ -136,6 +157,7 @@ func start_round(n: int) -> void:
 	_spawn_clock = 0.0
 	_next_spawn_at = 0.0
 	_beat_remaining = 0.0
+	_grace_remaining = ROUND_ONE_GRACE if n == 1 else 0.0
 	if was != round:
 		round_changed.emit(round)
 	round_started.emit(round)
@@ -177,10 +199,11 @@ func report_zombie_killed(kind: KillKind = KillKind.TORSO) -> bool:
 
 ## Advances the round's clocks by `delta` seconds (the caller's: the driver passes its
 ## physics tick, a test steps it by hand) and reports whether a zombie is due to spawn now:
-## the round holds quota and the schedule is due. The round's first zombie is due at once;
-## the gap is between two spawns. A due that goes unspawned (the map at `alive_cap`) is
-## spent with the tick: the next one comes a gap later. While the inter-round beat runs the
-## beat counts down and no zombie is due; when it ends the next round starts by itself.
+## the round holds quota and the schedule is due. The run's first round holds its spawns a
+## grace (`ROUND_ONE_GRACE`); a later round's first zombie is due at once; the gap is
+## between two spawns. A due that goes unspawned (the map at `alive_cap`) is spent with
+## the tick: the next one comes a gap later. While the inter-round beat runs the beat
+## counts down and no zombie is due; when it ends the next round starts by itself.
 func advance(delta: float) -> bool:
 	if round == 0:
 		return false
@@ -190,6 +213,10 @@ func advance(delta: float) -> bool:
 			_beat_remaining = 0.0
 			next_round()
 		return false
+	if _grace_remaining > 0.0:
+		_grace_remaining = maxf(0.0, _grace_remaining - delta)
+		if _grace_remaining > 0.0:
+			return false
 	if zombies_to_spawn <= 0:
 		return false
 	_spawn_clock += delta
@@ -202,12 +229,16 @@ func advance(delta: float) -> bool:
 
 ## The seconds until the next zombie is due (the driver and the HUD read it): 0 while none
 ## is scheduled (no round, the quota spent) or one is due now; the beat's remaining seconds
-## while the inter-round beat runs. `advance` is what releases a spawn.
+## while the inter-round beat runs (a round that ended inside its grace owes the beat, not
+## the grace); the grace's remaining seconds while the first round holds its spawns.
+## `advance` is what releases a spawn.
 func next_spawn_delay() -> float:
 	if round == 0:
 		return 0.0
 	if _beat_remaining > 0.0:
 		return _beat_remaining
+	if _grace_remaining > 0.0:
+		return _grace_remaining
 	if zombies_to_spawn <= 0:
 		return 0.0
 	return maxf(0.0, _next_spawn_at - _spawn_clock)

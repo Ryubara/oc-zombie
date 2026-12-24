@@ -6,8 +6,11 @@ ends, a short beat plays, and the next round begins harder. The run ends when th
 
 ## The curve
 
-The numbers below are the classic figures, kept as-is for v1 and retuned only after a phone playtest says the climb
-slogs. Each is a designer-tunable `@export` on a round-curve resource, not a script constant.
+Health, count and the spawn cadence are the classic figures, kept as-is for v1; the speed ramp is designed against the
+player's speeds, because the classic has no numeric speed table (its tiers are qualitative —
+[research](../research/cod-zombies.md)). The climb is retuned only after a phone playtest says it slogs. Every number
+is a script constant on `RoundManager` (`gameplay/rounds/round_manager.gd`), pinned by value in `test_round_manager`
+and `test_balance_curve` — not an `@export` on a curve resource.
 
 **Health.** A zombie's health climbs steeply and then compounds:
 
@@ -33,9 +36,20 @@ reserve and releases the next zombie as one dies, so a big round trickles in rat
 (`× 0.95`), bottoming out near 0.08 s around round 64. Early rounds give the player room; later rounds come almost
 continuously.
 
-**Speed.** Zombies move walk → run → sprint as the rounds climb. The classic mapping is fiddly (each zombie draws a
-speed from a round value); for v1 we propose a simple three-step ramp — early rounds walk, mid rounds run, and from
-about round 10 most sprint — as a tuning resource, not a copied formula. *(Proposed; confirm on playtest.)*
+**Speed.** `min(5.0, 0.85 + 0.22 × (round − 1))` m/s: round 1 shambles at 0.85 — about half the player's walk (1.7)
+— climbing 0.22 a round past the player's walk at round 5 (1.73) and the player's run (4.0) at round 15 (3.93), to
+its cap of 5.0 at round 20: above the run, below the sprint (6.5). The driver scales each spawned body's profile and
+tuning by the round's share of the scene's base (a body the pool reuses rescales from its base, never compounding);
+the last steps under 3 m ask for a walk share, so the close-in crawl runs at about half the chase speed.
+
+**The curve at a glance** — health, count, speed (m/s), spawn gap (s):
+
+| Round | 1 | 5 | 9 | 10 | 15 | 20 | 30 | 50 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Health | 150 | 550 | 950 | 1,045 | 1,682 | 2,710 | 7,030 | 47,295 |
+| Count | 6 | 27 | 29 | 33 | 44 | 60 | 105 | 249 |
+| Speed | 0.85 | 1.73 | 2.61 | 2.83 | 3.93 | 5.0 | 5.0 | 5.0 |
+| Gap | 2.02 | 1.65 | 1.34 | 1.28 | 0.99 | 0.76 | 0.46 | 0.16 |
 
 ## Spawning
 
@@ -43,6 +57,11 @@ Zombies enter at the map's [spawn points](cinderfield.md) (boardable windows and
 `ai/spawner/` (`ai_spawner.gd` + `ai_pool.gd`), which already pools bodies and caps how many are live — that cap is the
 24-alive rule above. A round's spawn list is drawn from the count curve; each spawn picks an entry point that is open
 (a barrier the player has not fully repaired still lets zombies through, see [Zombies → Barriers](zombies.md#barriers)).
+
+**Round-1 grace.** The run's first round holds its spawns 8 s (`ROUND_ONE_GRACE`) after it starts: Cinderfield's
+markers sit inside the compound, so the horde's walk-in at its slow round-1 speed and a moment to orient come before
+the first zombie reaches the idle spawn (first contact ~76–80 s in, where the bare schedule put it at ~17 s). Later
+rounds hold nothing — their first zombie is due at once, as the cadence above says.
 
 ## Round transition
 

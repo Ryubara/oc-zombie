@@ -41,6 +41,10 @@ func test_a_blow_is_a_small_event_to_the_others_and_its_hit_reaches_everyone() -
 	_face_each_other(thrower, victim)
 	await rig.wait(4)
 	var ammo: int = thrower.weapon.ammo
+	# The thrower's pistol whips for 300 now (the balance sweep's round-1 anchor): the victim
+	# holds enough to feel the whole blow and live to report it.
+	Health.of(victim).max_value = 400.0
+	Health.of(victim).value = 400.0
 	var full: float = Health.of(victim).value
 	ada.send_command(_blow_at(thrower, victim.global_position + Vector3.UP * CHEST))
 	var heard := func() -> bool:

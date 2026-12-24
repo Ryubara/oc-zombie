@@ -17,6 +17,7 @@
 [ext_resource type="Script" path="res://gameplay/character/item_use.gd" id="13_item_use"]
 [ext_resource type="AudioStream" path="res://gameplay/inventory/bandage_use.tres" id="14_bandage_sound"]
 [ext_resource type="Script" path="res://gameplay/character/corpse_nudge.gd" id="13_nudge"]
+[ext_resource type="Resource" path="res://gameplay/weapon/strong_fists.tres" id="15_strong_fists"]
 
 [sub_resource type="Resource" id="ItemStack_bandages"]
 script = ExtResource("8_stack")
@@ -31,6 +32,9 @@ slide_tuning = ExtResource("6_slide")
 peek_tuning = ExtResource("6_peek")
 controller = NodePath("PlayerInput")
 inventory = NodePath("Inventory")
+
+[node name="Loadout" parent="."]
+unarmed = ExtResource("15_strong_fists")
 
 [node name="PlayerInput" type="Node" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("4_input")
