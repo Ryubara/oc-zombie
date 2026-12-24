@@ -132,6 +132,11 @@ func test_every_armed_weapon_hits_off_forward_targets_while_sliding() -> void:
 func test_hip_fire_while_sliding_aims_every_armed_weapon_off_forward() -> void:
 	for base in _armed_weapons():
 		await _equip(base)
+		# Its own copy, single shot: the pistol is an automatic now (Noah's directive, 2026-12-23)
+		# and a held automatic never lets the shot hold expire; this test reads the arm's pose
+		# after it, and the fire mode is not what it pins.
+		_player.weapon.definition = _player.weapon.definition.duplicate()
+		_player.weapon.definition.fire_mode = WeaponDef.FireMode.SINGLE
 		var label := base.display_name
 		await _reset()
 		await CommandDriver.run(get_tree(), [_player], _command(0.0, 0.0), 40)

@@ -7,6 +7,7 @@ extends GdUnitTestSuite
 const WEAPON := "res://gameplay/weapon/weapon.tscn"
 const TARGET := "res://gameplay/target/target.tscn"
 const FISTS := "res://gameplay/weapon/fists.tres"
+const PROJECTILE := "res://gameplay/projectile/projectile.tscn"
 const TICK := 1.0 / 60.0
 
 var _world: Node3D
@@ -30,6 +31,13 @@ func before_test() -> void:
 
 func after_test() -> void:
 	AudioDrain.stop_all(_world)
+
+
+# The pistol is a hitscan automatic (Noah's directive, 2026-12-23) and its file holds no
+# projectile scene; a test that fires projectiles makes the weapon's own copy one.
+func _as_projectile() -> void:
+	_weapon.definition.kind = WeaponDef.Kind.PROJECTILE
+	_weapon.definition.projectile_scene = load(PROJECTILE)
 
 
 func _ticks(count: int) -> void:
@@ -153,6 +161,9 @@ func test_a_weapon_given_a_second_definition_fires_with_its_numbers() -> void:
 	quick.fire_rate = 20.0
 	quick.damage = 33.0
 	_weapon.definition = quick
+	# A projectile copy: the numbers this test reads are the projectile's, and the pistol's own
+	# kind is hitscan now (Noah's directive, 2026-12-23).
+	_as_projectile()
 	assert_int(_weapon.ammo).is_equal(3)
 	assert_int(_weapon.reserve).is_equal(6)
 	var shot := _weapon.fire()
@@ -215,6 +226,7 @@ func test_a_blow_reaches_its_length_and_no_further() -> void:
 
 func test_a_hundred_shots_make_no_new_mesh_shape_or_material() -> void:
 	_wall(Vector3(0.0, 1.0, -3.0))
+	_as_projectile()
 	_weapon.definition.magazine_size = 200
 	_weapon.make_ready()
 	var meshes := {}
@@ -239,6 +251,7 @@ func test_a_hundred_shots_make_no_new_mesh_shape_or_material() -> void:
 
 func test_a_held_trigger_never_makes_more_bodies_than_the_cap() -> void:
 	_weapon.projectile_cap = 5
+	_as_projectile()
 	_weapon.definition.magazine_size = 50
 	_weapon.make_ready()
 	var bodies := {}

@@ -17,6 +17,11 @@ func before_test() -> void:
 	_scene = scene_runner("res://main.tscn").scene()
 	_rig = _scene.get_node("PlayerRig/PlayerCamera")
 	_player = _scene.get_node("PlayerRig/Player")
+	# A hitscan shot's ray can meet the ground a step from the camera, and the level's
+	# NearHitShake (gdstudio #1068) shakes the view for a hit near it; these tests measure the
+	# shot kick alone, so that system is off here.
+	for node in get_tree().get_nodes_in_group(NearHitShake.GROUP):
+		(node as NearHitShake).enabled = false
 	await InputSim.ticks(get_tree(), 8)
 
 
@@ -39,7 +44,10 @@ func _step(seconds: float) -> float:
 func _shoot() -> void:
 	_rig.shaker.clear()
 	_player.weapon.make_ready()
-	assert_object(_player.weapon.fire()).is_not_null()
+	_player.weapon.fire()
+	# The pistol is a hitscan automatic (Noah's directive, 2026-12-23): `fire()` gives no
+	# projectile; the shot left when the cooldown started, and the camera hears it through `fired`.
+	assert_float(_player.weapon._cooldown).is_greater(0.0)
 
 
 func test_the_scene_has_the_shake_component_under_the_rig() -> void:

@@ -127,6 +127,10 @@ func test_a_projectile_shot_and_a_server_weapon_draw_no_streak() -> void:
 	_wall(WALL_AT)
 	await get_tree().physics_frame
 	_weapon.definition.tracer = _look
+	# The pistol's own kind is hitscan now (Noah's directive, 2026-12-23): the projectile branch
+	# of this test makes its copy one, with the scene `can_fire()` asks a projectile weapon for.
+	_weapon.definition.kind = WeaponDef.Kind.PROJECTILE
+	_weapon.definition.projectile_scene = load("res://gameplay/projectile/projectile.tscn")
 	_weapon.definition.hitscan = false
 	_shoot()
 	assert_int(_pool.active_count()).is_equal(0)

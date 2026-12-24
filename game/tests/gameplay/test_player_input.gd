@@ -247,6 +247,10 @@ func test_the_shot_block_is_the_crosshairs_ray_with_a_shoulder_view() -> void:
 
 
 func test_the_shot_block_rides_only_while_a_shot_can_leave() -> void:
+	# Its own copy, single shot: the pistol is an automatic now (Noah's directive, 2026-12-23)
+	# and the block would ride the whole hold; this test is the press's window.
+	_player.weapon.definition = _player.weapon.definition.duplicate()
+	_player.weapon.definition.fire_mode = WeaponDef.FireMode.SINGLE
 	var blocks := 0
 	var shots: Array[int] = [0]
 	_player.weapon.fired.connect(func(_shot: Projectile) -> void: shots[0] += 1)

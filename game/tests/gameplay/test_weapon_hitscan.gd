@@ -70,6 +70,10 @@ func test_the_toggle_fires_a_ray_with_no_projectile_and_switches_back_live() -> 
 	var wall := _wall(Vector3(0.0, 1.0, -8.0))
 	await get_tree().physics_frame
 	var definition := _weapon.definition
+	# The toggle turns a projectile weapon hitscan — the suite's premise — and the pistol's own
+	# kind is hitscan now (Noah's directive, 2026-12-23), so the copy is made a projectile first.
+	definition.kind = WeaponDef.Kind.PROJECTILE
+	definition.projectile_scene = load("res://gameplay/projectile/projectile.tscn")
 	definition.hitscan = true
 	assert_int(definition.shot_kind()).is_equal(WeaponDef.Kind.HITSCAN)
 	var left: Array = []

@@ -68,7 +68,9 @@ func test_aim_and_fire_are_the_humans_alone() -> void:
 	assert_bool(_human.aiming).is_true()
 	assert_bool(_other.aiming).is_false()
 	assert_float(_other.aim_amount).is_equal(0.0)
-	assert_int(shots[0]).is_equal(1)
+	# The pistol is an automatic now (Noah's directive, 2026-12-23): the hold fires its rate;
+	# what this pins is that the human's buttons shoot and the other character's nothing.
+	assert_int(shots[0]).is_greater(0)
 	assert_int(shots[1]).is_equal(0)
 
 

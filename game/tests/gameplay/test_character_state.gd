@@ -209,8 +209,15 @@ func _press_fire(count: int) -> Array:
 
 
 func test_restore_puts_back_the_weapons_cooldown_and_its_place_in_the_spread() -> void:
-	# Its own copy: the pistol's definition is shared by every weapon that holds it.
+	# Its own copy: the pistol's definition is shared by every weapon that holds it. A projectile
+	# copy as well: `_press_fire()` reads the shot's velocity, and the pistol's hitscan shot gives
+	# none (Noah's directive, 2026-12-23).
 	_player.weapon.definition = _player.weapon.definition.duplicate()
+	_player.weapon.definition.kind = WeaponDef.Kind.PROJECTILE
+	_player.weapon.definition.projectile_scene = load("res://gameplay/projectile/projectile.tscn")
+	# Single shot as well: `_press_fire()` presses once and reads the one shot it leaves, and the
+	# pistol is an automatic now (Noah's directive, 2026-12-23).
+	_player.weapon.definition.fire_mode = WeaponDef.FireMode.SINGLE
 	_player.weapon.definition.spread = 5.0
 	_player.weapon.definition.first_shot_spread = 5.0
 	var aim := CommandDriver.walking(Vector3.ZERO, Vector3.FORWARD)
