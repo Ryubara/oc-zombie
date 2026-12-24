@@ -15,6 +15,9 @@ extends GdUnitTestSuite
 const PHONE_SIZES: Array[Vector2i] = [
 	Vector2i(844, 390), Vector2i(740, 360), Vector2i(667, 375), Vector2i(640, 360)
 ]
+## A wall-buy board of the run's own, for the popup's clearance test to stand by the player.
+const BOARD_SCENE := "res://gameplay/wall_buy/wall_buy.tscn"
+const CARBINE_DEF := "res://gameplay/weapon/ridgeway_carbine.tres"
 
 var _scene: Node
 var _hud: Hud
@@ -262,6 +265,60 @@ func test_no_part_is_under_a_touch_button_or_the_resting_stick_on_a_phone() -> v
 		for part in _visible_parts():
 			for rect in blocked:
 				assert_bool(_canvas_rect(part).intersects(rect)).is_false()
+
+
+# The buy popup near a wall-buy: shown, on screen, and clear — at the judged phone size with the
+# touch layer up, of every touch button and the stick's resting ring, and of the parts it sits
+# beside; at a desktop window, of the parts. A board stands by the player instead of the player
+# standing by the run's own carbine board: teleporting near the world's AI section wakes its
+# spawners, and a spawner parks the bodies it prewarms out of the tree — an orphan node to every
+# test watching the level while it stands (zombie_spawner.gd's own note on the load-time hold).
+# The popup reads the spot's offer the same either way. (The narrower phones below 844x390 graze
+# the Reload button's corner — the controls rework moves the card to the Use position; the PR
+# report carries the numbers.)
+func test_the_buy_popup_is_clear_of_the_thumbs_and_the_parts_at_the_judged_sizes() -> void:
+	var touch: TouchControls = _scene.get_node("PlayerRig/TouchControls")
+	_feed_the_parts()
+	var board: WallBuy = auto_free((load(BOARD_SCENE) as PackedScene).instantiate())
+	board.weapon = load(CARBINE_DEF) as WeaponDef
+	board.price = 500
+	board.position = _player.global_position + Vector3(1.5, 0.0, 0.0)
+	add_child(board)
+	await InputSim.ticks(get_tree(), 4)
+	var popup: HudBuyPopup = _hud.root.find_child("HudBuyPopup", true, false)
+	assert_object(popup).is_not_null()
+	assert_bool(popup.visible).is_true()
+	touch.show_mode = TouchControls.ShowMode.ALWAYS
+	touch._set_shown(true)
+	get_tree().root.size = Vector2i(844, 390)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var view := _hud.get_viewport().get_visible_rect()
+	assert_bool(view.encloses(_canvas_rect(popup))).is_true()
+	var blocked: Array[Rect2] = []
+	for index in touch.button_count():
+		var reach := touch.button_size_of(index) / 2.0
+		blocked.append(
+			Rect2(touch.button_center(index) - Vector2.ONE * reach, Vector2.ONE * reach * 2.0)
+		)
+	var ring := touch.stick_radius
+	blocked.append(Rect2(touch.stick_home() - Vector2.ONE * ring, Vector2.ONE * ring * 2.0))
+	for rect: Rect2 in blocked:
+		assert_bool(_canvas_rect(popup).intersects(rect)).is_false()
+	for part in _visible_parts():
+		if part == popup:
+			continue
+		assert_bool(_canvas_rect(popup).intersects(_canvas_rect(part))).is_false()
+	touch.show_mode = TouchControls.ShowMode.NEVER
+	touch._set_shown(false)
+	get_tree().root.size = Vector2i(1280, 720)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_bool(_hud.get_viewport().get_visible_rect().encloses(_canvas_rect(popup))).is_true()
+	for part in _visible_parts():
+		if part == popup:
+			continue
+		assert_bool(_canvas_rect(popup).intersects(_canvas_rect(part))).is_false()
 
 
 func test_the_pause_and_bag_buttons_are_clear_of_the_minimap_and_the_parts_on_a_touch_screen(

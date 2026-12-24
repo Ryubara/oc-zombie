@@ -13,6 +13,11 @@ extends Node3D
 ## the offer's words ("Buy Ridgeway Carbine — 500") while the player stands within `prompt_range`
 ## of it, so the HUD's buy prompt can show it. The root carries no collision: the board is a
 ## sign, never an obstacle.
+##
+## A purchase runs through `purchase(by)` whoever asks: the `Use` button's path reaches it as the
+## `Interactable`'s `interacted` signal, and the HUD's buy popup (the pressable card near the
+## board) presses it for a finger, the offer's words and price from `offer_name()` and
+## `offer_price()`.
 
 ## The weapon (or its rounds) was given: the spot now sells ammunition.
 signal purchased
@@ -44,7 +49,7 @@ func _ready() -> void:
 		_sign.text = weapon.display_name
 	if _usable != null:
 		_usable.prompt = _offer_text()
-		_usable.interacted.connect(_on_interacted)
+		_usable.interacted.connect(purchase)
 
 
 ## The offer's words at any distance: what the spot sells now and for what.
@@ -79,8 +84,23 @@ func ammo_amount() -> int:
 	return ammo_rounds if ammo_rounds > 0 and weapon != null else weapon.start_reserve
 
 
-# One use: the weapon the first time (the points gone, the weapon given), the rounds after.
-func _on_interacted(by: Node3D) -> void:
+## The buy popup's name for the spot: the gun's name, or the ammunition's once the weapon is
+## bought. Empty when the spot has no weapon.
+func offer_name() -> String:
+	if weapon == null:
+		return ""
+	return "%s ammo" % weapon.display_name if _bought else weapon.display_name
+
+
+## What one purchase costs now: the gun's price, or the ammunition's once the weapon is bought.
+func offer_price() -> int:
+	return ammo_price() if _bought else price
+
+
+## One purchase for `by`: the weapon the first time (the points gone, the weapon given), the
+## rounds after. The `Interactable`'s use runs it (the `Use` button's path), and the HUD's buy
+## popup presses it for a finger.
+func purchase(by: Node3D) -> void:
 	var loadout := _loadout_of(by)
 	var manager := _manager()
 	if loadout == null or weapon == null or manager == null:

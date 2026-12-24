@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/hud_buy_popup.gd" id="1_popup"]
+
+[node name="HudBuyPopup" type="PanelContainer" node_paths=PackedStringArray("name_label", "price_label", "buy_button")]
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_type_variation = &"HudCard"
+script = ExtResource("1_popup")
+touch_region = "Stay"
+name_label = NodePath("Box/Head/Name")
+price_label = NodePath("Box/Head/Price")
+buy_button = NodePath("Box/BuyButton")
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Head" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Name" type="Label" parent="Box/Head"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"HudCaption"
+text = ""
+
+[node name="Price" type="Label" parent="Box/Head"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"HudCaption"
+text = ""
+
+[node name="BuyButton" type="Button" parent="Box"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+mouse_filter = 2
+theme_type_variation = &"HudBuyButton"
+text = "Buy"
