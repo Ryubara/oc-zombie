@@ -22,13 +22,17 @@ extends CanvasLayer
 ## share of what was dragged every drawn frame, not once per finger sample.
 ##
 ## A finger's index is not trusted alone: an iOS web export reports an unstable touch index
-## per event (godot#95941), so a lift can name a finger that never went down. The layer
-## counts the touches it sees. A lift frees the stick when it happens where the stick finger
-## was, or when every press is matched by a release; a move-zone touch-down takes the stick
-## over when no older press is unmatched, letting go of the stale push first, so one missed
-## lift neither kills the stick nor keeps the character drifting. A drag with an unknown
-## index is the stick finger's when it is in the move zone, near the stick. A press that is
-## still unmatched keeps its finger's jobs, so two fingers never swap.
+## per event (godot#95941), so a lift can name a finger that never went down, and a lift can
+## go missing altogether (a gesture steal that never fires cancel). The layer counts the
+## touches it sees. A lift frees the stick when it happens where the stick finger was, or when
+## every press is matched by a release. A move-zone touch-down takes the stick over when the
+## recorded stick finger has seen no event for a moment — a lost lift leaves no event behind,
+## and a finger that is genuinely held keeps proving itself with its drags — letting go of the
+## stale push first, so one missed lift neither kills the stick nor keeps the character running
+## on a push no finger owns: the drift of a lost lift ends at the next move-zone touch, which
+## proves the finger gone by its silence. A drag with an unknown index is the stick finger's
+## when it is in the move zone, near the stick. A press that is still unmatched keeps its
+## finger's jobs, so two fingers never swap.
 ##
 ## Other parts of the screen can be places a finger presses an action on (a HUD's weapon slots):
 ## `add_zone_source(node)` with a node whose `touch_zones()` gives `{rect, action}` boxes in canvas
@@ -45,6 +49,19 @@ enum ShowMode {
 	ALWAYS,  ## Always (to try it on a computer).
 	NEVER,  ## Never.
 }
+
+## Seconds a recorded stick finger may see no event before the next move-zone press presumes it
+## gone and takes the stick over, letting go of its stale push first. The takeover proof cannot
+## count presses alone: a lift that goes missing leaves one press outstanding forever, and the
+## landing press of a finger that is genuinely held looks exactly like it — the 2026-12-24
+## incident's second round, where a held look finger consumed the old gate's one-press
+## tolerance and the stick died while look and buttons lived. Silence is the only proof left:
+## a finger that is held and moving keeps proving itself with its drags, and once this long
+## passes with no event from the recorded finger, the next press takes the stick over. A finger
+## genuinely held but perfectly still for this long is presumed gone like a lost lift — the two
+## cannot be told apart without events — and a later move-zone press takes the stick over from
+## it, while its own drags keep steering the stick until then.
+const STICK_TAKEOVER_SILENCE := 0.4
 
 @export_group("When it shows")
 ## Auto shows it on a touch screen only; the other two force it.
@@ -136,6 +153,9 @@ var _stick_finger := -1
 var _stick_origin := Vector2.ZERO
 var _stick_at := Vector2.ZERO
 var _stick_push := Vector2.ZERO
+## Seconds since the recorded stick finger last saw an event of its own: a drag with its index,
+## or a drag matched to it by position.
+var _stick_silent_s := 0.0
 var _look_fingers: Dictionary[int, Vector2] = {}
 var _button_fingers: Dictionary[int, int] = {}
 var _pending_look := Vector2.ZERO
@@ -174,6 +194,10 @@ func _exit_tree() -> void:
 func _process(delta: float) -> void:
 	if _shown and not Engine.is_editor_hint():
 		_turn_view(delta)
+		if _stick_finger >= 0:
+			# The takeover proof is this silence: it grows until the recorded finger's own
+			# drag ends it, or until a move-zone press presumes it gone and takes the stick.
+			_stick_silent_s += delta
 
 
 func _input(event: InputEvent) -> void:
@@ -374,10 +398,10 @@ func _in_zone(zone: Control, at: Vector2, left_half: bool) -> bool:
 
 
 func _finger_moved(index: int, at: Vector2) -> void:
-	if index == _stick_finger:
-		_stick_at = at
-		_apply_stick()
-	elif _stick_finger >= 0 and _drag_belongs_to_stick(at):
+	if index == _stick_finger or (_stick_finger >= 0 and _drag_belongs_to_stick(at)):
+		# The stick finger's drag — by its index, or matched to it by position: the finger is
+		# alive and its silence ends.
+		_stick_silent_s = 0.0
 		_stick_at = at
 		_apply_stick()
 	if _look_fingers.has(index):
@@ -408,6 +432,7 @@ func _take_over_stick(index: int, at: Vector2) -> void:
 	_stick_finger = index
 	_stick_origin = at
 	_stick_at = at
+	_stick_silent_s = 0.0
 	_apply_stick()
 
 
@@ -417,14 +442,14 @@ func _clear_stick() -> void:
 	_apply_stick()
 
 
-# True while a finger older than the one landing now could still be down. Every touch the
-# layer sees is counted and the press landing now is already counted, so presses minus
-# releases above one means an earlier finger never lifted: the recorded stick finger may be
-# that finger, and the stick is not taken. An iOS web export reports an unstable index per
-# event (godot#95941), so a lift can name a finger that never went down; the counts still
-# match it, and the next move-zone touch takes the stick.
+# True while the recorded stick finger could still be down. The proof is its silence, not the
+# press counts: a lift that goes missing leaves a press outstanding forever, and the landing
+# press of a finger that is genuinely held looks exactly like it (the incident's second
+# round), so a count can never tell a stale press from a held finger. A finger that is held
+# and moving keeps proving itself with its drags; once this long passes with no event from
+# the recorded finger, the next move-zone press presumes it gone and takes the stick over.
 func _stick_finger_may_be_alive() -> bool:
-	return _touch_presses - _touch_releases > 1
+	return _stick_silent_s < STICK_TAKEOVER_SILENCE
 
 
 # True when the recorded stick finger is gone although the lift named another index: the
@@ -512,6 +537,7 @@ func _release_all() -> void:
 	_pressed.clear()
 	_stick_finger = -1
 	_stick_push = Vector2.ZERO
+	_stick_silent_s = 0.0
 	_look_fingers.clear()
 	_button_fingers.clear()
 	_zone_fingers.clear()
