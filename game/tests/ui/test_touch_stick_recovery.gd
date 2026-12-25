@@ -3,6 +3,17 @@
 # kill the stick for the rest of the session and must not leave the last push pressing its
 # actions (the phantom drift of the 2026-12-24 playtest incident); a finger that is genuinely
 # held keeps its stick, and the two-finger contract is never broken.
+#
+# The second round (stick-diag2) is the lift that never arrives at all — a system gesture
+# steal that never fires cancel, an identifier churn: the layer counts one press outstanding
+# forever, and the old gate read that outstanding press as a finger possibly down, blocking
+# every later takeover (a held look finger consumed the gate's one-press tolerance, so
+# "lost stick lift + held look finger" — the twin-stick normal state — killed the stick while
+# look and buttons lived, Noah's exact combination), and the stale push kept the character
+# running with no finger down (8.67 m in 1.0 s measured). The liveness proof is silence now:
+# a recorded stick finger that sees no event for a moment is presumed gone by the next
+# move-zone press, which lets go of its stale push first — the drift of a lost lift ends at
+# the next touch that proves the finger gone, not on a self-timer.
 extends GdUnitTestSuite
 
 const ACTIONS: Array[StringName] = [
@@ -153,4 +164,91 @@ func test_a_mismatched_lift_away_from_the_stick_leaves_a_held_stick_alone() -> v
 	_drag(0, _left_thumb() + Vector2(100.0, 0.0))
 	assert_bool(Input.is_action_pressed(&"move_right")).is_true()
 	_up(0, _left_thumb() + Vector2(100.0, 0.0))
+	assert_bool(Input.is_action_pressed(&"move_right")).is_false()
+
+
+func test_the_next_touch_lets_go_of_a_lost_lifts_stale_push_and_recovers_the_stick() -> void:
+	# The second round of the incident: the stick finger's lift never arrives (a system gesture
+	# steal that never fires cancel, an identifier churn). The old gate counted presses, and the
+	# lost lift left one press outstanding forever: the next landing press looked exactly like a
+	# held finger's, the takeover stayed blocked, and the stale push kept the character running
+	# with no finger down (8.67 m in 1.0 s measured in the diagnosis). The silence liveness lets
+	# the next move-zone touch presume the finger gone and take the stick over, releasing the
+	# stale push first: the drift ends at the touch, and the recovery finger drives the stick.
+	_down(0, _left_thumb())
+	_drag(0, _left_thumb() + Vector2(0.0, -140.0))
+	assert_bool(Input.is_action_pressed(&"move_forward")).is_true()
+	assert_bool(Input.is_action_pressed(&"sprint")).is_true()
+	# The lift never arrives. Wait past the takeover window (0.4 s = 24 ticks; 45 leaves the
+	# idle frames the silence counts in room to spare), then touch again.
+	await InputSim.ticks(get_tree(), 45)
+	# A new finger, far from the frozen stick position (so no position fallback can fake it),
+	# takes the stick over — and lets go of the stale push first.
+	_down(1, Vector2(700.0, 800.0))
+	for action in [&"move_left", &"move_right", &"move_forward", &"move_back", &"sprint"]:
+		assert_bool(Input.is_action_pressed(action)).is_false()
+	assert_vector(_touch.stick_vector()).is_equal(Vector2.ZERO)
+	_drag(1, Vector2(800.0, 800.0))
+	assert_bool(Input.is_action_pressed(&"move_right")).is_true()
+	assert_float(_touch.stick_vector().x).is_greater(0.5)
+	_up(1, Vector2(800.0, 800.0))
+	assert_bool(Input.is_action_pressed(&"move_right")).is_false()
+
+
+func test_a_lost_stick_lift_with_a_held_look_finger_recovers_on_the_next_touch() -> void:
+	# The twin-stick normal state (#23): a look finger is held while the stick finger works. A
+	# lost stick lift plus the held look finger leaves two presses outstanding; the old gate's
+	# one-press tolerance was consumed by the look finger, not by the stale stick, and the
+	# takeover stayed blocked while look and buttons kept working — Noah's exact combination.
+	# The silence liveness does not count presses at all: a held look finger cannot mask the
+	# stick finger's silence.
+	_down(0, _left_thumb())
+	_drag(0, _left_thumb() + Vector2(0.0, -140.0))
+	_down(1, _right_thumb())
+	_drag(1, _right_thumb() + Vector2(40.0, 0.0))
+	await get_tree().process_frame
+	var earlier := _total_look().x
+	# The stick finger's lift never arrives; the look finger stays down. Past the takeover
+	# window, the next move-zone touch takes the stick over although the look finger is still
+	# held — far from the frozen stick position, so only a real takeover can drive it — and
+	# lets go of the stale push first.
+	await InputSim.ticks(get_tree(), 45)
+	_down(2, Vector2(700.0, 800.0))
+	assert_bool(Input.is_action_pressed(&"move_forward")).is_false()
+	assert_bool(Input.is_action_pressed(&"sprint")).is_false()
+	_drag(2, Vector2(800.0, 800.0))
+	assert_bool(Input.is_action_pressed(&"move_right")).is_true()
+	# The held look finger still turns the view: the drag is turned by `_process` over frames,
+	# so the emit is waited for in ticks, not read in the same breath as the drag.
+	_drag(1, _right_thumb() + Vector2(80.0, 0.0))
+	await InputSim.ticks(get_tree(), 3)
+	assert_float(_total_look().x - earlier).is_equal_approx(40.0 * _touch.look_sensitivity, 0.001)
+	_up(2, Vector2(800.0, 800.0))
+	_up(1, _right_thumb() + Vector2(80.0, 0.0))
+	assert_bool(Input.is_action_pressed(&"move_right")).is_false()
+
+
+func test_two_lost_stick_lifts_still_recover_the_stick() -> void:
+	# Two fingers work the move zone in turn and both lifts are lost — the churn shape at its
+	# worst: two presses outstanding with no finger down. The old gate blocked every later
+	# takeover (its count proof could never read zero again), and far lifts cleared nothing by
+	# position. The silence liveness reads the same shape: the recorded finger's silence is the
+	# proof, however many presses rode along — and the takeover lets go of the stale push first.
+	_down(0, _left_thumb())
+	_drag(0, _left_thumb() + Vector2(0.0, -140.0))
+	# The first lift never arrives. A second finger works the move zone; its lift is lost too.
+	# Inside the window the second press does not take over: the layer cannot yet tell the
+	# silent finger from a held one's twin — the two-finger contract holds.
+	_down(1, Vector2(700.0, 800.0))
+	_drag(1, Vector2(800.0, 800.0))
+	# Past the takeover window, the next touch recovers the stick from both frozen positions.
+	await InputSim.ticks(get_tree(), 45)
+	_down(2, Vector2(300.0, 900.0))
+	assert_bool(Input.is_action_pressed(&"move_forward")).is_false()
+	assert_bool(Input.is_action_pressed(&"sprint")).is_false()
+	assert_vector(_touch.stick_vector()).is_equal(Vector2.ZERO)
+	_drag(2, Vector2(400.0, 900.0))
+	assert_bool(Input.is_action_pressed(&"move_right")).is_true()
+	assert_float(_touch.stick_vector().x).is_greater(0.5)
+	_up(2, Vector2(400.0, 900.0))
 	assert_bool(Input.is_action_pressed(&"move_right")).is_false()

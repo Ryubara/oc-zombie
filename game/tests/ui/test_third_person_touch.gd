@@ -230,3 +230,43 @@ func test_a_mismatched_lift_stops_the_drift_and_a_fresh_touch_moves_the_player()
 	assert_bool(Input.is_action_pressed(&"move_forward")).is_true()
 	await InputSim.ticks(get_tree(), 45)
 	assert_float(stopped.distance_to(_player.global_position)).is_greater(1.0)
+
+
+func test_a_lost_lift_stops_the_drift_at_the_next_touch_and_a_fresh_touch_moves_the_player(
+) -> void:
+	# The second round of the playtest incident, end to end with the real player: the stick
+	# finger's lift never arrives (a system gesture steal that never fires cancel, an identifier
+	# churn — the diagnosis's lost-lift shape). The old gate counted presses, read the lost lift's
+	# outstanding press as a finger possibly down, and blocked every later takeover, while the
+	# stale sprint push ran the player away with no finger down (8.67 m in 1.0 s measured). The
+	# silence liveness lets the next touch presume the finger gone and take the stick over: the
+	# stale push is let go first, the player stops, and a fresh drag drives them again.
+	var at := Vector2(480.0, 1000.0)
+	_touch_event(0, at, true)
+	await InputSim.ticks(get_tree(), 3)
+	_touch_drag(0, at + Vector2(0.0, -140.0))
+	await InputSim.ticks(get_tree(), 20)
+	assert_bool(Input.is_action_pressed(&"move_forward")).is_true()
+	assert_bool(Input.is_action_pressed(&"sprint")).is_true()
+	# The lift never arrives: the player keeps running on the stale push — the drift a lost lift
+	# leaves — until a touch proves the finger gone. (A self-timer that released the push on its
+	# own was tried first: it cut the web smoke's held-stick walk short — CI's web job read 0.50 m
+	# of the 0.8 m the check asks — and no window size serves both: without events, a held-but-
+	# still thumb and a lost lift are the same shape.)
+	await InputSim.ticks(get_tree(), 45)
+	# A fresh touch takes the stick over and lets go of the stale push first: with the finger
+	# held at rest, the player slows and stops.
+	_touch_event(2, at, true)
+	await InputSim.ticks(get_tree(), 3)
+	assert_bool(Input.is_action_pressed(&"move_forward")).is_false()
+	assert_bool(Input.is_action_pressed(&"sprint")).is_false()
+	await InputSim.ticks(get_tree(), 60)
+	var stopped := _player.global_position
+	await InputSim.ticks(get_tree(), 30)
+	assert_float(stopped.distance_to(_player.global_position)).is_less(0.2)
+	# A fresh drag moves the player again — backwards, the way they came, so the reading never
+	# depends on what the drift ran into.
+	_touch_drag(2, at + Vector2(0.0, 140.0))
+	assert_bool(Input.is_action_pressed(&"move_back")).is_true()
+	await InputSim.ticks(get_tree(), 45)
+	assert_float(stopped.distance_to(_player.global_position)).is_greater(1.0)
