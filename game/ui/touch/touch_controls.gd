@@ -21,18 +21,24 @@ extends CanvasLayer
 ## `relative` of a drag, which is wrong with two fingers down in a browser). The view turns a
 ## share of what was dragged every drawn frame, not once per finger sample.
 ##
-## A finger's index is not trusted alone: an iOS web export reports an unstable touch index
-## per event (godot#95941), so a lift can name a finger that never went down, and a lift can
-## go missing altogether (a gesture steal that never fires cancel). The layer counts the
-## touches it sees. A lift frees the stick when it happens where the stick finger was, or when
-## every press is matched by a release. A move-zone touch-down takes the stick over when the
-## recorded stick finger has seen no event for a moment — a lost lift leaves no event behind,
-## and a finger that is genuinely held keeps proving itself with its drags — letting go of the
-## stale push first, so one missed lift neither kills the stick nor keeps the character running
-## on a push no finger owns: the drift of a lost lift ends at the next move-zone touch, which
-## proves the finger gone by its silence. A drag with an unknown index is the stick finger's
-## when it is in the move zone, near the stick. A press that is still unmatched keeps its
-## finger's jobs, so two fingers never swap.
+## A finger's index is an opaque token, never a sentinel: the web export hands it the raw iOS
+## `touch.identifier`, i32-cast with no remapping (godot#95941) — WebKit seeds it from
+## `arc4random()` exposed as signed 32-bit, so about half of iOS sessions report every touch
+## with a NEGATIVE index, and some sessions report it incrementing per event whatever the
+## finger. The sign says nothing about who owns the stick: an explicit held-state does, and the
+## recorded index is stored and compared for equality only. A lift frees the stick by that
+## equality, by happening where the stick finger was, by every press being matched by a
+## release, or by naming no recorded finger and landing outside the move zone (a lost lift a
+## churned identifier or a gesture steal left behind: the stale push would drift with no
+## finger on the stick). A move-zone touch-down takes the stick over when the recorded finger
+## has seen no event for a moment (#29's silence), or when it was steering and the press lands
+## far from the frozen stick — letting go of the stale push first, so one missed lift neither
+## kills the stick nor keeps the character running on a push no finger owns. A drag with an
+## unknown index is the stick finger's where it is: inside the move zone and near the stick it
+## is matched by position, and beyond the leash the ring follows the thumb — one radius behind
+## — instead of the drag being dropped, while a jobless finger that landed in the move zone
+## keeps its own drag to itself. A press that is still unmatched keeps its finger's jobs, so
+## two fingers never swap.
 ##
 ## Other parts of the screen can be places a finger presses an action on (a HUD's weapon slots):
 ## `add_zone_source(node)` with a node whose `touch_zones()` gives `{rect, action}` boxes in canvas
@@ -60,7 +66,11 @@ enum ShowMode {
 ## passes with no event from the recorded finger, the next press takes the stick over. A finger
 ## genuinely held but perfectly still for this long is presumed gone like a lost lift — the two
 ## cannot be told apart without events — and a later move-zone press takes the stick over from
-## it, while its own drags keep steering the stick until then.
+## it, while its own drags keep steering the stick until then. Inside the window the silence
+## still protects a finger that never moved (a fresh touchdown reads as held), but a press that
+## lands far from the frozen stick takes the stick over at once when the recorded finger was
+## steering: that far press is the lost lift's re-press (the diagnosis's shape H), and blocking
+## it left the stale push running with the new finger ignored.
 const STICK_TAKEOVER_SILENCE := 0.4
 
 @export_group("When it shows")
@@ -149,15 +159,30 @@ const STICK_TAKEOVER_SILENCE := 0.4
 		update_configuration_warnings()
 
 var _shown := false
-var _stick_finger := -1
+## True while a finger owns the stick. The iOS touch index is an opaque token, never a
+## sentinel: the i32 cast of an overflowing identifier wraps negative (about half of iOS
+## sessions, arc4random exposed as signed 32-bit), so the sign says nothing about ownership —
+## only this held-state does. Every gate that used to read `_stick_finger >= 0` reads this.
+var _stick_active := false
+## The recorded stick finger's index: an opaque lift token, stored and compared for equality
+## only, never sign-checked (godot#95941).
+var _stick_token := -1
 var _stick_origin := Vector2.ZERO
 var _stick_at := Vector2.ZERO
 var _stick_push := Vector2.ZERO
+## True once the recorded stick finger has seen an attributed drag since it took the stick:
+## the proof that it was steering, so a far press inside the silence window may presume a lost
+## lift and take over (a finger that never moved keeps the window's protection).
+var _stick_dragged := false
 ## Seconds since the recorded stick finger last saw an event of its own: a drag with its index,
 ## or a drag matched to it by position.
 var _stick_silent_s := 0.0
 var _look_fingers: Dictionary[int, Vector2] = {}
 var _button_fingers: Dictionary[int, int] = {}
+## Fingers that landed in the move zone and took no job (the stick was held, #29's window):
+## their drags are their own, and while one is down a drag beyond the leash is not the
+## stick finger's — it could be this finger's.
+var _idle_fingers: Dictionary[int, Vector2] = {}
 var _pending_look := Vector2.ZERO
 var _pressed: Dictionary[StringName, float] = {}
 var _zone_sources: Array[Object] = []
@@ -194,7 +219,7 @@ func _exit_tree() -> void:
 func _process(delta: float) -> void:
 	if _shown and not Engine.is_editor_hint():
 		_turn_view(delta)
-		if _stick_finger >= 0:
+		if _stick_active:
 			# The takeover proof is this silence: it grows until the recorded finger's own
 			# drag ends it, or until a move-zone press presumes it gone and takes the stick.
 			_stick_silent_s += delta
@@ -381,8 +406,12 @@ func _finger_down(index: int, at: Vector2) -> void:
 			_look_fingers[index] = at
 		return
 	if _in_zone(move_zone, at, true):
-		if _stick_finger < 0 or not _stick_finger_may_be_alive():
+		if _stick_may_take_over(at):
 			_take_over_stick(index, at)
+		elif index != _stick_token:
+			# The window holds the stick for the recorded finger: this landing finger takes
+			# no job and keeps its own drag to itself until it lifts.
+			_idle_fingers[index] = at
 	elif _in_zone(look_zone, at, false):
 		_look_fingers[index] = at
 
@@ -398,10 +427,25 @@ func _in_zone(zone: Control, at: Vector2, left_half: bool) -> bool:
 
 
 func _finger_moved(index: int, at: Vector2) -> void:
-	if index == _stick_finger or (_stick_finger >= 0 and _drag_belongs_to_stick(at)):
-		# The stick finger's drag — by its index, or matched to it by position: the finger is
-		# alive and its silence ends.
+	if _stick_active and index == _stick_token:
+		# The stick finger's own drag — its opaque token, whatever sign it carries.
+		_stick_dragged = true
 		_stick_silent_s = 0.0
+		_stick_at = at
+		_apply_stick()
+	elif _idle_fingers.has(index):
+		# A jobless finger that landed in the move zone: its drag is its own, never the
+		# stick's — the two-finger contract.
+		_idle_fingers[index] = at
+	elif _stick_claims_drag(at):
+		# Position attribution: the identifier is not the recorded token's (godot#95941
+		# churn, a gesture steal), so where the drag is decides. Beyond the leash the ring
+		# follows the thumb — one radius behind (deadnight's origin-follow) — instead of the
+		# drag being dropped and the ring freezing at the touchdown.
+		_stick_dragged = true
+		_stick_silent_s = 0.0
+		if at.distance_to(_stick_at) > stick_radius:
+			_stick_origin = _anchor_toward(_stick_origin, at)
 		_stick_at = at
 		_apply_stick()
 	if _look_fingers.has(index):
@@ -413,8 +457,28 @@ func _finger_up(index: int, lift_at: Vector2) -> void:
 	if _zone_fingers.has(index):
 		_press(_zone_fingers[index], 0.0)
 		_zone_fingers.erase(index)
-	if index == _stick_finger or (_stick_finger >= 0 and _stick_is_gone(lift_at)):
+	if (
+		_stick_active
+		and (
+			index == _stick_token
+			or _stick_is_gone(lift_at)
+			or (not _finger_recorded(index) and not _in_zone(move_zone, lift_at, true))
+		)
+	):
+		# The lift is the stick finger's: by its opaque token (whatever sign it carries), by
+		# happening where the stick finger was or with every press matched, or by naming no
+		# recorded finger and landing outside the move zone — the lost lift a churned
+		# identifier or a gesture steal left behind, which would otherwise keep the stale push
+		# running with no finger on the stick (the drift between lifts).
 		_clear_stick()
+	if _idle_fingers.has(index):
+		_idle_fingers.erase(index)
+	else:
+		# A lift naming no finger of its own: it is the jobless finger's when it happens
+		# where that finger is.
+		for idle_token: int in _idle_fingers.keys().duplicate():
+			if (_idle_fingers[idle_token] as Vector2).distance_to(lift_at) <= stick_radius:
+				_idle_fingers.erase(idle_token)
 	if _button_fingers.has(index):
 		var button := _buttons()[_button_fingers[index]]
 		button.held = false
@@ -425,31 +489,44 @@ func _finger_up(index: int, lift_at: Vector2) -> void:
 
 # Takes the stick for the finger that just landed in the move zone. A recorded stick finger
 # that is gone lets the stick go first: the actions its last push pressed are released, so a
-# stale stick never keeps the character drifting.
+# stale stick never keeps the character drifting. Every clear path releases the stale push
+# first — `_clear_stick` is the only way the stick lets go.
 func _take_over_stick(index: int, at: Vector2) -> void:
-	if _stick_finger >= 0:
+	if _stick_active:
 		_clear_stick()
-	_stick_finger = index
+	_stick_active = true
+	_stick_token = index
 	_stick_origin = at
 	_stick_at = at
+	_stick_dragged = false
 	_stick_silent_s = 0.0
 	_apply_stick()
 
 
 # Lets the stick go and releases everything its push pressed.
 func _clear_stick() -> void:
-	_stick_finger = -1
+	_stick_active = false
+	_stick_dragged = false
 	_apply_stick()
 
 
-# True while the recorded stick finger could still be down. The proof is its silence, not the
-# press counts: a lift that goes missing leaves a press outstanding forever, and the landing
-# press of a finger that is genuinely held looks exactly like it (the incident's second
-# round), so a count can never tell a stale press from a held finger. A finger that is held
-# and moving keeps proving itself with its drags; once this long passes with no event from
-# the recorded finger, the next move-zone press presumes it gone and takes the stick over.
-func _stick_finger_may_be_alive() -> bool:
-	return _stick_silent_s < STICK_TAKEOVER_SILENCE
+# True while the recorded stick finger could still be down, and a move-zone press at `at` may
+# take the stick over. The proof is the finger's silence, not the press counts: a lift that
+# goes missing leaves a press outstanding forever, and the landing press of a finger that is
+# genuinely held looks exactly like it (the incident's second round), so a count can never tell
+# a stale press from a held finger. A finger that is held and moving keeps proving itself with
+# its drags; once this long passes with no event from the recorded finger, the next move-zone
+# press presumes it gone and takes the stick over. Inside the window the silence protects a
+# finger that never moved — a fresh touchdown reads as held, and a second finger landing far
+# away must not steal it — but a far press takes the stick over at once when the recorded
+# finger was steering: the frozen stick of a lost lift whose re-press the window would
+# otherwise block (the diagnosis's shape H, where the stale push ran on).
+func _stick_may_take_over(at: Vector2) -> bool:
+	if not _stick_active:
+		return true
+	if _stick_silent_s >= STICK_TAKEOVER_SILENCE:
+		return true
+	return _stick_dragged and at.distance_to(_stick_at) > stick_radius
 
 
 # True when the recorded stick finger is gone although the lift named another index: the
@@ -461,14 +538,42 @@ func _stick_is_gone(lift_at: Vector2) -> bool:
 	return _touch_presses - _touch_releases <= 0
 
 
-# True when a drag whose index is not the recorded stick finger's is still the stick
-# finger's: an iOS web export can report an index that changes per event (godot#95941), so
-# the drag is matched by where it is: inside the move zone and near the stick's last
-# position. A drag anywhere else (the look zone, a button) is never the stick's.
-func _drag_belongs_to_stick(at: Vector2) -> bool:
-	if not _in_zone(move_zone, at, true):
+# True when a drag whose index is not the recorded stick token's is still the stick finger's:
+# an iOS web export can report an index that changes per event (godot#95941), so the drag is
+# matched by where it is. Inside the move zone and near the stick's last position it is the
+# stick finger's (the leash that rescued #20). Beyond the leash it is still the stick
+# finger's when no other finger could be it — a jobless finger that landed in the move zone
+# is down, and its drag could be this one — and the origin follows the thumb instead of the
+# drag being dropped. A drag anywhere else (the look zone, a button) is never the stick's.
+func _stick_claims_drag(at: Vector2) -> bool:
+	if not _stick_active or not _in_zone(move_zone, at, true):
 		return false
-	return at.distance_to(_stick_at) <= stick_radius
+	if at.distance_to(_stick_at) <= stick_radius:
+		return true
+	return _idle_fingers.is_empty()
+
+
+# Pulls the ring's origin toward `at` so the thumb sits one radius from it: the ring follows
+# the thumb, one radius behind (deadnight's origin-follow), and the thumb never runs out of
+# travel — the far first drag of a loaded page (the diagnosis's shape D) attributes instead of
+# freezing the ring at the touchdown.
+func _anchor_toward(origin: Vector2, at: Vector2) -> Vector2:
+	var delta := at - origin
+	var overshoot := delta.length() - stick_radius
+	if overshoot <= 0.0:
+		return origin
+	return origin + delta / delta.length() * overshoot
+
+
+# True while `index` is a finger the layer has a job recorded for (look, button, zone, or the
+# jobless move zone): a lift naming it is that finger's lift, never an unattributed one.
+func _finger_recorded(index: int) -> bool:
+	return (
+		_look_fingers.has(index)
+		or _button_fingers.has(index)
+		or _zone_fingers.has(index)
+		or _idle_fingers.has(index)
+	)
 
 
 func _button_at(at: Vector2) -> int:
@@ -482,7 +587,7 @@ func _button_at(at: Vector2) -> int:
 func _apply_stick() -> void:
 	var push := Vector2.ZERO
 	var sprint := false
-	if _stick_finger >= 0:
+	if _stick_active:
 		var stick_offset := (_stick_at - _stick_origin) / stick_radius
 		var length := minf(stick_offset.length(), 1.0)
 		sprint = length >= sprint_ring
@@ -501,7 +606,7 @@ func _apply_stick() -> void:
 func _show_stick() -> void:
 	if stick == null:
 		return
-	if _stick_finger >= 0:
+	if _stick_active:
 		stick.touch(_stick_origin, _stick_at)
 	else:
 		stick.rest()
@@ -535,12 +640,14 @@ func _release_all() -> void:
 	for action in _pressed.keys():
 		Input.action_release(action)
 	_pressed.clear()
-	_stick_finger = -1
+	_stick_active = false
+	_stick_dragged = false
 	_stick_push = Vector2.ZERO
 	_stick_silent_s = 0.0
 	_look_fingers.clear()
 	_button_fingers.clear()
 	_zone_fingers.clear()
+	_idle_fingers.clear()
 	_pending_look = Vector2.ZERO
 	for button in _buttons():
 		button.held = false
